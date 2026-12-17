@@ -46,7 +46,7 @@ def train_disease_risk_model(dataset_path: Path | str | None = None) -> Dict[str
         ("num", StandardScaler(), num_cols),
         ("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols),
     ])
-    clf = RandomForestClassifier(n_estimators=140, max_depth=12, random_state=42, n_jobs=-1)
+    clf = RandomForestClassifier(n_estimators=60, max_depth=9, min_samples_leaf=3, random_state=42, n_jobs=-1)
     pipe = Pipeline([("pre", pre), ("clf", clf)])
     pipe.fit(X_train, y_train)
 
@@ -60,7 +60,7 @@ def train_disease_risk_model(dataset_path: Path | str | None = None) -> Dict[str
         "dataset_file": csv_path.name,
         "algorithm": "RandomForestClassifier (Scikit-learn)",
     }
-    joblib.dump(bundle, RISK_MODEL_PATH, compress=3)
+    joblib.dump(bundle, RISK_MODEL_PATH, compress=9)
 
     metrics = {
         "algorithm": "RandomForestClassifier",

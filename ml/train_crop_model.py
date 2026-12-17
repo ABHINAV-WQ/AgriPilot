@@ -85,9 +85,9 @@ def train_crop_recommendation_model(
 
     preprocessor = ColumnTransformer(transformers=transformers)
     clf = RandomForestClassifier(
-        n_estimators=180,
-        max_depth=16,
-        min_samples_split=3,
+        n_estimators=60,
+        max_depth=10,
+        min_samples_split=4,
         random_state=42,
         n_jobs=-1,
     )
@@ -144,7 +144,7 @@ def train_crop_recommendation_model(
         "dataset_path": str(csv_path),
         "algorithm": "RandomForestClassifier (Scikit-learn)",
     }
-    joblib.dump(bundle, model_path, compress=3)
+    joblib.dump(bundle, model_path, compress=9)
 
     metrics = {
         "algorithm": "RandomForestClassifier",
