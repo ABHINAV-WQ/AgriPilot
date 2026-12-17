@@ -1,0 +1,28 @@
+{
+  "status": "SYNTHETIC_DEMONSTRATION_DATA",
+  "warning": "The bundled CSV datasets (crop_recommendation_demo.csv and disease_risk_demo.csv) are synthetic demonstration datasets generated for offline academic demonstration and testing. They are NOT validated field trial datasets.",
+  "real_datasets_instructions": {
+    "crop_recommendation": {
+      "name": "Crop Recommendation Dataset (Kaggle / Atharva Ingle)",
+      "url": "https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset",
+      "target_file": "data/datasets/crop_recommendation_real.csv",
+      "required_columns": [
+        "N",
+        "P",
+        "K",
+        "temperature",
+        "humidity",
+        "ph",
+        "rainfall",
+        "label"
+      ],
+      "retrain_command": "python ml/train_crop_model.py --dataset data/datasets/crop_recommendation_real.csv"
+    },
+    "plant_disease_images": {
+      "name": "PlantVillage Leaf Disease Dataset",
+      "url": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "target_directory": "data/datasets/PlantVillage/",
+      "retrain_command": "python ml/train_disease_model.py --data-dir data/datasets/PlantVillage"
+    }
+  }
+}

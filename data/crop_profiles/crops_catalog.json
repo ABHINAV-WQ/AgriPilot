@@ -1,0 +1,454 @@
+{
+  "metadata": {
+    "suitability_disclaimer": "Configurable agronomic screening criteria adapted from NBSS&LUP (ICAR) Crop Suitability Manuals & Sys et al. (1993). Not an official FAO field survey.",
+    "fertilizer_disclaimer": "General regional recommendations from ICAR / State Agricultural University Package of Practices. Always calibrate with local soil-test interpretation and agronomist advice."
+  },
+  "crops": [
+    {
+      "crop_key": "rice",
+      "name_en": "Rice (Paddy)",
+      "name_te": "వరి (ధాన్యం)",
+      "scientific_name": "Oryza sativa",
+      "category": "Cereal",
+      "seasons": "Kharif, Rabi",
+      "duration_days": 135,
+      "image_path": "assets/crop_images/rice.png",
+      "summary_en": "Staple cereal crop thriving in clay loam soils with assured water or high seasonal rainfall.",
+      "summary_te": "బంకమట్టి నేలలు మరియు తగినంత నీటి వసతి ఉన్న ప్రాంతాల్లో పండే ప్రధాన ఆహార పంట.",
+      "suitability": {
+        "ph_s1_min": 5.5, "ph_s1_max": 7.0,
+        "ph_s2_min": 5.0, "ph_s2_max": 7.8,
+        "ph_s3_min": 4.5, "ph_s3_max": 8.4,
+        "ec_s1_max": 2.0, "ec_s2_max": 3.5, "ec_s3_max": 5.0,
+        "min_depth_s1": 50, "min_depth_s2": 30,
+        "preferred_textures": ["Clay", "Clay Loam", "Silty Clay", "Loam"],
+        "preferred_drainage": ["Moderately Drained", "Poorly Drained", "Well Drained"],
+        "temp_min": 20.0, "temp_max": 37.0,
+        "rainfall_min": 1000.0, "rainfall_max": 2500.0,
+        "water_requirement": "High",
+        "seasons": ["Kharif", "Rabi"],
+        "varieties": ["BPT-5204 (Samba Mahsuri)", "MTU-1010", "IR-64", "Telangana Sona (RNR 15048)"],
+        "agronomic_source": "ICAR-NBSS&LUP Land Evaluation Manual & Sys et al. (1993)"
+      },
+      "requirements": [
+        {
+          "region": "South India (AP / Telangana)",
+          "season": "Kharif",
+          "variety": "BPT-5204 (Samba Mahsuri)",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 120.0,
+          "required_p2o5_kg_ha": 60.0,
+          "required_k2o_kg_ha": 40.0,
+          "target_yield_q_ha": 55.0,
+          "source_name": "ANGRAU / PJTSAU Vyavasaya Panchangam",
+          "publication_year": 2023
+        },
+        {
+          "region": "South India (AP / Telangana)",
+          "season": "Rabi",
+          "variety": "MTU-1010",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 150.0,
+          "required_p2o5_kg_ha": 60.0,
+          "required_k2o_kg_ha": 40.0,
+          "target_yield_q_ha": 60.0,
+          "source_name": "ANGRAU / PJTSAU Vyavasaya Panchangam",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "maize",
+      "name_en": "Maize (Corn)",
+      "name_te": "మొక్కజొన్న",
+      "scientific_name": "Zea mays",
+      "category": "Cereal",
+      "seasons": "Kharif, Rabi",
+      "duration_days": 110,
+      "image_path": "assets/crop_images/maize.png",
+      "summary_en": "Versatile cereal suited to well-drained loamy soils with moderate moisture.",
+      "summary_te": "నీరు నిలవని లోమ్ నేలల్లో బాగా పెరిగే బహుళ ప్రయోజన పంట.",
+      "suitability": {
+        "ph_s1_min": 5.8, "ph_s1_max": 7.2,
+        "ph_s2_min": 5.2, "ph_s2_max": 7.8,
+        "ph_s3_min": 4.8, "ph_s3_max": 8.2,
+        "ec_s1_max": 1.7, "ec_s2_max": 2.5, "ec_s3_max": 4.0,
+        "min_depth_s1": 60, "min_depth_s2": 40,
+        "preferred_textures": ["Loam", "Sandy Loam", "Clay Loam", "Silt Loam"],
+        "preferred_drainage": ["Well Drained", "Moderately Drained"],
+        "temp_min": 18.0, "temp_max": 35.0,
+        "rainfall_min": 500.0, "rainfall_max": 1200.0,
+        "water_requirement": "Moderate",
+        "seasons": ["Kharif", "Rabi"],
+        "varieties": ["DHM-117", "NK-6240", "900M Gold", "P3396"],
+        "agronomic_source": "ICAR-IIMR Maize Production Guide & NBSS&LUP"
+      },
+      "requirements": [
+        {
+          "region": "All India / South India",
+          "season": "Kharif",
+          "variety": "DHM-117 (Hybrid)",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 150.0,
+          "required_p2o5_kg_ha": 60.0,
+          "required_k2o_kg_ha": 50.0,
+          "target_yield_q_ha": 65.0,
+          "source_name": "ICAR-IIMR & PJTSAU Package of Practices",
+          "publication_year": 2023
+        },
+        {
+          "region": "All India / South India",
+          "season": "Rabi",
+          "variety": "DHM-117 (Hybrid)",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 180.0,
+          "required_p2o5_kg_ha": 75.0,
+          "required_k2o_kg_ha": 60.0,
+          "target_yield_q_ha": 75.0,
+          "source_name": "ICAR-IIMR & PJTSAU Package of Practices",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "cotton",
+      "name_en": "Cotton",
+      "name_te": "పత్తి",
+      "scientific_name": "Gossypium hirsutum",
+      "category": "Fiber",
+      "seasons": "Kharif",
+      "duration_days": 165,
+      "image_path": "assets/crop_images/cotton.png",
+      "summary_en": "Major commercial fiber crop best suited to deep black cotton soils (Vertisols).",
+      "summary_te": "లోతైన నల్లరేగడి నేలల్లో బాగా పండే ప్రధాన వాణిజ్య పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 8.0,
+        "ph_s2_min": 5.5, "ph_s2_max": 8.5,
+        "ph_s3_min": 5.0, "ph_s3_max": 8.8,
+        "ec_s1_max": 4.0, "ec_s2_max": 6.0, "ec_s3_max": 7.7,
+        "min_depth_s1": 90, "min_depth_s2": 60,
+        "preferred_textures": ["Clay", "Clay Loam", "Silty Clay", "Loam"],
+        "preferred_drainage": ["Well Drained", "Moderately Drained"],
+        "temp_min": 21.0, "temp_max": 38.0,
+        "rainfall_min": 600.0, "rainfall_max": 1200.0,
+        "water_requirement": "Moderate",
+        "seasons": ["Kharif"],
+        "varieties": ["Bt Cotton Hybrids", "Suraj", "NHH-44"],
+        "agronomic_source": "ICAR-CICR Nagpur & NBSS&LUP Suitability Criteria"
+      },
+      "requirements": [
+        {
+          "region": "Central & South India",
+          "season": "Kharif",
+          "variety": "Bt Hybrid (Irrigated/Rainfed)",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 120.0,
+          "required_p2o5_kg_ha": 60.0,
+          "required_k2o_kg_ha": 60.0,
+          "target_yield_q_ha": 25.0,
+          "source_name": "ICAR-CICR & ANGRAU/PJTSAU Cotton Guide",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "groundnut",
+      "name_en": "Groundnut (Peanut)",
+      "name_te": "వేరుశనగ",
+      "scientific_name": "Arachis hypogaea",
+      "category": "Oilseed / Legume",
+      "seasons": "Kharif, Rabi",
+      "duration_days": 115,
+      "image_path": "assets/crop_images/groundnut.png",
+      "summary_en": "Nitrogen-fixing oilseed crop ideal for friable red sandy loam soils.",
+      "summary_te": "ఎర్ర ఇసుక నేలల్లో బాగా పెరిగే నూనెగింజల మరియు నత్రజని స్థిరీకరణ పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 7.0,
+        "ph_s2_min": 5.5, "ph_s2_max": 7.8,
+        "ph_s3_min": 5.0, "ph_s3_max": 8.2,
+        "ec_s1_max": 2.0, "ec_s2_max": 3.0, "ec_s3_max": 4.0,
+        "min_depth_s1": 50, "min_depth_s2": 30,
+        "preferred_textures": ["Sandy Loam", "Loam", "Sandy Clay Loam"],
+        "preferred_drainage": ["Well Drained"],
+        "temp_min": 22.0, "temp_max": 35.0,
+        "rainfall_min": 500.0, "rainfall_max": 1000.0,
+        "water_requirement": "Low to Moderate",
+        "seasons": ["Kharif", "Rabi"],
+        "varieties": ["K-6 (Kadiri-6)", "TAG-24", "Dharani", "Narayani"],
+        "agronomic_source": "ICAR-DGR Junagadh & ANGRAU Groundnut Bulletin"
+      },
+      "requirements": [
+        {
+          "region": "South India",
+          "season": "Kharif",
+          "variety": "Kadiri-6 / TAG-24",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 20.0,
+          "required_p2o5_kg_ha": 40.0,
+          "required_k2o_kg_ha": 45.0,
+          "target_yield_q_ha": 20.0,
+          "source_name": "ICAR-DGR & ANGRAU Package of Practices",
+          "publication_year": 2023
+        },
+        {
+          "region": "South India",
+          "season": "Rabi",
+          "variety": "Kadiri-6 / Dharani",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 30.0,
+          "required_p2o5_kg_ha": 50.0,
+          "required_k2o_kg_ha": 50.0,
+          "target_yield_q_ha": 28.0,
+          "source_name": "ICAR-DGR & ANGRAU Package of Practices",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "chickpea",
+      "name_en": "Chickpea (Bengal Gram)",
+      "name_te": "శనగలు",
+      "scientific_name": "Cicer arietinum",
+      "category": "Pulse / Legume",
+      "seasons": "Rabi",
+      "duration_days": 105,
+      "image_path": "assets/crop_images/chickpea.png",
+      "summary_en": "Cool-season Rabi pulse crop suited to residual moisture in medium-heavy soils.",
+      "summary_te": "రబీ సీజన్‌లో తేమ నిల్వ ఉన్న నేలల్లో పండే ప్రధాన పప్పుదినుసు పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 7.8,
+        "ph_s2_min": 5.5, "ph_s2_max": 8.3,
+        "ph_s3_min": 5.2, "ph_s3_max": 8.6,
+        "ec_s1_max": 1.5, "ec_s2_max": 2.5, "ec_s3_max": 3.5,
+        "min_depth_s1": 60, "min_depth_s2": 40,
+        "preferred_textures": ["Clay Loam", "Loam", "Sandy Clay Loam", "Clay"],
+        "preferred_drainage": ["Well Drained", "Moderately Drained"],
+        "temp_min": 14.0, "temp_max": 30.0,
+        "rainfall_min": 350.0, "rainfall_max": 700.0,
+        "water_requirement": "Low",
+        "seasons": ["Rabi"],
+        "varieties": ["JG-11", "NBeG-3", "NBeG-47", "KAK-2"],
+        "agronomic_source": "ICAR-IIPR Kanpur & ANGRAU Pulse Manual"
+      },
+      "requirements": [
+        {
+          "region": "All India",
+          "season": "Rabi",
+          "variety": "JG-11 / NBeG-3",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 20.0,
+          "required_p2o5_kg_ha": 50.0,
+          "required_k2o_kg_ha": 20.0,
+          "target_yield_q_ha": 18.0,
+          "source_name": "ICAR-IIPR & ANGRAU Rabi Pulses Guide",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "chilli",
+      "name_en": "Chilli",
+      "name_te": "మిరప",
+      "scientific_name": "Capsicum annuum",
+      "category": "Spice / Vegetable",
+      "seasons": "Kharif, Rabi",
+      "duration_days": 170,
+      "image_path": "assets/crop_images/chilli.png",
+      "summary_en": "High-value spice crop requiring well-drained soils and balanced nutrition.",
+      "summary_te": "మంచి నీటి పారుదల గల నేలల్లో సమతుల్య పోషకాలతో పండే లాభదాయక సుగంధ పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 7.0,
+        "ph_s2_min": 5.5, "ph_s2_max": 7.8,
+        "ph_s3_min": 5.0, "ph_s3_max": 8.2,
+        "ec_s1_max": 1.5, "ec_s2_max": 2.5, "ec_s3_max": 3.5,
+        "min_depth_s1": 50, "min_depth_s2": 35,
+        "preferred_textures": ["Loam", "Sandy Loam", "Clay Loam"],
+        "preferred_drainage": ["Well Drained"],
+        "temp_min": 20.0, "temp_max": 34.0,
+        "rainfall_min": 600.0, "rainfall_max": 1100.0,
+        "water_requirement": "Moderate",
+        "seasons": ["Kharif", "Rabi"],
+        "varieties": ["Teja (S-17)", "Guntur Sannam (S-4)", "LCA-620", "Byadgi"],
+        "agronomic_source": "Dr. YSRHU / ICAR-IIVR Vegetable & Spice Guide"
+      },
+      "requirements": [
+        {
+          "region": "AP / Telangana",
+          "season": "Kharif",
+          "variety": "Teja / LCA-620 (Irrigated)",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 150.0,
+          "required_p2o5_kg_ha": 60.0,
+          "required_k2o_kg_ha": 60.0,
+          "target_yield_q_ha": 45.0,
+          "source_name": "Dr. YSRHU / SKLTSHU Horticulture Guide",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "tomato",
+      "name_en": "Tomato",
+      "name_te": "టమాటా",
+      "scientific_name": "Solanum lycopersicum",
+      "category": "Vegetable",
+      "seasons": "Kharif, Rabi, Summer",
+      "duration_days": 120,
+      "image_path": "assets/crop_images/tomato.png",
+      "summary_en": "Popular vegetable crop needing fertile well-drained loamy soils and careful disease scouting.",
+      "summary_te": "సారవంతమైన మరియు నీరు నిలవని లోమ్ నేలల్లో పెరిగే ముఖ్యమైన కూరగాయ పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 7.0,
+        "ph_s2_min": 5.5, "ph_s2_max": 7.6,
+        "ph_s3_min": 5.0, "ph_s3_max": 8.0,
+        "ec_s1_max": 2.0, "ec_s2_max": 3.0, "ec_s3_max": 4.0,
+        "min_depth_s1": 45, "min_depth_s2": 30,
+        "preferred_textures": ["Sandy Loam", "Loam", "Clay Loam"],
+        "preferred_drainage": ["Well Drained"],
+        "temp_min": 18.0, "temp_max": 32.0,
+        "rainfall_min": 450.0, "rainfall_max": 900.0,
+        "water_requirement": "Moderate",
+        "seasons": ["Kharif", "Rabi", "Summer"],
+        "varieties": ["Arka Rakshak", "Arka Samrat", "Pusa Ruby", "Sahoo"],
+        "agronomic_source": "ICAR-IIHR Bengaluru Tomato Production Guide"
+      },
+      "requirements": [
+        {
+          "region": "All India",
+          "season": "Rabi",
+          "variety": "Arka Rakshak (Hybrid)",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 180.0,
+          "required_p2o5_kg_ha": 100.0,
+          "required_k2o_kg_ha": 100.0,
+          "target_yield_q_ha": 450.0,
+          "source_name": "ICAR-IIHR Horticulture Package of Practices",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "wheat",
+      "name_en": "Wheat",
+      "name_te": "గోధుమ",
+      "scientific_name": "Triticum aestivum",
+      "category": "Cereal",
+      "seasons": "Rabi",
+      "duration_days": 125,
+      "image_path": "assets/crop_images/wheat.png",
+      "summary_en": "Winter cereal crop performing best in cool climates with loamy soils.",
+      "summary_te": "చల్లని వాతావరణం మరియు లోమ్ నేలల్లో పండే శీతాకాలపు ధాన్యపు పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 7.5,
+        "ph_s2_min": 5.5, "ph_s2_max": 8.2,
+        "ph_s3_min": 5.0, "ph_s3_max": 8.5,
+        "ec_s1_max": 4.0, "ec_s2_max": 6.0, "ec_s3_max": 7.5,
+        "min_depth_s1": 60, "min_depth_s2": 40,
+        "preferred_textures": ["Loam", "Clay Loam", "Silt Loam"],
+        "preferred_drainage": ["Well Drained", "Moderately Drained"],
+        "temp_min": 10.0, "temp_max": 26.0,
+        "rainfall_min": 350.0, "rainfall_max": 850.0,
+        "water_requirement": "Moderate",
+        "seasons": ["Rabi"],
+        "varieties": ["HD-2967", "HD-3086", "GW-451"],
+        "agronomic_source": "ICAR-IIWBR Karnal Wheat Cultivation Guide"
+      },
+      "requirements": [
+        {
+          "region": "North & Central India",
+          "season": "Rabi",
+          "variety": "HD-2967 (Irrigated)",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 150.0,
+          "required_p2o5_kg_ha": 60.0,
+          "required_k2o_kg_ha": 40.0,
+          "target_yield_q_ha": 50.0,
+          "source_name": "ICAR-IIWBR Package of Practices",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "soybean",
+      "name_en": "Soybean",
+      "name_te": "సోయాబీన్",
+      "scientific_name": "Glycine max",
+      "category": "Oilseed / Pulse",
+      "seasons": "Kharif",
+      "duration_days": 100,
+      "image_path": "assets/crop_images/soybean.png",
+      "summary_en": "Rainfed Kharif protein-oilseed crop suitable for drained clay loam soils.",
+      "summary_te": "ఖరీఫ్ సీజన్‌లో నీరు నిలవని నేలల్లో పండే ప్రోటీన్ మరియు నూనెగింజల పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 7.2,
+        "ph_s2_min": 5.5, "ph_s2_max": 7.8,
+        "ph_s3_min": 5.0, "ph_s3_max": 8.2,
+        "ec_s1_max": 2.5, "ec_s2_max": 4.0, "ec_s3_max": 5.0,
+        "min_depth_s1": 50, "min_depth_s2": 35,
+        "preferred_textures": ["Clay Loam", "Loam", "Sandy Clay Loam"],
+        "preferred_drainage": ["Well Drained", "Moderately Drained"],
+        "temp_min": 20.0, "temp_max": 33.0,
+        "rainfall_min": 600.0, "rainfall_max": 1100.0,
+        "water_requirement": "Moderate",
+        "seasons": ["Kharif"],
+        "varieties": ["JS-335", "JS-95-60", "Basara"],
+        "agronomic_source": "ICAR-IISR Indore Soybean Production Guide"
+      },
+      "requirements": [
+        {
+          "region": "Central & South India",
+          "season": "Kharif",
+          "variety": "JS-335 / Basara",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 30.0,
+          "required_p2o5_kg_ha": 60.0,
+          "required_k2o_kg_ha": 40.0,
+          "target_yield_q_ha": 22.0,
+          "source_name": "ICAR-IISR & PJTSAU Kharif Manual",
+          "publication_year": 2023
+        }
+      ]
+    },
+    {
+      "crop_key": "sugarcane",
+      "name_en": "Sugarcane",
+      "name_te": "చెరకు",
+      "scientific_name": "Saccharum officinarum",
+      "category": "Cash Crop",
+      "seasons": "Annual (Eksali / Adsali)",
+      "duration_days": 330,
+      "image_path": "assets/crop_images/sugarcane.png",
+      "summary_en": "Long-duration high-biomass crop requiring deep fertile soil and reliable irrigation.",
+      "summary_te": "లోతైన సారవంతమైన నేలలు మరియు స్థిరమైన నీటిపారుదల అవసరమయ్యే దీర్ఘకాలిక పంట.",
+      "suitability": {
+        "ph_s1_min": 6.0, "ph_s1_max": 7.5,
+        "ph_s2_min": 5.5, "ph_s2_max": 8.2,
+        "ph_s3_min": 5.0, "ph_s3_max": 8.6,
+        "ec_s1_max": 1.7, "ec_s2_max": 3.0, "ec_s3_max": 4.5,
+        "min_depth_s1": 100, "min_depth_s2": 75,
+        "preferred_textures": ["Loam", "Clay Loam", "Sandy Clay Loam"],
+        "preferred_drainage": ["Well Drained", "Moderately Drained"],
+        "temp_min": 21.0, "temp_max": 38.0,
+        "rainfall_min": 1000.0, "rainfall_max": 2000.0,
+        "water_requirement": "High",
+        "seasons": ["Kharif", "Rabi", "Annual"],
+        "varieties": ["Co-86032", "Co-0238", "87A-298"],
+        "agronomic_source": "ICAR-SBI Coimbatore & ANGRAU Sugarcane Manual"
+      },
+      "requirements": [
+        {
+          "region": "South India",
+          "season": "Annual",
+          "variety": "Co-86032",
+          "growth_stage": "Full Season Plan",
+          "required_n_kg_ha": 250.0,
+          "required_p2o5_kg_ha": 100.0,
+          "required_k2o_kg_ha": 120.0,
+          "target_yield_q_ha": 1000.0,
+          "source_name": "ICAR-SBI & ANGRAU Sugarcane Guide",
+          "publication_year": 2023
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "source": "Fertiliser Control Order (FCO), Govt. of India & ICAR Handbook of Agriculture",
+    "note": "Standard verified nutrient compositions. Always verify local bag grade labels before field application."
+  },
+  "fertilizers": [
+    {
+      "name_en": "Urea (46% N)",
+      "name_te": "యూరియా (46% నత్రజని)",
+      "n_pct": 46.0,
+      "p2o5_pct": 0.0,
+      "k2o_pct": 0.0,
+      "bag_weight_kg": 45.0,
+      "notes": "Standard nitrogen fertilizer (45 kg standard bag in India)."
+    },
+    {
+      "name_en": "DAP (18% N, 46% P2O5)",
+      "name_te": "డి.ఎ.పి (18% N, 46% P2O5)",
+      "n_pct": 18.0,
+      "p2o5_pct": 46.0,
+      "k2o_pct": 0.0,
+      "bag_weight_kg": 50.0,
+      "notes": "Di-Ammonium Phosphate. Supplies both N (18%) and P2O5 (46%). Subtract N supplied by DAP before computing Urea."
+    },
+    {
+      "name_en": "MOP (60% K2O)",
+      "name_te": "ఎం.ఓ.పి / పొటాష్ (60% K2O)",
+      "n_pct": 0.0,
+      "p2o5_pct": 0.0,
+      "k2o_pct": 60.0,
+      "bag_weight_kg": 50.0,
+      "notes": "Muriate of Potash (Potassium Chloride)."
+    },
+    {
+      "name_en": "SSP (16% P2O5)",
+      "name_te": "ఎస్.ఎస్.పి (16% P2O5)",
+      "n_pct": 0.0,
+      "p2o5_pct": 16.0,
+      "k2o_pct": 0.0,
+      "bag_weight_kg": 50.0,
+      "notes": "Single Super Phosphate (0% N). Useful when phosphorus is needed without adding nitrogen."
+    }
+  ],
+  "soil_test_adjustment_rules": {
+    "reference": "ICAR / State Soil Testing Laboratory General Fertilizer Adjustment Guide (Low/Medium/High rating)",
+    "nitrogen_kg_ha": {"low_max": 280, "medium_max": 560, "low_factor": 1.25, "medium_factor": 1.0, "high_factor": 0.75},
+    "phosphorus_kg_ha": {"low_max": 10, "medium_max": 25, "low_factor": 1.25, "medium_factor": 1.0, "high_factor": 0.75},
+    "potassium_kg_ha": {"low_max": 110, "medium_max": 280, "low_factor": 1.25, "medium_factor": 1.0, "high_factor": 0.75}
+  }
+}
