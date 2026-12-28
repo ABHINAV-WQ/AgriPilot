@@ -26,6 +26,8 @@ from PySide6.QtWidgets import (
 
 from services.i18n import AppContext
 from services.soil_analyzer import analyze_soil_health
+from services.soil_ocr import extract_soil_report_draft
+from services.soilgrids_service import fetch_soilgrids_reference
 from ui.widgets import CardFrame, MplCanvas, NutrientGaugeWidget, load_pixmap, make_badge
 
 
@@ -112,8 +114,12 @@ class SoilTestingPage(QWidget):
         btn_browse = QPushButton("Attach Report (Image/PDF)")
         btn_browse.setObjectName("SecondaryBtn")
         btn_browse.clicked.connect(self._browse_report)
+        btn_ocr = QPushButton("Extract Draft (Optional)")
+        btn_ocr.setObjectName("SecondaryBtn")
+        btn_ocr.clicked.connect(self._extract_draft_ocr)
         attach_row.addWidget(self.lbl_attach, 1)
         attach_row.addWidget(btn_browse)
+        attach_row.addWidget(btn_ocr)
 
         form.addRow("Land Parcel*:", self.cmb_land)
         form.addRow("Soil pH (1:2.5):", self.sp_ph)
@@ -133,6 +139,32 @@ class SoilTestingPage(QWidget):
         form.addRow("Laboratory Name:", self.ed_lab)
         form.addRow("Reference File:", attach_row)
         f_lay.addLayout(form)
+
+        reference_title = QLabel("Public SoilGrids Map Reference (not a laboratory result)")
+        reference_title.setObjectName("CardTitle")
+        reference_row = QHBoxLayout()
+        self.sp_latitude = QDoubleSpinBox()
+        self.sp_latitude.setRange(-90, 90)
+        self.sp_latitude.setDecimals(5)
+        self.sp_latitude.setPrefix("Lat ")
+        self.sp_longitude = QDoubleSpinBox()
+        self.sp_longitude.setRange(-180, 180)
+        self.sp_longitude.setDecimals(5)
+        self.sp_longitude.setPrefix("Lon ")
+        self.btn_soilgrids = QPushButton("Lookup SoilGrids (no key)")
+        self.btn_soilgrids.setObjectName("SecondaryBtn")
+        self.btn_soilgrids.clicked.connect(self._fetch_soilgrids)
+        reference_row.addWidget(self.sp_latitude)
+        reference_row.addWidget(self.sp_longitude)
+        reference_row.addWidget(self.btn_soilgrids)
+        self.lbl_soilgrids = QLabel(
+            "Enter field coordinates. Map estimates do not replace lab analysis."
+        )
+        self.lbl_soilgrids.setWordWrap(True)
+        self.lbl_soilgrids.setStyleSheet("color: #64748B; font-size: 11px;")
+        f_lay.addWidget(reference_title)
+        f_lay.addLayout(reference_row)
+        f_lay.addWidget(self.lbl_soilgrids)
 
         btn_row = QHBoxLayout()
         btn_save = QPushButton("Save Soil Test")
@@ -199,16 +231,85 @@ class SoilTestingPage(QWidget):
         scroll.setWidget(root)
         outer.addWidget(scroll)
 
+    def _fetch_soilgrids(self) -> None:
+        latitude = self.sp_latitude.value()
+        longitude = self.sp_longitude.value()
+        if latitude == 0 and longitude == 0:
+            QMessageBox.warning(self, "Coordinates required", "Enter the field's GPS latitude and longitude.")
+            return
+        self.btn_soilgrids.setEnabled(False)
+        try:
+            result = fetch_soilgrids_reference(latitude, longitude)
+            if not any(value is not None for value in result["values"].values()):
+                self.lbl_soilgrids.setText(
+                    f"{result['source']} has no mapped estimates at these coordinates. "
+                    "This does not affect laboratory test records."
+                )
+                return
+            labels = {
+                "phh2o": "pH (water)",
+                "soc": "Organic carbon (g/kg)",
+                "nitrogen": "Nitrogen (g/kg)",
+                "clay": "Clay (g/kg)",
+                "sand": "Sand (g/kg)",
+                "silt": "Silt (g/kg)",
+                "cec": "CEC (cmol(c)/kg)",
+            }
+            values = [
+                f"{labels[key]}: {value if value is not None else 'unavailable'}"
+                for key, value in result["values"].items()
+            ]
+            self.lbl_soilgrids.setText(
+                f"{result['source']} {result['depth']} estimates — " + " | ".join(values)
+            )
+        except Exception as exc:
+            QMessageBox.warning(self, "SoilGrids unavailable", str(exc))
+        finally:
+            self.btn_soilgrids.setEnabled(True)
+
     def _browse_report(self) -> None:
         fname, _ = QFileDialog.getOpenFileName(
             self,
-            "Select Soil Test Report Reference (No Auto-OCR)",
+            "Select Soil Test Report Reference (Manual / Optional Draft Extract)",
             "",
-            "Images or PDF (*.png *.jpg *.jpeg *.pdf)",
+            "Images or PDF (*.png *.jpg *.jpeg *.pdf *.txt)",
         )
         if fname:
             self._attachment_path = fname
             self.lbl_attach.setText(f"Attached (manual ref): {Path(fname).name}")
+
+    def _extract_draft_ocr(self) -> None:
+        if not self._attachment_path:
+            QMessageBox.information(self, "Attach Report First", "Attach a soil report PDF, image, or text file first.")
+            return
+        res = extract_soil_report_draft(self._attachment_path)
+        if not res["ok"]:
+            QMessageBox.information(self, "Draft Extraction Unavailable", res["message"])
+            return
+        vals = res["values"]
+        preview = "\n".join(f"• {k}: {v}" for k, v in vals.items())
+        reply = QMessageBox.question(
+            self,
+            "Confirm Unverified Draft Values",
+            f"{res['message']}\n\n{preview}\n\nLoad these draft values into the form for manual review?",
+        )
+        if reply != QMessageBox.Yes:
+            return
+        widget_map = {
+            "ph": self.sp_ph,
+            "ec": self.sp_ec,
+            "nitrogen": self.sp_n,
+            "phosphorus": self.sp_p,
+            "potassium": self.sp_k,
+            "organic_carbon": self.sp_oc,
+            "sulphur": self.sp_s,
+            "zinc": self.sp_zn,
+            "boron": self.sp_b,
+            "iron": self.sp_fe,
+        }
+        for key, value in vals.items():
+            if key in widget_map:
+                widget_map[key].setValue(float(value))
 
     def _save_test(self) -> None:
         land_id = self.cmb_land.currentData()

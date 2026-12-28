@@ -9,9 +9,11 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QDoubleSpinBox,
+    QFileDialog,
     QFormLayout,
     QHBoxLayout,
     QLabel,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QVBoxLayout,
@@ -92,10 +94,14 @@ class DiseaseRiskPage(QWidget):
         btn_pred = QPushButton("Predict Disease Risk")
         btn_pred.setObjectName("PrimaryBtn")
         btn_pred.clicked.connect(self._predict)
+        btn_retrain = QPushButton("Retrain CSV...")
+        btn_retrain.setObjectName("SecondaryBtn")
+        btn_retrain.clicked.connect(self._retrain_csv)
         btn_next = QPushButton("Next: CNN Leaf Scanner →")
         btn_next.setObjectName("AccentBtn")
         btn_next.clicked.connect(lambda: self.ctx.go_to_page(10))
         btn_row.addWidget(btn_pred)
+        btn_row.addWidget(btn_retrain)
         btn_row.addWidget(btn_next)
         f_lay.addLayout(btn_row)
         top_row.addWidget(form_card, 1)
@@ -186,7 +192,13 @@ class DiseaseRiskPage(QWidget):
         self.chart.fig.tight_layout()
         self.chart.draw()
 
-        self.lbl_meta.setText(f"<b>Source:</b> {res['data_source']}<br><i>{res['model_note']}</i>")
+        wi = res.get("wetness_index") or {}
+        wi_html = (
+            f"<br><b>Wetness-Stress Cross-Check:</b> {wi['index_band']} ({wi['index_score']}/{wi['index_max']})"
+            if wi
+            else ""
+        )
+        self.lbl_meta.setText(f"<b>Source:</b> {res['data_source']}{wi_html}<br><i>{res['model_note']}</i>")
         self.lbl_factors_diseases.setText(
             "<b>Contributing Factors:</b><br>• " + "<br>• ".join(res["contributing_factors"])
             + "<br><br><b>Possible Diseases Under These Conditions:</b><br>• " + "<br>• ".join(res["possible_diseases"])
@@ -201,6 +213,27 @@ class DiseaseRiskPage(QWidget):
         })
         self.ctx.last_disease_risk_id = rid
         self.ctx.notify_update()
+
+    def _retrain_csv(self) -> None:
+        fname, _ = QFileDialog.getOpenFileName(
+            self,
+            "Select Observed Disease-Risk CSV (KVK / Regional Records)",
+            "",
+            "CSV Files (*.csv)",
+        )
+        if not fname:
+            return
+        try:
+            metrics = self.predictor.retrain(fname)
+            QMessageBox.information(
+                self,
+                "Disease Risk Model Trained",
+                f"Trained on {metrics['dataset_file']} ({metrics['total_samples']} rows).\n"
+                f"Test Acc: {metrics['accuracy']*100:.2f}% | Macro F1: {metrics['f1_macro']*100:.2f}%\n"
+                f"Synthetic Demo: {metrics['is_synthetic_demo']}",
+            )
+        except Exception as exc:
+            QMessageBox.critical(self, "Training Error", str(exc))
 
     def retranslate(self) -> None:
         self.lbl_heading.setText(f"⚠️ {self.ctx.translator.tr('nav_disease_risk')}")

@@ -42,7 +42,7 @@ class PlantDiseaseCNN:
 
         if CNN_MODEL_PATH.exists() and CNN_LABELS_PATH.exists():
             from tensorflow import keras
-            self._model = keras.models.load_model(CNN_MODEL_PATH)
+            self._model = keras.models.load_model(CNN_MODEL_PATH, compile=False)
             self._labels = json.loads(CNN_LABELS_PATH.read_text(encoding="utf-8"))
 
     @property
@@ -56,31 +56,92 @@ class PlantDiseaseCNN:
             return "OpenCV Visual Lesion Screening Mode (TensorFlow not installed & PlantVillage weights not loaded)"
         return "OpenCV Visual Lesion Screening Mode (Train MobileNetV2 via ml/train_disease_model.py to enable CNN weights)"
 
+    def _lookup_disease_info(
+        self,
+        class_label: str,
+        disease_catalog: Dict[str, Dict[str, Any]],
+    ) -> Dict[str, Any]:
+        """Resolve PlantVillage labels case-insensitively with alias & healthy-class fallback."""
+        if class_label in disease_catalog:
+            return disease_catalog[class_label]
+        norm_map = {k.lower(): v for k, v in disease_catalog.items()}
+        if class_label.lower() in norm_map:
+            return norm_map[class_label.lower()]
+        # Common PlantVillage <-> catalog aliases
+        aliases = {
+            "corn_(maize)___northern_leaf_blight": "maize___northern_leaf_blight",
+            "corn_(maize)___healthy": "maize___healthy",
+        }
+        alias = aliases.get(class_label.lower())
+        if alias and alias in norm_map:
+            return norm_map[alias]
+        # Auto-derive readable fallback metadata for any of the 38 PlantVillage classes
+        parts = class_label.split("___", 1)
+        crop_part = parts[0].replace("_", " ").strip()
+        cond_part = (parts[1] if len(parts) > 1 else "Unknown condition").replace("_", " ").strip()
+        is_healthy = 1 if "healthy" in cond_part.lower() else 0
+        if is_healthy:
+            return {
+                "disease_name_en": f"Healthy {crop_part} Leaf",
+                "disease_name_te": f"ఆరోగ్యకరమైన {crop_part} ఆకు",
+                "is_healthy": 1,
+                "pathogen_type": "None",
+                "symptoms_en": "No obvious disease lesions detected on the leaf blade in this controlled-image class.",
+                "next_steps_en": "Continue routine weekly field scouting and balanced crop nutrition.",
+                "prevention_en": "Maintain clean bunds, balanced NPK, and recommended plant spacing.",
+                "reference_source": "PlantVillage (CC BY-SA 3.0)",
+            }
+        return {
+            "disease_name_en": f"{crop_part} — {cond_part}",
+            "disease_name_te": f"{crop_part} — {cond_part}",
+            "is_healthy": 0,
+            "pathogen_type": "Suspect pathogen (confirm via KVK / lab)",
+            "symptoms_en": f"Visual pattern matches PlantVillage class '{cond_part}' on {crop_part}.",
+            "next_steps_en": "Inspect surrounding plants for similar symptoms and consult a local KVK or plant pathologist before applying pesticides.",
+            "prevention_en": "Use certified seed/planting material, practice crop rotation, improve airflow, and avoid overhead irrigation in late afternoon.",
+            "reference_source": "PlantVillage (CC BY-SA 3.0) / ICAR IPM Guidance",
+        }
+
     def predict_leaf(
         self,
         image_path: str,
         selected_crop_key: Optional[str],
         disease_catalog: Dict[str, Dict[str, Any]],
     ) -> Dict[str, Any]:
-        batch, stats = preprocess_leaf_image(image_path)
+        input_shape = self._model.input_shape[1:3] if self.is_cnn_ready else (224, 224)
+        target_size = tuple(int(size) for size in input_shape)
+        batch, stats = preprocess_leaf_image(image_path, target_size=target_size)
+        top_predictions: List[Dict[str, Any]] = []
 
         if self.is_cnn_ready:
-            # Keras model expects [0..255] if preprocess_input layer is inside model; convert back from [-1,1]
+            # Keras model expects [0..255] because preprocess_input layer is inside model
             raw_batch = ((batch + 1.0) * 127.5).astype(np.float32)
             probs = self._model.predict(raw_batch, verbose=0)[0]
-            best_idx = int(np.argmax(probs))
+            ranked = np.argsort(probs)[::-1][:3]
+            best_idx = int(ranked[0])
             class_label = self._labels[best_idx]
             confidence_pct = round(float(probs[best_idx]) * 100.0, 1)
+            for idx in ranked:
+                lbl = self._labels[int(idx)]
+                top_predictions.append({
+                    "class_label": lbl,
+                    "confidence_pct": round(float(probs[int(idx)]) * 100.0, 1),
+                })
             model_mode = "MobileNetV2 CNN (Trained)"
         else:
             class_label, confidence_pct = self._opencv_visual_screening(
                 stats, selected_crop_key, disease_catalog
             )
+            top_predictions.append({"class_label": class_label, "confidence_pct": confidence_pct})
             model_mode = "OpenCV Visual Screening Fallback (Demo — Not CNN Weights)"
 
-        info = disease_catalog.get(class_label, {})
+        info = self._lookup_disease_info(class_label, disease_catalog)
         is_healthy = int(info.get("is_healthy", 0)) == 1
-        crop_name = class_label.split("___")[0] if "___" in class_label else (selected_crop_key or "Unknown").title()
+        crop_name = (
+            class_label.split("___")[0].replace("_", " ").strip()
+            if "___" in class_label
+            else (selected_crop_key or "Unknown").title()
+        )
         disease_name = info.get("disease_name_en", class_label.replace("___", " - ").replace("_", " "))
 
         screening_note = (
@@ -95,6 +156,7 @@ class PlantDiseaseCNN:
             "predicted_disease": disease_name,
             "disease_name_te": info.get("disease_name_te", disease_name),
             "confidence_pct": confidence_pct,
+            "top_predictions": top_predictions,
             "health_status": "Healthy" if is_healthy else "Diseased / Suspect",
             "is_healthy": is_healthy,
             "pathogen_type": info.get("pathogen_type", "Requires laboratory confirmation"),

@@ -57,5 +57,6 @@
   "lbl_irrigation": "Irrigation Available",
   "lbl_water_source": "Water Source",
   "lbl_prev_crop": "Previous Crop",
-  "lbl_ownership": "Ownership Info"
+  "lbl_ownership": "Ownership Info",
+  "nav_ai_assistant": "AI Farming Assistant"
 }

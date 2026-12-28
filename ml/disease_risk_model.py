@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import joblib
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, f1_score
-from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -23,17 +27,74 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODELS_DIR = BASE_DIR / "models"
 RISK_MODEL_PATH = MODELS_DIR / "disease_risk_model.joblib"
 RISK_METRICS_PATH = MODELS_DIR / "disease_risk_metrics.json"
+RISK_CM_PATH = MODELS_DIR / "disease_risk_confusion_matrix.png"
 DEFAULT_RISK_CSV = BASE_DIR / "data" / "datasets" / "disease_risk_demo.csv"
+REQUIRED_COLUMNS = (
+    "temperature",
+    "humidity",
+    "rainfall",
+    "previous_occurrence",
+    "crop_key",
+    "growth_stage",
+    "risk_level",
+)
+VALID_RISK_LEVELS = {"Low", "Medium", "High"}
+
+
+def compute_wetness_stress_index(temperature: float, humidity: float, rainfall: float) -> Dict[str, Any]:
+    """Transparent rule-based foliar-disease weather index (supplemental screening cue)."""
+    score = 0
+    if humidity >= 85:
+        score += 3
+    elif humidity >= 75:
+        score += 2
+    elif humidity >= 65:
+        score += 1
+
+    if 18 <= temperature <= 30:
+        score += 2
+    elif 14 <= temperature <= 34:
+        score += 1
+
+    if rainfall >= 20:
+        score += 2
+    elif rainfall >= 5:
+        score += 1
+
+    band = "High" if score >= 6 else ("Medium" if score >= 3 else "Low")
+    return {
+        "index_score": score,
+        "index_max": 7,
+        "index_band": band,
+        "note": "Simple temp/RH/rainfall favorability heuristic (non-ML cross-check; not a validated epidemiological model).",
+    }
 
 
 def train_disease_risk_model(dataset_path: Path | str | None = None) -> Dict[str, Any]:
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     csv_path = Path(dataset_path) if dataset_path else DEFAULT_RISK_CSV
     if not csv_path.exists():
+        if dataset_path:
+            raise FileNotFoundError(f"Disease risk dataset not found: {csv_path}")
         generate_synthetic_disease_risk_dataset(out_path=csv_path)
 
     df = pd.read_csv(csv_path)
-    is_synth = bool("is_synthetic_demo" in df.columns and int(df["is_synthetic_demo"].max()) == 1) or ("demo" in csv_path.name.lower())
+    df.columns = [c.strip() for c in df.columns]
+    missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
+    if missing:
+        raise ValueError(f"Dataset {csv_path} is missing required columns: {', '.join(missing)}.")
+
+    df = df.dropna(subset=list(REQUIRED_COLUMNS)).copy()
+    df["risk_level"] = df["risk_level"].astype(str).str.strip().str.title()
+    invalid_levels = sorted(set(df["risk_level"].unique()) - VALID_RISK_LEVELS)
+    if invalid_levels:
+        raise ValueError(
+            f"Invalid risk_level values {invalid_levels}. Expected subset of {sorted(VALID_RISK_LEVELS)}."
+        )
+
+    is_synth = bool(
+        "is_synthetic_demo" in df.columns and int(pd.to_numeric(df["is_synthetic_demo"], errors="coerce").fillna(0).max()) == 1
+    ) or ("demo" in csv_path.name.lower())
 
     num_cols = ["temperature", "humidity", "rainfall", "previous_occurrence"]
     cat_cols = ["crop_key", "growth_stage"]
@@ -46,13 +107,55 @@ def train_disease_risk_model(dataset_path: Path | str | None = None) -> Dict[str
         ("num", StandardScaler(), num_cols),
         ("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols),
     ])
-    clf = RandomForestClassifier(n_estimators=60, max_depth=9, min_samples_leaf=3, random_state=42, n_jobs=-1)
+    clf = RandomForestClassifier(n_estimators=80, max_depth=9, min_samples_leaf=3, random_state=42, n_jobs=-1)
     pipe = Pipeline([("pre", pre), ("clf", clf)])
     pipe.fit(X_train, y_train)
 
     y_pred = pipe.predict(X_test)
+    classes = sorted(pipe.classes_)
     acc = float(accuracy_score(y_test, y_pred))
     f1 = float(f1_score(y_test, y_pred, average="weighted", zero_division=0))
+    f1_macro = float(f1_score(y_test, y_pred, average="macro", zero_division=0))
+
+    cv_splits = min(5, int(y.value_counts().min()))
+    cv_metrics: Dict[str, Any] = {}
+    if cv_splits >= 2:
+        skf = StratifiedKFold(n_splits=cv_splits, shuffle=True, random_state=42)
+        cv_pipe = Pipeline([("pre", pre), ("clf", clf)])
+        cv_res = cross_validate(cv_pipe, X, y, cv=skf, scoring=["accuracy", "f1_macro"], n_jobs=1)
+        cv_metrics = {
+            "n_splits": cv_splits,
+            "accuracy_mean": round(float(np.mean(cv_res["test_accuracy"])), 4),
+            "accuracy_std": round(float(np.std(cv_res["test_accuracy"])), 4),
+            "f1_macro_mean": round(float(np.mean(cv_res["test_f1_macro"])), 4),
+            "f1_macro_std": round(float(np.std(cv_res["test_f1_macro"])), 4),
+        }
+
+    # Confusion matrix PNG
+    cm_labels = [lbl for lbl in ("Low", "Medium", "High") if lbl in classes]
+    cm = confusion_matrix(y_test, y_pred, labels=cm_labels)
+    fig, ax = plt.subplots(figsize=(5.2, 4.2), dpi=120)
+    im = ax.imshow(cm, interpolation="nearest", cmap="YlOrRd")
+    ax.figure.colorbar(im, ax=ax)
+    ax.set(
+        xticks=np.arange(len(cm_labels)),
+        yticks=np.arange(len(cm_labels)),
+        xticklabels=cm_labels,
+        yticklabels=cm_labels,
+        xlabel="Predicted Risk",
+        ylabel="True Risk",
+        title=(
+            f"Disease Risk Confusion Matrix (Acc: {acc*100:.1f}%)\n"
+            + ("[SYNTHETIC DEMO DATA]" if is_synth else "[SUPPLIED OBSERVED DATASET]")
+        ),
+    )
+    thresh = cm.max() / 2.0 if cm.size else 0
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            ax.text(j, i, str(cm[i, j]), ha="center", va="center", color="white" if cm[i, j] > thresh else "black")
+    fig.tight_layout()
+    fig.savefig(RISK_CM_PATH)
+    plt.close(fig)
 
     bundle = {
         "pipeline": pipe,
@@ -66,9 +169,20 @@ def train_disease_risk_model(dataset_path: Path | str | None = None) -> Dict[str
         "algorithm": "RandomForestClassifier",
         "dataset_file": csv_path.name,
         "is_synthetic_demo": is_synth,
+        "validation_scope": (
+            "Synthetic demonstration data — NOT observed regional disease records."
+            if is_synth
+            else "Trained on supplied CSV; confirm field accuracy with local KVK/epidemiological surveillance."
+        ),
+        "total_samples": int(len(df)),
+        "train_samples": int(len(X_train)),
+        "test_samples": int(len(X_test)),
         "accuracy": round(acc, 4),
         "f1_weighted": round(f1, 4),
-        "test_samples": int(len(X_test)),
+        "f1_macro": round(f1_macro, 4),
+        "cross_validation": cv_metrics,
+        "classification_report": classification_report(y_test, y_pred, output_dict=True, zero_division=0),
+        "confusion_matrix_path": f"models/{RISK_CM_PATH.name}",
     }
     RISK_METRICS_PATH.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     return metrics
@@ -156,11 +270,12 @@ class DiseaseRiskPredictor:
             ]
 
         is_synth = bool(bundle.get("is_synthetic_demo", True))
+        wetness_index = compute_wetness_stress_index(temperature, humidity, rainfall)
         model_note = (
             "Weather-based risk screening only — NOT a confirmed disease diagnosis. "
             + (
                 "Model trained on synthetic demonstration risk dataset; replace with local epidemiological records for field deployment."
-                if is_synth else "Trained on supplied validated disease risk dataset."
+                if is_synth else "Trained on supplied disease risk dataset; validate with local KVK records."
             )
         )
 
@@ -174,6 +289,7 @@ class DiseaseRiskPredictor:
             "risk_level": risk_level,
             "confidence_pct": confidence_pct,
             "probabilities": {c: round(float(p) * 100.0, 1) for c, p in zip(classes, probs)},
+            "wetness_index": wetness_index,
             "contributing_factors": factors,
             "possible_diseases": possible_diseases,
             "preventive_actions": list(dict.fromkeys(preventive_actions)),
@@ -182,7 +298,18 @@ class DiseaseRiskPredictor:
             "is_synthetic_demo": is_synth,
         }
 
+    def retrain(self, dataset_path: Optional[str] = None) -> Dict[str, Any]:
+        metrics = train_disease_risk_model(dataset_path=dataset_path)
+        self._bundle = joblib.load(RISK_MODEL_PATH)
+        return metrics
+
 
 if __name__ == "__main__":
-    res = train_disease_risk_model()
-    print(f"Saved disease risk model | Accuracy={res['accuracy']*100:.2f}% | SyntheticDemo={res['is_synthetic_demo']}")
+    parser = argparse.ArgumentParser(description="Train AgriPilot Disease Risk Model")
+    parser.add_argument("--dataset", type=str, default=None, help="Path to observed disease risk CSV")
+    args = parser.parse_args()
+    res = train_disease_risk_model(args.dataset)
+    print(
+        f"Saved disease risk model | Accuracy={res['accuracy']*100:.2f}% | "
+        f"Macro F1={res['f1_macro']*100:.2f}% | SyntheticDemo={res['is_synthetic_demo']}"
+    )

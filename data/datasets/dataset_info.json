@@ -1,6 +1,39 @@
 {
-  "status": "SYNTHETIC_DEMONSTRATION_DATA",
-  "warning": "The bundled CSV datasets (crop_recommendation_demo.csv and disease_risk_demo.csv) are synthetic demonstration datasets generated for offline academic demonstration and testing. They are NOT validated field trial datasets.",
+  "status": "REAL_CROP_DATASET_DOWNLOADED",
+  "warning": "The bundled CSV datasets (crop_recommendation_demo.csv and disease_risk_demo.csv) are synthetic demonstration datasets generated for offline academic demonstration and testing. They are NOT validated field trial datasets. The real crop recommendation dataset is a Kaggle educational benchmark, not a local field trial or official fertilizer recommendation.",
+  "apis": {
+    "open_meteo": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Geocoding, current weather and forecasts",
+      "url": "https://open-meteo.com/",
+      "license": "CC BY 4.0 attribution required; free endpoint is for non-commercial use under provider terms"
+    },
+    "nasa_power": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Daily gridded historical agriculture-weather observations",
+      "url": "https://power.larc.nasa.gov/docs/services/api/"
+    },
+    "soilgrids": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Mapped topsoil property reference estimates; not laboratory results",
+      "url": "https://rest.isric.org/soilgrids/v2.0/docs",
+      "license": "Check ISRIC data policy and attribution for reuse"
+    },
+    "ollama": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Local model inference through Ollama's localhost API",
+      "url": "https://ollama.com/"
+    },
+    "hosted_llm": {
+      "status": "optional",
+      "key_required": true,
+      "purpose": "Optional hosted assistant provider; user supplies provider credentials"
+    }
+  },
   "real_datasets_instructions": {
     "crop_recommendation": {
       "name": "Crop Recommendation Dataset (Kaggle / Atharva Ingle)",
@@ -16,12 +49,22 @@
         "rainfall",
         "label"
       ],
+      "license": "Apache-2.0 per Kaggle dataset page; preserve attribution and verify current source terms",
+      "download_command": "python data/download_datasets.py crop",
+      "downloaded": true,
       "retrain_command": "python ml/train_crop_model.py --dataset data/datasets/crop_recommendation_real.csv"
     },
     "plant_disease_images": {
       "name": "PlantVillage Leaf Disease Dataset",
-      "url": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage",
       "target_directory": "data/datasets/PlantVillage/",
+      "image_class_directory": "data/datasets/PlantVillage/raw/color/",
+      "license": "CC BY-SA 3.0 per Hugging Face dataset metadata; preserve attribution and share-alike terms",
+      "download_command": "python data/download_datasets.py plantvillage",
+      "archive_size_bytes": 2184723441,
+      "downloaded": true,
+      "image_count": 54305,
+      "class_count": 38,
       "retrain_command": "python ml/train_disease_model.py --data-dir data/datasets/PlantVillage"
     }
   }

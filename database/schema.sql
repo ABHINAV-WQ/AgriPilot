@@ -3,6 +3,45 @@
 
 PRAGMA foreign_keys = ON;
 
+CREATE TABLE IF NOT EXISTS users (
+    user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    full_name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    mobile_number TEXT UNIQUE NOT NULL,
+    preferred_language TEXT NOT NULL DEFAULT 'en',
+    is_active INTEGER NOT NULL DEFAULT 1,
+    password_salt TEXT,
+    password_hash TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS otp_verifications (
+    otp_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    contact_type TEXT NOT NULL CHECK (contact_type IN ('email', 'sms')),
+    contact_value TEXT NOT NULL,
+    purpose TEXT NOT NULL CHECK (purpose IN ('register', 'login')),
+    otp_salt TEXT NOT NULL,
+    otp_hash TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    resend_available_at TEXT NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    used_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    session_id TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    expires_at TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    revoked_at TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS farmers (
     farmer_id TEXT PRIMARY KEY,
     full_name TEXT NOT NULL,

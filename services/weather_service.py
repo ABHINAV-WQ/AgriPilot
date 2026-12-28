@@ -6,6 +6,7 @@ plus an offline district coordinate lookup and manual entry fallback.
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
 
@@ -136,3 +137,62 @@ def fetch_open_meteo_weather(
         "data_source_type": "Live",
         "provider_name": "Open-Meteo API",
     }
+
+
+def fetch_nasa_power_history(
+    latitude: float,
+    longitude: float,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    """Fetch daily historic temperature, rainfall and humidity from NASA POWER."""
+    if requests is None:
+        raise RuntimeError("The 'requests' library is not installed.")
+    if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
+        raise ValueError("Latitude or longitude is outside the valid range.")
+
+    end = date.fromisoformat(end_date) if end_date else date.today() - timedelta(days=90)
+    start = date.fromisoformat(start_date) if start_date else end - timedelta(days=29)
+    if start > end:
+        raise ValueError("Start date must not be after end date.")
+    if (end - start).days > 365:
+        raise ValueError("NASA POWER history requests are limited to one year.")
+
+    response = requests.get(
+        "https://power.larc.nasa.gov/api/temporal/daily/point",
+        params={
+            "parameters": "T2M,PRECTOTCORR,RH2M",
+            "community": "AG",
+            "longitude": longitude,
+            "latitude": latitude,
+            "start": start.strftime("%Y%m%d"),
+            "end": end.strftime("%Y%m%d"),
+            "format": "JSON",
+        },
+        timeout=30,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    parameters = payload.get("properties", {}).get("parameter", {})
+    temperatures = parameters.get("T2M", {})
+    rainfall = parameters.get("PRECTOTCORR", {})
+    humidity = parameters.get("RH2M", {})
+
+    records: List[Dict[str, Any]] = []
+    for day, temp in temperatures.items():
+        rain = rainfall.get(day)
+        rh = humidity.get(day)
+        values = (temp, rain, rh)
+        if any(value is None or float(value) <= -900 for value in values):
+            continue
+        records.append({
+            "date": f"{day[:4]}-{day[4:6]}-{day[6:8]}",
+            "temperature_c": float(temp),
+            "rainfall_mm": float(rain),
+            "humidity_pct": float(rh),
+            "data_source_type": "Historical",
+            "provider_name": "NASA POWER API",
+        })
+    if not records:
+        raise ValueError("NASA POWER returned no valid observations for this location and date range.")
+    return records

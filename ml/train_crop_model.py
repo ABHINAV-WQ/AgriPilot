@@ -28,7 +28,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -102,6 +102,64 @@ def train_crop_recommendation_model(
     rec = float(recall_score(y_test, y_pred, average="weighted", zero_division=0))
     f1 = float(f1_score(y_test, y_pred, average="weighted", zero_division=0))
 
+    # 5-fold stratified cross-validation (still same-dataset internal validation, not regional)
+    cv_splits = min(5, int(y.value_counts().min()))
+    cv_metrics: Dict[str, Any] = {}
+    if cv_splits >= 2:
+        skf = StratifiedKFold(n_splits=cv_splits, shuffle=True, random_state=42)
+        cv_pipe = Pipeline([("preprocessor", preprocessor), ("classifier", clf)])
+        cv_res = cross_validate(
+            cv_pipe,
+            X,
+            y,
+            cv=skf,
+            scoring=["accuracy", "f1_macro"],
+            n_jobs=1,
+        )
+        cv_metrics = {
+            "n_splits": cv_splits,
+            "accuracy_mean": round(float(np.mean(cv_res["test_accuracy"])), 4),
+            "accuracy_std": round(float(np.std(cv_res["test_accuracy"])), 4),
+            "f1_macro_mean": round(float(np.mean(cv_res["test_f1_macro"])), 4),
+            "f1_macro_std": round(float(np.std(cv_res["test_f1_macro"])), 4),
+        }
+
+    # Measurement-noise robustness check (simulates field soil/weather variance)
+    rng = np.random.default_rng(42)
+    noise_robustness: Dict[str, float] = {}
+    feat_stds = {col: float(X_train[col].std() or 1.0) for col in numeric_features}
+    for noise_level in (0.05, 0.10, 0.20, 0.35):
+        X_noisy = X_test.copy()
+        for col in numeric_features:
+            X_noisy[col] = X_noisy[col] + rng.normal(0.0, feat_stds[col] * noise_level, size=len(X_noisy))
+        noisy_pred = pipeline.predict(X_noisy)
+        noise_robustness[f"sigma_{int(noise_level * 100)}pct"] = round(float(accuracy_score(y_test, noisy_pred)), 4)
+
+    # Feature importances from fitted Random Forest
+    rf_fitted = pipeline.named_steps["classifier"]
+    feature_names = list(pipeline.named_steps["preprocessor"].get_feature_names_out())
+    raw_imp = rf_fitted.feature_importances_
+    feature_importances = sorted(
+        [
+            {"feature": name.replace("num__", "").replace("cat__", ""), "importance": round(float(val), 4)}
+            for name, val in zip(feature_names, raw_imp)
+        ],
+        key=lambda item: item["importance"],
+        reverse=True,
+    )
+
+    is_kaggle_benchmark = "crop_recommendation_real" in csv_path.name.lower()
+    validation_scope = (
+        "Internal random split & 5-fold CV on synthetic demonstration CSV — NOT field validation."
+        if is_synthetic
+        else (
+            "Internal random split & 5-fold CV on Kaggle educational benchmark (2,200 rows, no district/year metadata). "
+            "High accuracy reflects separable benchmark clusters, NOT verified accuracy on a specific local farm."
+            if is_kaggle_benchmark
+            else "Internal random split & 5-fold CV on user-supplied CSV. Validate with local regional field trials before advisory use."
+        )
+    )
+
     # Save confusion matrix figure
     cm = confusion_matrix(y_test, y_pred, labels=classes)
     cm_path = MODELS_DIR / "crop_confusion_matrix.png"
@@ -150,6 +208,8 @@ def train_crop_recommendation_model(
         "algorithm": "RandomForestClassifier",
         "dataset_file": csv_path.name,
         "is_synthetic_demo": is_synthetic,
+        "is_regional_validated": False,
+        "validation_scope": validation_scope,
         "total_samples": int(len(df)),
         "train_samples": int(len(X_train)),
         "test_samples": int(len(X_test)),
@@ -159,8 +219,11 @@ def train_crop_recommendation_model(
         "precision_weighted": round(prec, 4),
         "recall_weighted": round(rec, 4),
         "f1_weighted": round(f1, 4),
-        "confusion_matrix_path": str(cm_path),
-        "model_path": str(model_path),
+        "cross_validation": cv_metrics,
+        "noise_robustness": noise_robustness,
+        "feature_importances": feature_importances,
+        "confusion_matrix_path": f"models/{cm_path.name}",
+        "model_path": model_path.name,
         "classification_report": classification_report(y_test, y_pred, output_dict=True, zero_division=0),
     }
     metrics_path = MODELS_DIR / "crop_model_metrics.json"

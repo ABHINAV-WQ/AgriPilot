@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from database.db_manager import DatabaseManager
+from build_app import bundled_resources
+from services.app_paths import user_data_dir
+from tools.check_translations import audit_translation_files
+from tools.draft_translations import _translate_bundle
+from ml.disease_risk_model import REQUIRED_COLUMNS as DISEASE_RISK_REQUIRED_COLUMNS
 from ml.cnn_disease_model import PlantDiseaseCNN
 from ml.crop_model import CropRecommender
 from ml.disease_risk_model import DiseaseRiskPredictor
@@ -19,6 +25,10 @@ from services.asset_generator import ensure_all_assets
 from services.fertilizer_engine import calculate_fertilizer_plan, convert_to_hectares
 from services.report_service import generate_farmer_pdf_report
 from services.soil_analyzer import analyze_soil_health, evaluate_land_suitability
+from services.ai_assistant import FarmingAssistant
+from services.local_config import load_local_env
+from services.soilgrids_service import fetch_soilgrids_reference
+from services.weather_service import fetch_nasa_power_history
 
 
 @pytest.fixture()
@@ -34,10 +44,10 @@ def test_database_seed_and_crud(temp_db: DatabaseManager, tmp_path: Path) -> Non
 
     temp_db.add_farmer({
         "farmer_id": "FRM-TEST-01",
-        "full_name": "Srinivas Rao",
-        "mobile_number": "9988776655",
-        "village": "Tenali",
-        "district": "Guntur",
+        "full_name": "Test Farmer",
+        "mobile_number": "0000000000",
+        "village": "Test Village",
+        "district": "Test District",
         "state": "Andhra Pradesh",
         "preferred_language": "te",
         "experience_years": 12,
@@ -45,7 +55,7 @@ def test_database_seed_and_crud(temp_db: DatabaseManager, tmp_path: Path) -> Non
     })
     f = temp_db.get_farmer("FRM-TEST-01")
     assert f is not None
-    assert f["full_name"] == "Srinivas Rao"
+    assert f["full_name"] == "Test Farmer"
 
     area_ha = convert_to_hectares(2.5, "acre")
     assert abs(area_ha - 1.0117) < 0.001
@@ -56,7 +66,7 @@ def test_database_seed_and_crud(temp_db: DatabaseManager, tmp_path: Path) -> Non
         "land_area": 2.5,
         "area_unit": "acre",
         "area_hectares": area_ha,
-        "village_location": "Tenali Block A",
+        "village_location": "Test Village Block A",
         "soil_type": "Alluvial / Clay Loam",
         "irrigation_available": 1,
         "water_source": "Canal",
@@ -76,7 +86,7 @@ def test_database_seed_and_crud(temp_db: DatabaseManager, tmp_path: Path) -> Non
         "soil_depth_cm": 80.0,
         "drainage": "Moderately Drained",
         "test_date": "2026-12-01",
-        "lab_name": "Guntur Lab",
+        "lab_name": "Test Lab",
     })
     assert tid > 0
 
@@ -165,3 +175,234 @@ def test_ml_crop_and_disease_models_and_pdf(temp_db: DatabaseManager, tmp_path: 
         cultivation_stages=temp_db.get_cultivation_guide("rice"),
     )
     assert pdf_path.exists() and pdf_path.stat().st_size > 5000
+
+
+def test_external_ai_requires_opt_in_config(monkeypatch: pytest.MonkeyPatch, temp_db: DatabaseManager) -> None:
+    from services.i18n import AppContext, Translator
+    import requests
+
+    ctx = AppContext(temp_db, Translator(default_lang="en"))
+    assistant = FarmingAssistant(ctx)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("AI_API_KEY", raising=False)
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    monkeypatch.setattr(
+        "services.ai_assistant.requests.get",
+        lambda *args, **kwargs: (_ for _ in ()).throw(requests.ConnectionError("offline")),
+    )
+    monkeypatch.setattr(
+        "services.ai_assistant.requests.post",
+        lambda *args, **kwargs: (_ for _ in ()).throw(requests.ConnectionError("offline")),
+    )
+    assert assistant.external_status()[0] is False
+    ok, message = assistant.external_answer("Summary", "No external data")
+    assert ok is False
+    assert "ollama" in message.lower()
+
+
+def test_ollama_local_api_answer(monkeypatch: pytest.MonkeyPatch, temp_db: DatabaseManager) -> None:
+    from services.i18n import AppContext, Translator
+
+    ctx = AppContext(temp_db, Translator(default_lang="en"))
+    assistant = FarmingAssistant(ctx)
+    monkeypatch.setenv("AI_PROVIDER", "ollama")
+    monkeypatch.setenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    monkeypatch.setenv("OLLAMA_MODEL", "llama3.2")
+    captured = {}
+
+    class FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        @staticmethod
+        def json() -> dict:
+            return {"message": {"content": "Answer from local model"}}
+
+    def fake_post(url: str, **kwargs):
+        captured["url"] = url
+        captured["payload"] = kwargs["json"]
+        return FakeResponse()
+
+    monkeypatch.setattr("services.ai_assistant.requests.post", fake_post)
+    ok, answer = assistant.external_answer("What is my soil status?", "Saved pH: 6.5")
+    assert ok is True
+    assert answer == "Answer from local model"
+    assert captured["url"] == "http://localhost:11434/api/chat"
+    assert "Saved pH: 6.5" in captured["payload"]["messages"][1]["content"]
+
+
+def test_local_env_config_loads_without_overriding_existing_values(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config = tmp_path / ".env"
+    config.write_text('TEST_AI_KEY="local-value"\nTEST_AI_MODEL=example-model\n', encoding="utf-8")
+    monkeypatch.setenv("TEST_AI_MODEL", "already-set")
+
+    load_local_env(config)
+
+    assert os.environ["TEST_AI_KEY"] == "local-value"
+    assert os.environ["TEST_AI_MODEL"] == "already-set"
+
+
+def test_packaged_resources_exclude_local_database_and_raw_plantvillage() -> None:
+    resources = bundled_resources()
+    destinations = [destination for _, destination in resources]
+    source_paths = [source for source, _ in resources]
+
+    assert "database" in destinations
+    assert any(path.name == "schema.sql" for path in source_paths)
+    assert not any(path.name == "agripilot.db" for path in source_paths)
+    assert not any(path.name == "PlantVillage" for path in source_paths)
+    assert not any(path.name == "crop_recommendation_real.csv" for path in source_paths)
+
+
+def test_user_data_directory_uses_platform_location(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("services.app_paths.sys.platform", "win32")
+    monkeypatch.setenv("APPDATA", str(tmp_path / "Roaming"))
+    assert user_data_dir() == tmp_path / "Roaming" / "AgriPilot"
+
+    monkeypatch.setattr("services.app_paths.sys.platform", "linux")
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdg-data"))
+    assert user_data_dir() == tmp_path / "xdg-data" / "AgriPilot"
+
+
+def test_translation_audit_reports_missing_keys_and_placeholder_mismatches(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "en.json").write_text(
+        '{"complete": "Hello {name}", "missing": "Save"}', encoding="utf-8"
+    )
+    (tmp_path / "te.json").write_text(
+        '{"complete": "నమస్కారం"}', encoding="utf-8"
+    )
+    report = audit_translation_files(tmp_path, languages={"en": (), "te": ()})
+
+    assert report["languages"]["te"]["coverage_pct"] == 50.0
+    assert report["languages"]["te"]["missing_keys"] == ["missing"]
+    assert report["languages"]["te"]["placeholder_mismatches"] == ["complete"]
+    assert any("placeholder mismatch" in error for error in report["errors"])
+
+
+def test_translation_draft_preserves_key_order_and_placeholders(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    class FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        @staticmethod
+        def json() -> list:
+            return [[
+                ["@@0000@@ नमस्कार {name}\n"],
+                ["@@0001@@ आगे बढ़ें"],
+            ], "en"]
+
+    monkeypatch.setattr("tools.draft_translations.requests.get", lambda *args, **kwargs: FakeResponse())
+    translated = _translate_bundle(
+        {"welcome": "Hello {name}", "next": "Continue"},
+        "hi",
+    )
+
+    assert translated == {"welcome": "नमस्कार {name}", "next": "आगे बढ़ें"}
+
+
+def test_field_validation_templates_match_model_input_columns() -> None:
+    import csv
+
+    template_root = ROOT / "data" / "validation_templates"
+    expected = {
+        "crop_field_observations.csv": {
+            "N", "P", "K", "temperature", "humidity", "ph", "rainfall", "label"
+        },
+        "disease_risk_observations.csv": set(DISEASE_RISK_REQUIRED_COLUMNS),
+        "leaf_disease_observations.csv": {
+            "image_path", "plant_group", "location_group", "crop_key",
+            "confirmed_class", "label_source", "review_status",
+        },
+    }
+
+    for filename, required_columns in expected.items():
+        with (template_root / filename).open(encoding="utf-8", newline="") as template:
+            reader = csv.DictReader(template)
+            assert required_columns.issubset(reader.fieldnames or [])
+            assert next(reader, None) is None
+
+
+def test_nasa_power_history_parses_gridded_daily_values(monkeypatch: pytest.MonkeyPatch) -> None:
+    class FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        @staticmethod
+        def json() -> dict:
+            return {
+                "properties": {
+                    "parameter": {
+                        "T2M": {"20250101": 24.5},
+                        "PRECTOTCORR": {"20250101": 2.0},
+                        "RH2M": {"20250101": 74.0},
+                    }
+                }
+            }
+
+    monkeypatch.setattr("services.weather_service.requests.get", lambda *args, **kwargs: FakeResponse())
+    records = fetch_nasa_power_history(16.3, 80.44, "2025-01-01", "2025-01-01")
+    assert records == [{
+        "date": "2025-01-01",
+        "temperature_c": 24.5,
+        "rainfall_mm": 2.0,
+        "humidity_pct": 74.0,
+        "data_source_type": "Historical",
+        "provider_name": "NASA POWER API",
+    }]
+
+
+def test_weather_record_keeps_historical_observation_date(temp_db: DatabaseManager) -> None:
+    record_id = temp_db.save_weather_record({
+        "location_name": "Test Location",
+        "latitude": 16.3,
+        "longitude": 80.44,
+        "temperature_c": 24.5,
+        "humidity_pct": 74.0,
+        "rainfall_mm": 0.0,
+        "data_source_type": "Historical",
+        "provider_name": "NASA POWER API",
+        "recorded_at": "2025-01-01 12:00:00",
+    })
+    saved = next(row for row in temp_db.get_weather_history(100) if row["weather_id"] == record_id)
+    assert saved["recorded_at"] == "2025-01-01 12:00:00"
+
+
+def test_soilgrids_normalizes_map_value_units(monkeypatch: pytest.MonkeyPatch) -> None:
+    class FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        @staticmethod
+        def json() -> dict:
+            return {
+                "properties": {
+                    "layers": [
+                        {
+                            "name": "phh2o",
+                            "unit_measure": {"d_factor": 10},
+                            "depths": [{"values": {"mean": 65}}],
+                        },
+                        {
+                            "name": "soc",
+                            "unit_measure": {"d_factor": 10},
+                            "depths": [{"values": {"mean": 120}}],
+                        },
+                    ]
+                }
+            }
+
+    monkeypatch.setattr("services.soilgrids_service.requests.get", lambda *args, **kwargs: FakeResponse())
+    result = fetch_soilgrids_reference(16.3, 80.44)
+    assert result["values"]["phh2o"] == 6.5
+    assert result["values"]["soc"] == 12.0
+    assert result["values"]["clay"] is None

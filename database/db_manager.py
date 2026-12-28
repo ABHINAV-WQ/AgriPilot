@@ -10,14 +10,21 @@ import json
 import os
 import shutil
 import sqlite3
+import sys
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional
 
+from services.app_paths import user_data_dir
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = BASE_DIR / "database" / "agripilot.db"
+DEFAULT_DB_PATH = (
+    user_data_dir() / "agripilot.db"
+    if getattr(sys, "frozen", False)
+    else BASE_DIR / "database" / "agripilot.db"
+)
 SCHEMA_PATH = BASE_DIR / "database" / "schema.sql"
 
 
@@ -614,14 +621,15 @@ class DatabaseManager:
                 """
                 INSERT INTO weather_records (
                     location_name, latitude, longitude, temperature_c, humidity_pct,
-                    rainfall_mm, wind_kmh, forecast_summary, data_source_type, provider_name
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    rainfall_mm, wind_kmh, forecast_summary, data_source_type, provider_name, recorded_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, datetime('now')))
                 """,
                 (
                     data["location_name"], data.get("latitude"), data.get("longitude"),
                     float(data["temperature_c"]), float(data["humidity_pct"]), float(data["rainfall_mm"]),
                     float(data.get("wind_kmh", 0)), data.get("forecast_summary", ""),
                     data["data_source_type"], data.get("provider_name", "Open-Meteo"),
+                    data.get("recorded_at"),
                 ),
             )
             return int(cur.lastrowid)
