@@ -13,6 +13,7 @@ from database.db_manager import DatabaseManager
 from services.asset_generator import ensure_all_assets
 from services.i18n import AppContext, Translator
 from ui.main_window import MainWindow
+from ui.auth_dialog import AuthDialog, LanguageSelectionDialog
 
 
 def get_base_dir() -> Path:
@@ -48,7 +49,16 @@ def main() -> int:
 
     # Initialize SQLite database (tables + catalogs + clearly labeled demo records)
     db = DatabaseManager()
-    translator = Translator(default_lang="en")
+    auth = AuthDialog(db)
+    if auth.exec() != auth.DialogCode.Accepted or not auth.account:
+        return 0
+    language = auth.selected_language
+    language_dialog = LanguageSelectionDialog(db, auth.account, language)
+    if language_dialog.exec() == language_dialog.DialogCode.Accepted:
+        language = language_dialog.selected_language
+    else:
+        return 0
+    translator = Translator(default_lang=language)
     ctx = AppContext(db_manager=db, translator=translator)
 
     window = MainWindow(ctx)

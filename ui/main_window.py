@@ -22,6 +22,8 @@ from PySide6.QtWidgets import (
 )
 
 from services.i18n import AppContext
+from ui.ai_assistant import AiAssistantPage
+from services.languages import LANGUAGES
 from ui.crop_recommendation import CropRecommendationPage
 from ui.crop_suitability import CropSuitabilityPage
 from ui.cultivation import CultivationPage
@@ -58,6 +60,7 @@ class MainWindow(QMainWindow):
         ("nav_disease_cnn", "🍃"),
         ("nav_cultivation", "🌾"),
         ("nav_reports", "📄"),
+        ("nav_ai_assistant", "🤖"),
     ]
 
     def __init__(self, ctx: AppContext) -> None:
@@ -155,8 +158,11 @@ class MainWindow(QMainWindow):
         tb_lay.addWidget(self.lbl_context_pill)
 
         self.cmb_lang = QComboBox()
-        self.cmb_lang.addItem("🌐 English", "en")
-        self.cmb_lang.addItem("🌐 తెలుగు", "te")
+        for code, (english_name, native_name) in LANGUAGES.items():
+            self.cmb_lang.addItem(f"🌐 {native_name} — {english_name}", code)
+        lang_index = self.cmb_lang.findData(self.ctx.translator.language)
+        if lang_index >= 0:
+            self.cmb_lang.setCurrentIndex(lang_index)
         self.cmb_lang.currentIndexChanged.connect(self._on_lang_change)
         tb_lay.addWidget(self.cmb_lang)
 
@@ -186,6 +192,7 @@ class MainWindow(QMainWindow):
             DiseaseDetectionPage(self.ctx),
             CultivationPage(self.ctx),
             ReportsPage(self.ctx),
+            AiAssistantPage(self.ctx),
         ]
         for p in self.pages:
             self.stack.addWidget(p)

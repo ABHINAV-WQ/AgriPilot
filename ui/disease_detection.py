@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from ml.cnn_disease_model import PlantDiseaseCNN
+from services.app_paths import user_data_dir
 from services.i18n import AppContext
 from ui.widgets import CardFrame, MplCanvas, load_pixmap, make_badge
 
@@ -199,7 +200,7 @@ class DiseaseDetectionPage(QWidget):
             if not ok or frame is None:
                 QMessageBox.warning(self, "Capture Failed", "Could not capture frame from camera.")
                 return
-            out_dir = BASE_DIR / "data" / "images"
+            out_dir = user_data_dir() / "images"
             out_dir.mkdir(parents=True, exist_ok=True)
             out_path = out_dir / f"cam_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
             cv2.imwrite(str(out_path), frame)
@@ -230,10 +231,20 @@ class DiseaseDetectionPage(QWidget):
         )
         self.pb_conf.setValue(int(round(res["confidence_pct"])))
 
+        top3_html = ""
+        top_preds = res.get("top_predictions") or []
+        if len(top_preds) > 1:
+            items = [
+                f"{p['class_label'].replace('___', ': ').replace('_', ' ')} ({p['confidence_pct']:.1f}%)"
+                for p in top_preds
+            ]
+            top3_html = f"<b>Top-3 Matches:</b> " + " &nbsp;|&nbsp; ".join(items) + "<br>"
+
         self.lbl_result.setText(
             f"<b>Predicted Crop:</b> {res['predicted_crop']} &nbsp;|&nbsp; "
             f"<b>Predicted Condition:</b> {res['predicted_disease']} ({res['disease_name_te']})<br>"
-            f"<b>Pathogen:</b> {res['pathogen_type']} &nbsp;|&nbsp; <b>Mode:</b> {res['model_mode']}<br><br>"
+            f"<b>Pathogen:</b> {res['pathogen_type']} &nbsp;|&nbsp; <b>Mode:</b> {res['model_mode']}<br>"
+            f"{top3_html}<br>"
             f"<b>Symptoms:</b> {res['symptoms_en']}<br>"
             f"<b>Recommended Next Steps:</b> {res['next_steps_en']}<br>"
             f"<b>Prevention:</b> {res['prevention_en']}<br>"

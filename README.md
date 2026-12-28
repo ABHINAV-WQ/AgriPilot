@@ -61,7 +61,172 @@
 2. Press `Ctrl+Shift+P` → **Python: Select Interpreter** → choose `.venv\Scripts\python.exe` (or your Python 3.13 interpreter).
 3. Open `main.py` and click **Run Python File** (▶) or press `F5`.
 
+## Cross-platform desktop execution
+
+AgriPilot uses PySide6 and SQLite, so the same source runs on Windows, Linux and macOS:
+
+```bash
+python -m venv .venv
+# Windows: .\.venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python main.py
+```
+
+Build a native desktop package with:
+
+```bash
+python build_app.py
+```
+
+The output is written to `dist/AgriPilot/` on Windows/Linux or
+`dist/AgriPilot.app/` on macOS depending on PyInstaller and platform settings.
+The `.github/workflows/cross-platform.yml` workflow runs regression tests, checks
+translation bundles, and builds packages on Windows, Linux, and macOS. CI builds
+do not replace GUI testing on actual devices and display configurations.
+The package includes the application models and demo/reference data, but excludes
+the local SQLite database, real crop CSV, and large PlantVillage image archive.
+In packaged builds the database and camera captures are stored in the user's
+platform-specific AgriPilot data directory, not inside the application bundle.
+
+## Authentication and language behavior
+
+- New accounts and returning users are verified with OTP before the dashboard opens.
+- Development mode is used automatically when SMTP/SMS delivery is not configured.
+  It visibly labels the OTP and must not be used for production accounts.
+- Copy `.env.example` to `.env` and configure either email (`SMTP_HOST`, `SMTP_PORT`,
+  `SMTP_FROM`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_USE_TLS`) or SMS (Twilio
+  `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`, or an
+  `SMS_WEBHOOK_URL` and optional `SMS_WEBHOOK_TOKEN`). Keep credentials local and
+  ignored by Git. Test delivery before setting `APP_ENV=production`; production
+  authentication fails closed if OTP delivery is unavailable.
+- All 22 scheduled languages are selectable, but selection does not mean the whole
+  application is translated. In the keyed translation bundles, English and Telugu
+  plus 19 machine-draft languages contain all 60 English keys. The Bodo and Kashmiri
+  bundles remain at 5/60 keys (8.3%) because the draft provider does not support those
+  language codes. Other interface text is not guaranteed to be localized, and missing
+  keys fall back to English. Machine drafts are unreviewed; have native speakers review
+  them before relying on any translated farm guidance.
+- Run `python tools/check_translations.py` to see per-language key coverage and
+  missing strings. Use `--min-coverage 100` to require complete coverage; the
+  default reports current gaps while still failing on invalid files or placeholder
+  mismatches. The audit covers keyed translation files, not hard-coded UI text;
+  passing it does not certify translation quality or complete application localization.
+- `python tools/draft_translations.py` can draft incomplete supported bundles. It
+  requires internet access and sends only static English UI labels to the keyless,
+  unofficial Google Translate endpoint; it does not send farmer records. Bodo and
+  Kashmiri still require a human translator with this provider.
+
+## External AI configuration
+
+The assistant supports the local Ollama HTTP API without an API key, or hosted AI services
+with their own provider-issued credentials. It does not send records to a hosted provider unless
+the **Use AI API with saved record context** checkbox is enabled.
+
+### Local AI API (no provider key)
+
+```powershell
+Copy-Item .env.example .env
+# Install Ollama from https://ollama.com/download, then in a terminal:
+ollama pull llama3.2
+# Keep the Ollama service running and launch AgriPilot:
+python main.py
+```
+
+AgriPilot calls Ollama at `http://127.0.0.1:11434/api/chat`. Set `OLLAMA_BASE_URL` and
+`OLLAMA_MODEL` in `.env` to use a different local endpoint/model. Model downloads require
+internet and disk space; inference runs on the local machine. The Assistant reports when
+Ollama is unavailable or the selected model has not been pulled.
+
+### Hosted AI providers (optional)
+
+To select a hosted provider instead, change `AI_PROVIDER=ollama` in `.env` to `openai`,
+`gemini`, `anthropic`, or `auto`, then configure the matching credentials:
+
+```text
+# OpenAI
+AI_PROVIDER=openai
+OPENAI_API_KEY=your-key
+OPENAI_MODEL=gpt-4o-mini
+# Google Gemini
+AI_PROVIDER=gemini
+GEMINI_API_KEY=your-key
+GEMINI_MODEL=gemini-1.5-flash
+# Anthropic Claude
+AI_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your-key
+ANTHROPIC_MODEL=claude-3-5-haiku-latest
+# Generic OpenAI-compatible API
+AI_PROVIDER=auto
+AI_API_KEY=your-key
+AI_API_URL=https://provider.example/v1/chat/completions
+AI_MODEL=model-name
+```
+
+The app loads `.env` automatically. The real `.env` file is Git-ignored; only the placeholder
+`.env.example` is tracked. Never commit API keys. Weather continues to use the keyless Open-Meteo
+service; crop/disease inference uses the app's local models and datasets.
+
 ---
+
+## Public APIs and dataset acquisition
+
+The project has these API integrations; the keyless public services work without API credentials:
+
+| Integration | Use | Key required | Notes |
+|---|---|---:|---|
+| Open-Meteo | Geocoding, live weather, forecasts | No | Existing weather workflow; free use is non-commercial and requires attribution. |
+| NASA POWER | Historical gridded daily temperature, humidity, rainfall | No | Weather page can import historical observations for supplied coordinates. |
+| ISRIC SoilGrids | Mapped topsoil estimates (pH, carbon, texture and related layers) | No | Soil Testing shows estimates separately; these are not lab results. |
+| Ollama | Local chat completions | No | Install Ollama and pull `llama3.2`; model inference is local. |
+| Hosted LLM providers | Optional assistant | Yes | Provider account/key is user-supplied; no credentials are bundled. |
+
+Real crop recommendation data has been downloaded to
+`data/datasets/crop_recommendation_real.csv` (2,200 rows, eight expected columns).
+It is a Kaggle educational benchmark rather than a regionally validated crop advisory.
+The Random Forest was trained on this file and evaluated on a random held-out split
+(440 records; 99.55% accuracy). This is not a geographic or independent field validation;
+do not interpret the score as field-ready agricultural accuracy. See
+`models/crop_model_metrics.json`.
+
+The PlantVillage image dataset has been downloaded locally from the public Hugging Face mirror:
+54,305 labeled images across 38 class folders, licensed CC BY-SA 3.0 per its dataset card.
+Attribution is kept in `data/datasets/PlantVillage/ATTRIBUTION.txt`. Check the source card and
+preserve share-alike obligations before redistributing it.
+
+The MobileNetV2 disease CNN has been trained and is loaded by the app when TensorFlow is
+installed. The saved model was trained for 25 epochs on up to 250 images per class
+(9,402 images total; 7,520 train, 941 validation, 941 test) at 128x128 resolution.
+On the stratified random image-level test split it achieved 93.84% top-1 accuracy,
+98.83% top-3 accuracy, and 93.83% macro F1. These are controlled PlantVillage benchmark
+results only: the split is not grouped by plant, location, or near-duplicate image, so
+these scores do not establish real-field performance. See
+`models/cnn_disease_metrics.json` and `models/cnn_confusion_matrix.png`.
+
+```powershell
+python data/download_datasets.py plantvillage
+python ml/train_disease_model.py --data-dir data/datasets/PlantVillage --img-size 128 --max-per-class 250 --epochs 25
+```
+
+The PlantVillage transfer is resumable using `curl`; its archive is about 2.18 GB.
+The crop CSV is served via Kaggle and may require account credentials. Set
+`KAGGLE_USERNAME` and `KAGGLE_KEY` only if prompted; never commit them. To download
+all supported datasets:
+
+```powershell
+python data/download_datasets.py all
+```
+
+The machine-readable API status, source URLs, licenses, and download state are in
+`data/datasets/dataset_info.json`. Demo crop and disease-risk CSVs remain explicitly synthetic.
+Install TensorFlow (`pip install tensorflow`) to enable the trained CNN. Without TensorFlow,
+the app uses its clearly labeled visual-screening fallback.
+
+Blank field-data templates are in `data/validation_templates/` for crop observations,
+disease-risk observations, and expert-labeled leaf images. They contain headers only,
+not validation records. Use consented, non-identifying data; keep plant/location groups
+separate when forming a test set to reduce near-duplicate leakage. These templates do
+not themselves establish regional model performance.
 
 ## Real Dataset Replacement Instructions
 
@@ -72,10 +237,12 @@
      python -m ml.train_crop_model --dataset data/datasets/crop_recommendation_real.csv
      ```
 - **PlantVillage Leaf Disease Dataset (MobileNetV2 CNN)**:
-  1. Install TensorFlow (`pip install tensorflow`) and download [PlantVillage](https://www.kaggle.com/datasets/emmarex/plantdisease) into `data/datasets/PlantVillage/`.
-  2. Train the MobileNetV2 model:
+  1. Install TensorFlow (`pip install tensorflow`) and download the dataset using the
+     project downloader above (or place the licensed class-folder images under
+     `data/datasets/PlantVillage/`).
+  2. Reproduce the capped CPU training run:
      ```powershell
-     python ml/train_disease_model.py --data-dir data/datasets/PlantVillage --epochs 10
+     python ml/train_disease_model.py --data-dir data/datasets/PlantVillage --img-size 128 --max-per-class 250 --epochs 25
      ```
 
 ---

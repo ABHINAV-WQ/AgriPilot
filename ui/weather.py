@@ -22,7 +22,11 @@ from PySide6.QtWidgets import (
 )
 
 from services.i18n import AppContext
-from services.weather_service import fetch_open_meteo_weather
+from services.weather_service import (
+    fetch_nasa_power_history,
+    fetch_open_meteo_weather,
+    resolve_coordinates,
+)
 from ui.widgets import CardFrame, MplCanvas, StatCard, make_badge
 
 
@@ -83,6 +87,9 @@ class WeatherPage(QWidget):
         btn_fetch = QPushButton("🌐 Fetch Live Open-Meteo Weather")
         btn_fetch.setObjectName("SecondaryBtn")
         btn_fetch.clicked.connect(self._fetch_live)
+        btn_nasa = QPushButton("🛰️ Import NASA POWER 30-day history")
+        btn_nasa.setObjectName("SecondaryBtn")
+        btn_nasa.clicked.connect(self._fetch_nasa_history)
 
         self.sp_temp = QDoubleSpinBox(); self.sp_temp.setRange(-10.0, 55.0); self.sp_temp.setValue(28.5); self.sp_temp.setSuffix(" °C")
         self.sp_rh = QDoubleSpinBox(); self.sp_rh.setRange(5.0, 100.0); self.sp_rh.setValue(74.0); self.sp_rh.setSuffix(" %")
@@ -95,6 +102,7 @@ class WeatherPage(QWidget):
         form.addRow("Latitude (optional):", self.ed_lat)
         form.addRow("Longitude (optional):", self.ed_lon)
         form.addRow("", btn_fetch)
+        form.addRow("", btn_nasa)
         form.addRow("Temperature:", self.sp_temp)
         form.addRow("Relative Humidity:", self.sp_rh)
         form.addRow("Rainfall / Precip:", self.sp_rain)
@@ -171,6 +179,52 @@ class WeatherPage(QWidget):
                 "Offline / Fetch Unavailable",
                 f"Could not fetch live Open-Meteo weather ({exc}).\nYou can enter weather manually offline below.",
             )
+
+    def _fetch_nasa_history(self) -> None:
+        location = self.ed_location.text().strip() or "Krishna"
+        try:
+            if self.ed_lat.text().strip() and self.ed_lon.text().strip():
+                latitude, longitude = float(self.ed_lat.text()), float(self.ed_lon.text())
+            else:
+                coordinates = resolve_coordinates(location)
+                if coordinates is None:
+                    raise ValueError("Could not resolve location; enter its latitude and longitude.")
+                latitude, longitude, _ = coordinates
+            records = fetch_nasa_power_history(latitude, longitude)
+            for record in records:
+                self.ctx.db.save_weather_record({
+                    "location_name": location,
+                    "latitude": latitude,
+                    "longitude": longitude,
+                    "temperature_c": record["temperature_c"],
+                    "humidity_pct": record["humidity_pct"],
+                    "rainfall_mm": record["rainfall_mm"],
+                    "wind_kmh": 0.0,
+                    "forecast_summary": f"NASA POWER observation date: {record['date']}",
+                    "data_source_type": "Historical",
+                    "provider_name": record["provider_name"],
+                    "recorded_at": f"{record['date']} 12:00:00",
+                })
+            self.sp_temp.setValue(records[-1]["temperature_c"])
+            self.sp_rh.setValue(records[-1]["humidity_pct"])
+            self.sp_rain.setValue(records[-1]["rainfall_mm"])
+            self._plot_forecast([
+                {
+                    "date": row["date"],
+                    "temp_max": row["temperature_c"],
+                    "precip_mm": row["rainfall_mm"],
+                }
+                for row in records
+            ])
+            self.ctx.set_weather_id(self.ctx.db.get_latest_weather()["weather_id"])
+            QMessageBox.information(
+                self,
+                "NASA POWER History Imported",
+                f"Imported {len(records)} daily historical observations from NASA POWER. "
+                "These are gridded estimates, not local weather-station measurements.",
+            )
+        except Exception as exc:
+            QMessageBox.warning(self, "NASA POWER unavailable", str(exc))
 
     def _save_manual(self) -> None:
         loc = self.ed_location.text().strip() or "Manual Field Entry"

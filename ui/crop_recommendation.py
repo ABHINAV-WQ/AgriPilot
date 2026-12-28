@@ -299,21 +299,43 @@ class CropRecommendationPage(QWidget):
         if not m:
             return
         is_synth = m.get("is_synthetic_demo", True)
+        ds_file = m.get("dataset_file", "")
         if is_synth:
             self.lbl_model_banner.setText(
                 "⚠️ DEMONSTRATION MODEL NOTICE: Currently loaded Random Forest model was trained on "
                 "'crop_recommendation_demo.csv' (SYNTHETIC demonstration data). Do not treat as validated clinical agronomic advice without retraining on a real regional dataset."
             )
+        elif "crop_recommendation_real" in ds_file.lower():
+            self.lbl_model_banner.setText(
+                f"ℹ️ BENCHMARK MODEL ({ds_file}, {m.get('total_samples')} rows): High random-split accuracy on the Kaggle "
+                "educational dataset is NOT regional/farm validation. Cross-check with Module 5 Land Suitability and local KVK advice."
+            )
         else:
             self.lbl_model_banner.setText(
-                f"✅ Trained on custom dataset: {m.get('dataset_file')} ({m.get('total_samples')} samples)."
+                f"ℹ️ Trained on supplied dataset: {ds_file} ({m.get('total_samples')} samples). "
+                "Verify locally with field trials before advisory use."
             )
+        cv = m.get("cross_validation") or {}
+        cv_html = (
+            f"<br><b>{cv['n_splits']}-Fold CV:</b> {cv['accuracy_mean']*100:.2f}% ± {cv['accuracy_std']*100:.2f}% "
+            f"(Macro F1: {cv['f1_macro_mean']*100:.2f}%)"
+            if cv
+            else ""
+        )
+        rob = m.get("noise_robustness") or {}
+        rob_html = (
+            f"<br><b>Noise Robustness (±10% / ±35% std):</b> "
+            f"{rob.get('sigma_10pct', 0)*100:.1f}% / {rob.get('sigma_35pct', 0)*100:.1f}%"
+            if rob
+            else ""
+        )
         self.lbl_metrics.setText(
             f"<b>Algorithm:</b> {m.get('algorithm')} &nbsp;|&nbsp; <b>Classes:</b> {m.get('num_classes')}<br>"
             f"<b>Train/Test:</b> {m.get('train_samples')}/{m.get('test_samples')} &nbsp;|&nbsp; "
             f"<b>Accuracy:</b> {m.get('accuracy', 0)*100:.2f}% &nbsp;|&nbsp; "
             f"<b>Precision:</b> {m.get('precision_weighted', 0)*100:.2f}% &nbsp;|&nbsp; "
             f"<b>F1:</b> {m.get('f1_weighted', 0)*100:.2f}%"
+            f"{cv_html}{rob_html}"
         )
         cm_path = m.get("confusion_matrix_path", "")
         if cm_path and Path(cm_path).exists():

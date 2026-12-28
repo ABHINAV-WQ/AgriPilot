@@ -191,25 +191,71 @@ def generate_synthetic_disease_risk_dataset(
 
 def write_dataset_manifest() -> Path:
     DATASETS_DIR.mkdir(parents=True, exist_ok=True)
+    real_crop = DATASETS_DIR / "crop_recommendation_real.csv"
+    plant_village = DATASETS_DIR / "PlantVillage"
     manifest = {
-        "status": "SYNTHETIC_DEMONSTRATION_DATA",
+        "status": "REAL_CROP_DATASET_DOWNLOADED" if real_crop.exists() else "SYNTHETIC_DEMONSTRATION_DATA",
         "warning": (
             "The bundled CSV datasets (crop_recommendation_demo.csv and disease_risk_demo.csv) "
             "are synthetic demonstration datasets generated for offline academic demonstration and testing. "
-            "They are NOT validated field trial datasets."
+            "They are NOT validated field trial datasets. The real crop recommendation dataset is a "
+            "Kaggle educational benchmark, not a local field trial or official fertilizer recommendation."
         ),
+        "apis": {
+            "open_meteo": {
+                "status": "integrated",
+                "key_required": False,
+                "purpose": "Geocoding, current weather and forecasts",
+                "url": "https://open-meteo.com/",
+                "license": "CC BY 4.0 attribution required; free endpoint is for non-commercial use under provider terms",
+            },
+            "nasa_power": {
+                "status": "integrated",
+                "key_required": False,
+                "purpose": "Daily gridded historical agriculture-weather observations",
+                "url": "https://power.larc.nasa.gov/docs/services/api/",
+            },
+            "soilgrids": {
+                "status": "integrated",
+                "key_required": False,
+                "purpose": "Mapped topsoil property reference estimates; not laboratory results",
+                "url": "https://rest.isric.org/soilgrids/v2.0/docs",
+                "license": "Check ISRIC data policy and attribution for reuse",
+            },
+            "ollama": {
+                "status": "integrated",
+                "key_required": False,
+                "purpose": "Local model inference through Ollama's localhost API",
+                "url": "https://ollama.com/",
+            },
+            "hosted_llm": {
+                "status": "optional",
+                "key_required": True,
+                "purpose": "Optional hosted assistant provider; user supplies provider credentials",
+            },
+        },
         "real_datasets_instructions": {
             "crop_recommendation": {
                 "name": "Crop Recommendation Dataset (Kaggle / Atharva Ingle)",
                 "url": "https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset",
                 "target_file": "data/datasets/crop_recommendation_real.csv",
                 "required_columns": ["N", "P", "K", "temperature", "humidity", "ph", "rainfall", "label"],
+                "license": "Apache-2.0 per Kaggle dataset page; preserve attribution and verify current source terms",
+                "download_command": "python data/download_datasets.py crop",
+                "downloaded": real_crop.exists(),
                 "retrain_command": "python ml/train_crop_model.py --dataset data/datasets/crop_recommendation_real.csv",
             },
             "plant_disease_images": {
                 "name": "PlantVillage Leaf Disease Dataset",
-                "url": "https://www.kaggle.com/datasets/emmarex/plantdisease",
+                "url": "https://huggingface.co/datasets/mohanty/PlantVillage",
                 "target_directory": "data/datasets/PlantVillage/",
+                "image_class_directory": "data/datasets/PlantVillage/raw/color/",
+                "license": "CC BY-SA 3.0 per Hugging Face dataset metadata; preserve attribution and share-alike terms",
+                "download_command": "python data/download_datasets.py plantvillage",
+                "archive_size_bytes": 2184723441,
+                "downloaded": (plant_village / ".download_complete").is_file(),
+                "image_count": 54305 if (plant_village / ".download_complete").is_file() else None,
+                "class_count": 38 if (plant_village / ".download_complete").is_file() else None,
                 "retrain_command": "python ml/train_disease_model.py --data-dir data/datasets/PlantVillage",
             },
         },

@@ -1,4 +1,4 @@
-"""Internationalization (English & Telugu) and Shared Application Context."""
+"""Internationalization and shared application context."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from PySide6.QtCore import QObject, Signal
+from services.languages import LANGUAGES
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -14,7 +15,7 @@ TRANSLATIONS_DIR = BASE_DIR / "translations"
 
 
 class Translator(QObject):
-    """Loads en.json / te.json and notifies UI widgets on language change."""
+    """Loads translation resources and notifies UI widgets on language change."""
 
     language_changed = Signal(str)
 
@@ -25,7 +26,7 @@ class Translator(QObject):
         self.reload()
 
     def reload(self) -> None:
-        for code in ("en", "te"):
+        for code in LANGUAGES:
             path = TRANSLATIONS_DIR / f"{code}.json"
             if path.exists():
                 self._bundles[code] = json.loads(path.read_text(encoding="utf-8"))
@@ -37,7 +38,7 @@ class Translator(QObject):
         return self._lang
 
     def set_language(self, lang: str) -> None:
-        if lang not in ("en", "te"):
+        if lang not in LANGUAGES:
             lang = "en"
         if lang != self._lang:
             self._lang = lang
@@ -49,6 +50,14 @@ class Translator(QObject):
             return bundle[key]
         en_bundle = self._bundles.get("en", {})
         return en_bundle.get(key, default if default is not None else key)
+
+    def coverage(self, lang: Optional[str] = None) -> float:
+        code = lang or self._lang
+        en_keys = set(self._bundles.get("en", {}).keys())
+        if not en_keys:
+            return 0.0
+        local_keys = set(self._bundles.get(code, {}).keys())
+        return round(len(en_keys & local_keys) / len(en_keys) * 100.0, 1)
 
 
 class AppContext(QObject):
