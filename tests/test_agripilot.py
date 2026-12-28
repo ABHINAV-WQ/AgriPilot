@@ -26,6 +26,7 @@ from services.fertilizer_engine import calculate_fertilizer_plan, convert_to_hec
 from services.report_service import generate_farmer_pdf_report
 from services.soil_analyzer import analyze_soil_health, evaluate_land_suitability
 from services.ai_assistant import FarmingAssistant
+from services.connectivity import has_internet_connection
 from services.local_config import load_local_env
 from services.soilgrids_service import fetch_soilgrids_reference
 from services.weather_service import fetch_nasa_power_history
@@ -35,6 +36,35 @@ from services.weather_service import fetch_nasa_power_history
 def temp_db(tmp_path: Path) -> DatabaseManager:
     db_file = tmp_path / "test_agripilot.db"
     return DatabaseManager(db_path=db_file)
+
+
+def test_internet_check_accepts_successful_https_endpoint(monkeypatch: pytest.MonkeyPatch) -> None:
+    class FakeResponse:
+        status_code = 204
+        text = ""
+
+    monkeypatch.setattr("services.connectivity.requests.get", lambda *args, **kwargs: FakeResponse())
+    assert has_internet_connection() is True
+
+
+def test_internet_check_rejects_offline_and_captive_portal(monkeypatch: pytest.MonkeyPatch) -> None:
+    class CaptivePortalResponse:
+        status_code = 200
+        text = "<html>Sign in to Wi-Fi</html>"
+
+    def fake_get(*args: object, **kwargs: object) -> CaptivePortalResponse:
+        return CaptivePortalResponse()
+
+    monkeypatch.setattr("services.connectivity.requests.get", fake_get)
+    assert has_internet_connection() is False
+
+    def offline_get(*args: object, **kwargs: object) -> None:
+        import requests
+
+        raise requests.ConnectionError("offline")
+
+    monkeypatch.setattr("services.connectivity.requests.get", offline_get)
+    assert has_internet_connection() is False
 
 
 def test_database_seed_and_crud(temp_db: DatabaseManager, tmp_path: Path) -> None:
@@ -231,6 +261,37 @@ def test_ollama_local_api_answer(monkeypatch: pytest.MonkeyPatch, temp_db: Datab
     assert answer == "Answer from local model"
     assert captured["url"] == "http://localhost:11434/api/chat"
     assert "Saved pH: 6.5" in captured["payload"]["messages"][1]["content"]
+    assert "general farming questions" in captured["payload"]["messages"][0]["content"]
+
+
+def test_assistant_request_runs_off_the_ui_thread() -> None:
+    import threading
+    from PySide6.QtCore import QCoreApplication, QEventLoop, QTimer
+    from ui.ai_assistant import _AssistantRequestThread
+
+    app = QCoreApplication.instance() or QCoreApplication([])
+    main_thread_id = threading.get_ident()
+    worker_thread_ids = []
+    results = []
+
+    class FakeAssistant:
+        def external_answer(self, question: str, context: str) -> tuple[bool, str]:
+            worker_thread_ids.append(threading.get_ident())
+            return True, f"{question}: {context}"
+
+    loop = QEventLoop()
+    worker = _AssistantRequestThread(FakeAssistant(), "question", "context")
+    worker.completed.connect(lambda ok, answer: results.append((ok, answer)))
+    worker.finished.connect(loop.quit)
+    QTimer.singleShot(5000, loop.quit)
+    worker.start()
+    loop.exec()
+    worker.wait()
+
+    assert results == [(True, "question: context")]
+    assert worker_thread_ids and worker_thread_ids[0] != main_thread_id
+    worker.deleteLater()
+    app.processEvents()
 
 
 def test_local_env_config_loads_without_overriding_existing_values(

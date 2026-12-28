@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import platform
+import plistlib
 import subprocess
 import sys
 from pathlib import Path
@@ -44,7 +45,20 @@ def main() -> int:
             raise FileNotFoundError(f"Required packaged resource is missing: {source}")
         command.extend(["--add-data", f"{source}{separator}{destination}"])
     command.append("main.py")
-    return subprocess.call(command, cwd=ROOT)
+    result = subprocess.call(command, cwd=ROOT)
+    if result != 0:
+        return result
+    if platform.system() == "Darwin":
+        info_plist = ROOT / "dist" / "AgriPilot.app" / "Contents" / "Info.plist"
+        if info_plist.is_file():
+            with info_plist.open("rb") as source:
+                metadata = plistlib.load(source)
+            metadata["NSLocationUsageDescription"] = (
+                "AgriPilot uses your approximate location only when you request a weather lookup."
+            )
+            with info_plist.open("wb") as target:
+                plistlib.dump(metadata, target)
+    return 0
 
 
 if __name__ == "__main__":

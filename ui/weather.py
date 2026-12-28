@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QCoreApplication, QLocationPermission, QPermission, Qt
+from PySide6.QtPositioning import QGeoPositionInfoSource
 from PySide6.QtWidgets import (
     QComboBox,
     QDoubleSpinBox,
@@ -36,6 +37,8 @@ class WeatherPage(QWidget):
     def __init__(self, ctx: AppContext, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.ctx = ctx
+        self._position_source: Optional[QGeoPositionInfoSource] = None
+        self._location_request_pending = False
         self._build_ui()
         self.ctx.context_changed.connect(self.refresh)
         self.ctx.translator.language_changed.connect(self.retranslate)
@@ -84,6 +87,12 @@ class WeatherPage(QWidget):
         self.ed_lon = QLineEdit("")
         self.ed_lon.setPlaceholderText("Optional")
 
+        self.btn_location = QPushButton("📍 Use Current Location")
+        self.btn_location.setObjectName("SecondaryBtn")
+        self.btn_location.clicked.connect(self._request_current_location)
+        self.lbl_location_status = QLabel("Location is not accessed unless you request it.")
+        self.lbl_location_status.setWordWrap(True)
+
         btn_fetch = QPushButton("🌐 Fetch Live Open-Meteo Weather")
         btn_fetch.setObjectName("SecondaryBtn")
         btn_fetch.clicked.connect(self._fetch_live)
@@ -101,6 +110,8 @@ class WeatherPage(QWidget):
         form.addRow("District / Location:", self.ed_location)
         form.addRow("Latitude (optional):", self.ed_lat)
         form.addRow("Longitude (optional):", self.ed_lon)
+        form.addRow("", self.btn_location)
+        form.addRow("Location status:", self.lbl_location_status)
         form.addRow("", btn_fetch)
         form.addRow("", btn_nasa)
         form.addRow("Temperature:", self.sp_temp)
@@ -179,6 +190,103 @@ class WeatherPage(QWidget):
                 "Offline / Fetch Unavailable",
                 f"Could not fetch live Open-Meteo weather ({exc}).\nYou can enter weather manually offline below.",
             )
+
+    def _request_current_location(self) -> None:
+        if self._location_request_pending:
+            return
+        consent = QMessageBox.question(
+            self,
+            "Allow location while using AgriPilot?",
+            "AgriPilot will request your approximate location once while this app is open "
+            "to fill the weather coordinates. It will not track you in the background. "
+            "Coordinates are sent to Open-Meteo or NASA POWER only when you request weather "
+            "and are saved with the resulting weather records.",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No,
+        )
+        if consent != QMessageBox.Yes:
+            return
+
+        self._location_request_pending = True
+        permission = QLocationPermission()
+        permission.setAvailability(QLocationPermission.Availability.WhenInUse)
+        permission.setAccuracy(QLocationPermission.Accuracy.Approximate)
+        permission_status = QCoreApplication.checkPermission(permission)
+        if permission_status == Qt.PermissionStatus.Granted:
+            self._start_location_request()
+        elif permission_status == Qt.PermissionStatus.Undetermined:
+            QCoreApplication.requestPermission(permission, self, self._on_location_permission)
+        else:
+            self._location_request_pending = False
+            QMessageBox.information(
+                self,
+                "Location permission denied",
+                "Allow location for AgriPilot in your device's privacy settings, then try again.",
+            )
+
+    def _on_location_permission(self, permission: QPermission) -> None:
+        if permission.status() == Qt.PermissionStatus.Granted:
+            self._start_location_request()
+        else:
+            self._location_request_pending = False
+            QMessageBox.information(
+                self,
+                "Location permission denied",
+                "Location was not accessed. You can enter coordinates manually or allow "
+                "location for AgriPilot in your device's privacy settings.",
+            )
+
+    def _start_location_request(self) -> None:
+        source = QGeoPositionInfoSource.createDefaultSource(self)
+        if source is None:
+            self._location_request_pending = False
+            self.lbl_location_status.setText("No device location provider is available.")
+            QMessageBox.warning(
+                self,
+                "Location unavailable",
+                "No system location provider is available. Turn on Location Services in "
+                "device settings, or enter coordinates manually.",
+            )
+            return
+
+        self._position_source = source
+        self.btn_location.setEnabled(False)
+        self.lbl_location_status.setText("Waiting for an approximate location fix (up to 15 seconds)...")
+        source.positionUpdated.connect(self._on_location_received)
+        source.errorOccurred.connect(self._on_location_error)
+        source.requestUpdate(15000)
+
+    def _on_location_received(self, position) -> None:
+        coordinate = position.coordinate()
+        self._clear_position_source()
+        if not coordinate.isValid():
+            QMessageBox.warning(self, "Location unavailable", "The device returned an invalid location.")
+            return
+
+        self.ed_lat.setText(f"{coordinate.latitude():.6f}")
+        self.ed_lon.setText(f"{coordinate.longitude():.6f}")
+        self.ed_location.setText("Current location")
+        self.lbl_location_status.setText(
+            "Approximate coordinates are ready. They are sent only when you request weather."
+        )
+
+    def _on_location_error(self, _error) -> None:
+        self._clear_position_source()
+        self.lbl_location_status.setText("Location unavailable; check device location settings and try again.")
+        QMessageBox.warning(
+            self,
+            "Location unavailable",
+            "The device could not provide a location. Check that Location Services are on, "
+            "that AgriPilot is allowed to use them, and try again.",
+        )
+
+    def _clear_position_source(self) -> None:
+        source = self._position_source
+        self._position_source = None
+        self._location_request_pending = False
+        self.btn_location.setEnabled(True)
+        if source is not None:
+            source.deleteLater()
 
     def _fetch_nasa_history(self) -> None:
         location = self.ed_location.text().strip() or "Krishna"
