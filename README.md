@@ -1,6 +1,6 @@
 # AgriPilot – AI-Based Intelligent Farming Desktop Application
 
-**AgriPilot** is an integrated Windows desktop application built with **Python, PySide6, SQLite, Scikit-learn, TensorFlow/Keras (MobileNetV2), OpenCV, Matplotlib, Joblib, ReportLab, and Requests**. It connects every step of precision farming—from farmer & land registration through soil health analysis, crop suitability screening, ML crop recommendation, precision fertilizer calculation, weather integration, disease risk prediction, leaf disease screening, 11-stage cultivation guidance, and PDF advisory report generation—into one offline-capable desktop workspace with **English & Telugu** (`తెలుగు`) language support.
+**AgriPilot** is an integrated cross-platform desktop application built with **Python, PySide6, SQLite, Scikit-learn, TensorFlow/Keras (MobileNetV2), OpenCV, Matplotlib, Joblib, ReportLab, and Requests**. It connects every step of precision farming—from farmer & land registration through soil health analysis, crop suitability screening, ML crop recommendation, precision fertilizer calculation, weather integration, disease risk prediction, leaf disease screening, 11-stage cultivation guidance, and PDF advisory report generation—into one workspace with **English & Telugu** (`తెలుగు`) language support. An active internet connection is required before the application starts; local database records and bundled models remain on the device.
 
 ---
 
@@ -63,7 +63,7 @@
 
 ## Cross-platform desktop execution
 
-AgriPilot uses PySide6 and SQLite, so the same source runs on Windows, Linux and macOS:
+AgriPilot uses PySide6 and SQLite, so the same source runs on Windows, Linux and macOS. An active internet connection is checked at startup:
 
 ```bash
 python -m venv .venv
@@ -72,6 +72,8 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python main.py
 ```
+
+If neither connectivity-check endpoint can be reached, AgriPilot displays an error and exits. The check contacts Google or Cloudflare over HTTPS without sending farmer data. Local records are still stored on the device, but the application will not open offline.
 
 Build a native desktop package with:
 

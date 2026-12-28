@@ -7,10 +7,11 @@ import sys
 from pathlib import Path
 
 from PySide6.QtGui import QColor, QPalette
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from database.db_manager import DatabaseManager
 from services.asset_generator import ensure_all_assets
+from services.connectivity import has_internet_connection
 from services.i18n import AppContext, Translator
 from ui.main_window import MainWindow
 from ui.auth_dialog import AuthDialog, LanguageSelectionDialog
@@ -27,6 +28,15 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("AgriPilot")
     app.setStyle("Fusion")
+
+    if not has_internet_connection():
+        QMessageBox.critical(
+            None,
+            "Internet connection required",
+            "AgriPilot requires an active internet connection to start. "
+            "Connect to the internet and reopen the application.",
+        )
+        return 1
 
     # Force clean light palette so Windows Dark Mode never overrides card/label contrast
     light_pal = QPalette()
