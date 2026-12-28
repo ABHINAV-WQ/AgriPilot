@@ -131,7 +131,7 @@ class MainWindow(QMainWindow):
         sb_scroll.setWidget(sb_inner)
         sb_lay.addWidget(sb_scroll, 1)
 
-        lbl_offline = QLabel("🟢 Offline Core Ready")
+        lbl_offline = QLabel("🌐 Internet required at startup")
         lbl_offline.setStyleSheet("color: #C8E6C9; font-size: 11px; padding: 4px;")
         sb_lay.addWidget(lbl_offline)
         root_lay.addWidget(sidebar)
