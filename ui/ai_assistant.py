@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Optional
 
+from PySide6.QtCore import QThread, Signal
 from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
@@ -30,12 +31,26 @@ from services.ai_assistant import FarmingAssistant
 from ui.widgets import CardFrame, MplCanvas
 
 
+class _AssistantRequestThread(QThread):
+    completed = Signal(bool, str)
+
+    def __init__(self, assistant: FarmingAssistant, question: str, context: str, parent=None) -> None:
+        super().__init__(parent)
+        self.assistant = assistant
+        self.question = question
+        self.context = context
+
+    def run(self) -> None:
+        self.completed.emit(*self.assistant.external_answer(self.question, self.context))
+
+
 class AiAssistantPage(QWidget):
     def __init__(self, ctx, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self.ctx = ctx
         self.assistant = FarmingAssistant(ctx)
         self.speech = QTextToSpeech(self) if QTextToSpeech is not None else None
+        self._assistant_thread: Optional[_AssistantRequestThread] = None
         self._build_ui()
 
     def _build_ui(self) -> None:
@@ -62,23 +77,27 @@ class AiAssistantPage(QWidget):
         self.input.returnPressed.connect(self._send)
 
         controls = QHBoxLayout()
-        send_btn = QPushButton("Send")
-        send_btn.setObjectName("PrimaryBtn")
-        send_btn.clicked.connect(self._send)
+        self.send_btn = QPushButton("Send")
+        self.send_btn.setObjectName("PrimaryBtn")
+        self.send_btn.clicked.connect(self._send)
         self.voice_btn = QPushButton("🔊 Speak latest answer")
         self.voice_btn.setObjectName("SecondaryBtn")
         self.voice_btn.clicked.connect(self._speak)
         self.listen_btn = QPushButton("🎤 Voice input")
         self.listen_btn.setObjectName("SecondaryBtn")
         self.listen_btn.clicked.connect(self._listen)
-        controls.addWidget(send_btn)
+        controls.addWidget(self.send_btn)
         controls.addWidget(self.voice_btn)
         controls.addWidget(self.listen_btn)
         controls.addStretch()
 
         chat_layout.addWidget(chat_title)
-        self.external_toggle = QCheckBox("Use AI API with saved record context")
+        self.external_toggle = QCheckBox("Use AI with saved record context")
         available, status = self.assistant.external_status()
+        local_ollama_ready = status.startswith("Ollama local API ready")
+        if local_ollama_ready:
+            self.external_toggle.setText("Use local Ollama AI with saved record context")
+            self.external_toggle.setChecked(True)
         self.external_status_label = QLabel(status)
         self.external_status_label.setStyleSheet("color: #64748B; font-size: 11px;")
         self.external_toggle.setEnabled(available)
@@ -104,19 +123,38 @@ class AiAssistantPage(QWidget):
 
     def _send(self) -> None:
         question = self.input.text().strip()
-        if not question:
+        if not question or self._assistant_thread is not None:
             return
         answer = self.assistant.answer(question)
         self.chat.append(f"\nYou: {question}")
-        self.chat.append(f"Assistant: {answer}")
         if self.external_toggle.isChecked():
-            ok, external_answer = self.assistant.external_answer(question, answer)
-            if ok:
-                self.chat.append(f"External AI: {external_answer}")
-            else:
-                self.chat.append(f"External AI: {external_answer}")
+            self.chat.append("Assistant: Thinking...")
+            self.input.clear()
+            self.input.setEnabled(False)
+            self.send_btn.setEnabled(False)
+            self._plot()
+            self._assistant_thread = _AssistantRequestThread(self.assistant, question, answer, self)
+            self._assistant_thread.completed.connect(self._on_ai_answer)
+            self._assistant_thread.finished.connect(self._on_ai_thread_finished)
+            self._assistant_thread.start()
+            return
+        self.chat.append(f"Assistant: {answer}")
         self.input.clear()
         self._plot()
+
+    def _on_ai_answer(self, succeeded: bool, answer: str) -> None:
+        if succeeded:
+            self.chat.append(f"Assistant: {answer}")
+        else:
+            self.chat.append(f"Assistant: AI response failed: {answer}")
+
+    def _on_ai_thread_finished(self) -> None:
+        thread = self._assistant_thread
+        self._assistant_thread = None
+        if thread is not None:
+            thread.deleteLater()
+        self.input.setEnabled(True)
+        self.send_btn.setEnabled(True)
 
     def _speak(self) -> None:
         if self.speech is None:

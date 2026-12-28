@@ -24,7 +24,7 @@
 6. **Module 5 – Crop-Specific Land Suitability**: Evaluates `S1 / S2 / S3 / N` across 10 crops with crop cards, factor breakdown, and comparison chart.
 7. **Module 6 – ML Crop Recommendation**: Random Forest (`Scikit-learn`) predicting top-3 ranked crops with confidence bars, input validation, missing-value imputation, confusion matrix, and custom CSV retraining.
 8. **Module 7 – Precision Fertilizer Recommendation**: Computes DAP (18% N, 46% P₂O₅), Urea (46% N), and MOP (60% K₂O) per hectare and total land area, **enforcing the critical rule to deduct N supplied by DAP before computing Urea** and raising a mandatory review warning if DAP-N exceeds target N.
-9. **Module 8 – Weather Integration**: Optional live/forecast retrieval via Open-Meteo API + offline Indian district coordinate lookup + manual offline fallback with explicit `Live / Forecast / Historical / Manual Entry` badges.
+9. **Module 8 – Weather Integration**: Live/forecast retrieval via Open-Meteo, NASA POWER history, manual entry, and optional one-time approximate device location after explicit consent.
 10. **Module 9 – Disease Risk Prediction**: Random Forest weather-disease risk classifier (`Low / Medium / High`) with probability chart, contributing factors, associated diseases, and preventive actions.
 11. **Module 10 – CNN Plant Disease Detection**: TensorFlow/Keras MobileNetV2 + OpenCV preprocessing pipeline (`ml/train_disease_model.py` & `ml/cnn_disease_model.py`), with transparent OpenCV visual lesion screening fallback when TensorFlow/PlantVillage weights are not yet trained.
 12. **Module 11 – Complete Cultivation Guidance**: Bilingual 11-stage visual timeline (Land Prep to Post-Harvest) with SQLite progress tracking.
@@ -75,6 +75,8 @@ python main.py
 
 If neither connectivity-check endpoint can be reached, AgriPilot displays an error and exits. The check contacts Google or Cloudflare over HTTPS without sending farmer data. Local records are still stored on the device, but the application will not open offline.
 
+On the Weather page, **Use Current Location** first asks for in-app consent and then requests approximate location permission for **while AgriPilot is in use**. AgriPilot requests a single location fix; it does not track in the background. Coordinates are sent to Open-Meteo or NASA POWER only after you request weather/history and are saved with the resulting weather records. Location Services must be enabled in the operating system, and device/provider support can vary. You can decline and enter coordinates manually.
+
 Build a native desktop package with:
 
 ```bash
@@ -124,6 +126,9 @@ platform-specific AgriPilot data directory, not inside the application bundle.
 The assistant supports the local Ollama HTTP API without an API key, or hosted AI services
 with their own provider-issued credentials. It does not send records to a hosted provider unless
 the **Use AI API with saved record context** checkbox is enabled.
+When the local Ollama API is ready, the assistant selects it by default and shows a thinking
+message while its answer is generated in the background. Hosted providers remain unchecked
+until you explicitly opt in.
 
 ### Local AI API (no provider key)
 

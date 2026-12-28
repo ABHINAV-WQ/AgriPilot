@@ -62,9 +62,11 @@ class FarmingAssistant:
                 {
                     "role": "system",
                     "content": (
-                        "You are AgriPilot's agricultural assistant. Use only supplied saved "
-                        "farm context. Do not invent fertilizer doses, crop predictions or "
-                        "diagnoses. Say when evidence is missing and recommend agronomist review."
+                        "You are AgriPilot's agricultural assistant. Answer general farming "
+                        "questions using general knowledge, and use saved context only for claims "
+                        "about this user's farm. Never invent saved records, crop predictions, "
+                        "diagnoses, or precise fertilizer doses. State uncertainty and recommend "
+                        "local agronomist review for field-specific decisions."
                     ),
                 },
                 {

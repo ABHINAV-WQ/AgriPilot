@@ -261,6 +261,37 @@ def test_ollama_local_api_answer(monkeypatch: pytest.MonkeyPatch, temp_db: Datab
     assert answer == "Answer from local model"
     assert captured["url"] == "http://localhost:11434/api/chat"
     assert "Saved pH: 6.5" in captured["payload"]["messages"][1]["content"]
+    assert "general farming questions" in captured["payload"]["messages"][0]["content"]
+
+
+def test_assistant_request_runs_off_the_ui_thread() -> None:
+    import threading
+    from PySide6.QtCore import QCoreApplication, QEventLoop, QTimer
+    from ui.ai_assistant import _AssistantRequestThread
+
+    app = QCoreApplication.instance() or QCoreApplication([])
+    main_thread_id = threading.get_ident()
+    worker_thread_ids = []
+    results = []
+
+    class FakeAssistant:
+        def external_answer(self, question: str, context: str) -> tuple[bool, str]:
+            worker_thread_ids.append(threading.get_ident())
+            return True, f"{question}: {context}"
+
+    loop = QEventLoop()
+    worker = _AssistantRequestThread(FakeAssistant(), "question", "context")
+    worker.completed.connect(lambda ok, answer: results.append((ok, answer)))
+    worker.finished.connect(loop.quit)
+    QTimer.singleShot(5000, loop.quit)
+    worker.start()
+    loop.exec()
+    worker.wait()
+
+    assert results == [(True, "question: context")]
+    assert worker_thread_ids and worker_thread_ids[0] != main_thread_id
+    worker.deleteLater()
+    app.processEvents()
 
 
 def test_local_env_config_loads_without_overriding_existing_values(
