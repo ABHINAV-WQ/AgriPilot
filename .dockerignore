@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+.pytest_cache
+.env
+.env.*
+agripilot-storage
+database/*.db
+database/*.db-*
+database/*.db-journal
+data/datasets/PlantVillage
+data/datasets/crop_recommendation_real.csv

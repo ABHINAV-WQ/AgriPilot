@@ -1,0 +1,37 @@
+{
+  "status": "machine_translation_drafts_unreviewed",
+  "generated_at_utc": "2026-12-28T04:45:02.295741+00:00",
+  "provider": "Google Translate web endpoint (keyless, unofficial)",
+  "source_language": "en",
+  "translated_languages": [
+    "as",
+    "bn",
+    "doi",
+    "gu",
+    "hi",
+    "kn",
+    "kok",
+    "mai",
+    "ml",
+    "mni",
+    "mr",
+    "ne",
+    "or",
+    "pa",
+    "sa",
+    "sat",
+    "sd",
+    "ta",
+    "ur"
+  ],
+  "provider_language_codes": {
+    "kok": "gom",
+    "mni": "mni-Mtei"
+  },
+  "not_supported_by_provider": [
+    "brx",
+    "ks"
+  ],
+  "review_required_before_agricultural_use": true,
+  "warning": "Machine-generated UI text has not been reviewed by native speakers. This status does not certify translation quality or complete localization of hard-coded interface text."
+}

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Build / PyInstaller
+build/
+dist/
+*.spec
+*.egg-info/
+
+# Local SQLite databases & backups
+database/*.db
+*.db-journal
+agripilot-storage/
+
+# Large local datasets & runtime captures
+data/datasets/PlantVillage/
+data/datasets/.downloads/
+data/images/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store

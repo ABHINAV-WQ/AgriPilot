@@ -1,0 +1,108 @@
+{
+  "status": "MODELS_TRAINED_REQUIRES_FIELD_VALIDATION",
+  "warning": "AgriPilot ML models and software rules are decision-support/screening aids, NOT official lab or field prescriptions. disease_risk_demo.csv is synthetic demonstration data; crop_recommendation_real.csv is a Kaggle educational benchmark (not farm-level regional validation); PlantVillage is a controlled-background image benchmark (not field validation).",
+  "trained_models": {
+    "crop_recommender": {
+      "path": "models/crop_rf_model.joblib",
+      "metrics_path": "models/crop_model_metrics.json",
+      "dataset": "crop_recommendation_real.csv",
+      "is_regional_validated": false
+    },
+    "disease_risk": {
+      "path": "models/disease_risk_model.joblib",
+      "metrics_path": "models/disease_risk_metrics.json",
+      "dataset": "disease_risk_demo.csv",
+      "is_synthetic_demo": true,
+      "replace_command": "python -m ml.disease_risk_model --dataset path/to/observed_disease_risk.csv",
+      "required_columns": [
+        "temperature",
+        "humidity",
+        "rainfall",
+        "previous_occurrence",
+        "crop_key",
+        "growth_stage",
+        "risk_level"
+      ]
+    },
+    "plant_disease_cnn": {
+      "trained": true,
+      "path": "models/plant_disease_mobilenetv2.keras",
+      "labels_path": "models/plant_disease_labels.json",
+      "metrics_path": "models/cnn_disease_metrics.json",
+      "confusion_matrix_path": "models/cnn_confusion_matrix.png",
+      "num_classes": 38,
+      "test_accuracy": 0.9384,
+      "test_top3_accuracy": 0.9883,
+      "test_f1_macro": 0.9383,
+      "max_per_class": 250,
+      "is_field_validated": false
+    }
+  },
+  "apis": {
+    "open_meteo": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Geocoding, current weather and forecasts",
+      "url": "https://open-meteo.com/",
+      "license": "CC BY 4.0 attribution required; free endpoint is for non-commercial use under provider terms"
+    },
+    "nasa_power": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Daily gridded historical agriculture-weather observations",
+      "url": "https://power.larc.nasa.gov/docs/services/api/"
+    },
+    "soilgrids": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Mapped topsoil property reference estimates; not laboratory results",
+      "url": "https://rest.isric.org/soilgrids/v2.0/docs",
+      "license": "Check ISRIC data policy and attribution for reuse"
+    },
+    "ollama": {
+      "status": "integrated",
+      "key_required": false,
+      "purpose": "Local model inference through Ollama's localhost API",
+      "url": "https://ollama.com/"
+    },
+    "hosted_llm": {
+      "status": "optional",
+      "key_required": true,
+      "purpose": "Optional hosted assistant provider; user supplies provider credentials"
+    }
+  },
+  "real_datasets_instructions": {
+    "crop_recommendation": {
+      "name": "Crop Recommendation Dataset (Kaggle / Atharva Ingle)",
+      "url": "https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset",
+      "target_file": "data/datasets/crop_recommendation_real.csv",
+      "required_columns": [
+        "N",
+        "P",
+        "K",
+        "temperature",
+        "humidity",
+        "ph",
+        "rainfall",
+        "label"
+      ],
+      "license": "Apache-2.0 per Kaggle dataset page; preserve attribution and verify current source terms",
+      "download_command": "python data/download_datasets.py crop",
+      "downloaded": true,
+      "retrain_command": "python ml/train_crop_model.py --dataset data/datasets/crop_recommendation_real.csv"
+    },
+    "plant_disease_images": {
+      "name": "PlantVillage Leaf Disease Dataset",
+      "url": "https://huggingface.co/datasets/mohanty/PlantVillage",
+      "target_directory": "data/datasets/PlantVillage/",
+      "image_class_directory": "data/datasets/PlantVillage/raw/color/",
+      "license": "CC BY-SA 3.0 per Hugging Face dataset metadata; preserve attribution and share-alike terms",
+      "download_command": "python data/download_datasets.py plantvillage",
+      "archive_size_bytes": 2184723441,
+      "downloaded": true,
+      "image_count": 54305,
+      "class_count": 38,
+      "retrain_command": "python ml/train_disease_model.py --data-dir data/datasets/PlantVillage"
+    }
+  }
+}

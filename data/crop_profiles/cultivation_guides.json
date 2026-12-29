@@ -1,0 +1,195 @@
+{
+  "stages_template": [
+    {
+      "stage_number": 1,
+      "stage_key": "land_preparation",
+      "stage_name_en": "1. Land Preparation",
+      "stage_name_te": "1. నేల తయారీ",
+      "image_path": "assets/illustrations/stage_1_land.png"
+    },
+    {
+      "stage_number": 2,
+      "stage_key": "seed_selection",
+      "stage_name_en": "2. Seed Selection",
+      "stage_name_te": "2. విత్తన ఎంపిక",
+      "image_path": "assets/illustrations/stage_2_seed.png"
+    },
+    {
+      "stage_number": 3,
+      "stage_key": "seed_treatment",
+      "stage_name_en": "3. Seed Treatment",
+      "stage_name_te": "3. విత్తన శుద్ధి",
+      "image_path": "assets/illustrations/stage_3_treatment.png"
+    },
+    {
+      "stage_number": 4,
+      "stage_key": "sowing",
+      "stage_name_en": "4. Sowing / Transplanting",
+      "stage_name_te": "4. విత్తడం / నాటు వేయడం",
+      "image_path": "assets/illustrations/stage_4_sowing.png"
+    },
+    {
+      "stage_number": 5,
+      "stage_key": "irrigation",
+      "stage_name_en": "5. Irrigation Management",
+      "stage_name_te": "5. నీటి యాజమాన్యం",
+      "image_path": "assets/illustrations/stage_5_irrigation.png"
+    },
+    {
+      "stage_number": 6,
+      "stage_key": "fertilizer_application",
+      "stage_name_en": "6. Fertilizer Application",
+      "stage_name_te": "6. ఎరువుల యాజమాన్యం",
+      "image_path": "assets/illustrations/stage_6_fertilizer.png"
+    },
+    {
+      "stage_number": 7,
+      "stage_key": "weed_management",
+      "stage_name_en": "7. Weed Management",
+      "stage_name_te": "7. కలుపు నివారణ",
+      "image_path": "assets/illustrations/stage_7_weed.png"
+    },
+    {
+      "stage_number": 8,
+      "stage_key": "pest_disease_monitoring",
+      "stage_name_en": "8. Pest & Disease Monitoring",
+      "stage_name_te": "8. పురుగులు & తెగుళ్ల పర్యవేక్షణ",
+      "image_path": "assets/illustrations/stage_8_pest.png"
+    },
+    {
+      "stage_number": 9,
+      "stage_key": "crop_growth_monitoring",
+      "stage_name_en": "9. Crop Growth Monitoring",
+      "stage_name_te": "9. పంట పెరుగుదల పర్యవేక్షణ",
+      "image_path": "assets/illustrations/stage_9_growth.png"
+    },
+    {
+      "stage_number": 10,
+      "stage_key": "harvesting",
+      "stage_name_en": "10. Harvesting",
+      "stage_name_te": "10. పంట కోత",
+      "image_path": "assets/illustrations/stage_10_harvest.png"
+    },
+    {
+      "stage_number": 11,
+      "stage_key": "post_harvest",
+      "stage_name_en": "11. Post-Harvest Handling",
+      "stage_name_te": "11. కోత అనంతర జాగ్రత్తలు",
+      "image_path": "assets/illustrations/stage_11_postharvest.png"
+    }
+  ],
+  "crop_overrides": {
+    "rice": {
+      "1": {
+        "activity_en": "Summer ploughing + 2-3 wet puddlings + laser land leveling.",
+        "activity_te": "వేసవి దుక్కి + 2-3 దఫాలుగా దమ్ము చేసి నేలను చదును చేయండి.",
+        "timing_en": "15-20 days before transplanting",
+        "timing_te": "నాటుకు 15-20 రోజుల ముందు",
+        "precautions_en": "Strengthen field bunds to prevent water and nutrient seepage.",
+        "precautions_te": "నీరు మరియు పోషకాలు వృథా కాకుండా గట్లను బలంగా వేయండి.",
+        "crop_instructions_en": "Incorporate 5 t/ha well-decomposed FYM or green manure (Dhaincha) before final puddling.",
+        "crop_instructions_te": "చివరి దమ్ము ముందు ఎకరాకు 2 టన్నుల పశువుల ఎరువు లేదా జీలుగ వేయండి."
+      },
+      "2": {
+        "activity_en": "Select certified high-yielding variety (e.g., BPT-5204, MTU-1010, RNR-15048).",
+        "activity_te": "ధృవీకరించబడిన అధిక దిగుబడి వంగడాలను (BPT-5204, RNR-15048) ఎంచుకోండి.",
+        "timing_en": "25-30 days prior to main field transplanting",
+        "timing_te": "ప్రధాన పొలంలో నాటుకు 25-30 రోజుల ముందు",
+        "precautions_en": "Verify germination percentage (>80%) before nursery sowing.",
+        "precautions_te": "నారు పోసే ముందు విత్తన మొలక శాతం (>80%) పరీక్షించండి.",
+        "crop_instructions_en": "Seed rate: 50 kg/ha for fine grain; 60-75 kg/ha for bold grain.",
+        "crop_instructions_te": "సన్న రకాలకు హెక్టారుకు 50 కిలోలు, దొడ్డు రకాలకు 60-75 కిలోల విత్తనం."
+      },
+      "3": {
+        "activity_en": "Treat seeds with recommended bio-agent (Trichoderma / Pseudomonas) or approved seed dresser.",
+        "activity_te": "సిఫార్సు చేసిన జీవ శిలీంధ్రనాశని (ట్రైకోడెర్మా) తో విత్తన శుద్ధి చేయండి.",
+        "timing_en": "24 hours before nursery sowing",
+        "timing_te": "నారు పోయడానికి 24 గంటల ముందు",
+        "precautions_en": "Wear gloves and mask; keep treated seeds away from food/livestock.",
+        "precautions_te": "చేతి తొడుగులు మరియు మాస్క్ ధరించండి; విత్తనాలను పిల్లలకు దూరంగా ఉంచండి.",
+        "crop_instructions_en": "Soak seeds for 24h and incubate in moist gunny bag for 24-36h until sprouting.",
+        "crop_instructions_te": "విత్తనాలను 24 గంటలు నానబెట్టి, తడి గోనె సంచిలో 24-36 గంటలు మండె కట్టండి."
+      },
+      "4": {
+        "activity_en": "Transplant 21-25 day old seedlings at 20x15 cm spacing (2-3 seedlings/hill).",
+        "activity_te": "21-25 రోజుల వయస్సు గల నారును 20x15 సెం.మీ దూరంలో నాటండి.",
+        "timing_en": "Kharif: June-July | Rabi: Nov-Dec",
+        "timing_te": "ఖరీఫ్: జూన్-జూలై | రబీ: నవంబర్-డిసెంబర్",
+        "precautions_en": "Avoid deep planting (>3 cm) to encourage vigorous tillering.",
+        "precautions_te": "నారును 3 సెం.మీ కంటే లోతుగా నాటవద్దు.",
+        "crop_instructions_en": "Leave 20 cm alleyways every 2 meters for aeration and pest monitoring.",
+        "crop_instructions_te": "గాలి వెలుతురు కోసం ప్రతి 2 మీటర్లకు 20 సెం.మీ ఖాళీ బాటలు వదలండి."
+      },
+      "5": {
+        "activity_en": "Maintain 2-5 cm thin film of water; practice Alternate Wetting and Drying (AWD) during vegetative stage.",
+        "activity_te": "పొలంలో 2-5 సెం.మీ పల్చటి నీరు ఉంచండి; ఆరబెట్టి తడిపే పద్ధతి పాటించండి.",
+        "timing_en": "Throughout active growth; drain 10 days before harvest",
+        "timing_te": "పంట కాలమంతా; కోతకు 10 రోజుల ముందు నీరు తీసివేయండి",
+        "precautions_en": "Never allow moisture stress during panicle initiation and flowering.",
+        "precautions_te": "పొట్ట దశ మరియు పూత దశలో నీటి ఎద్దడి రాకుండా చూడండి.",
+        "crop_instructions_en": "Use AWD pipes to save up to 20-25% irrigation water without yield loss.",
+        "crop_instructions_te": "AWD పైపుల ద్వారా నీటిని 20-25% వరకు ఆదా చేయవచ్చు."
+      },
+      "6": {
+        "activity_en": "Apply full P2O5 & K2O as basal; split Nitrogen in 3 doses (Basal, Tillering, Panicle Initiation).",
+        "activity_te": "భాస్వరం మరియు పొటాష్ పూర్తిగా నాటు సమయంలో; నత్రజనిని 3 దఫాలుగా వేయండి.",
+        "timing_en": "0 DAT, 20-25 DAT, and 45-50 DAT",
+        "timing_te": "నాటు సమయం, 20-25 రోజులు మరియు 45-50 రోజుల్లో",
+        "precautions_en": "Drain standing water slightly before Urea top-dressing to cut volatilization loss.",
+        "precautions_te": "యూరియా వేసే ముందు నిల్వ నీటిని కొద్దిగా తగ్గించండి.",
+        "crop_instructions_en": "Apply Zinc Sulphate (25 kg/ha) if soil test shows Zn < 0.6 ppm.",
+        "crop_instructions_te": "నేలలో జింక్ లోపం ఉంటే హెక్టారుకు 25 కిలోల జింక్ సల్ఫేట్ వేయండి."
+      },
+      "7": {
+        "activity_en": "Cono-weeder operation or hand weeding at 20 and 40 DAT.",
+        "activity_te": "నాటిన 20 మరియు 40 రోజులకు కోనోవీడర్ లేదా చేతితో కలుపు తీయండి.",
+        "timing_en": "Critical weed-free period: 15-45 DAT",
+        "timing_te": "కీలక కలుపు నియంత్రణ కాలం: 15-45 రోజులు",
+        "precautions_en": "Ensure thin moisture during mechanical weeding.",
+        "precautions_te": "కోనోవీడర్ నడిపేటప్పుడు పొలంలో తేలికపాటి నీరు ఉండేలా చూడండి.",
+        "crop_instructions_en": "Check bunds for Echinochloa and sedges.",
+        "crop_instructions_te": "ఊద మరియు తుంగ గడ్డి నియంత్రణపై దృష్టి పెట్టండి."
+      },
+      "8": {
+        "activity_en": "Install pheromone traps (8/ha) for Yellow Stem Borer; scout weekly for BPH, Blast, BLB.",
+        "activity_te": "హెక్టారుకు 8 లింగాకర్షక బుట్టలు పెట్టండి; సుడిదోమ, అగ్గితెగులు కోసం వారానికి ఒకసారి తనిఖీ చేయండి.",
+        "timing_en": "Weekly from 20 DAT to grain filling",
+        "timing_te": "నాటిన 20 రోజుల నుండి గింజ గట్టిపడే వరకు",
+        "precautions_en": "Avoid calendar spraying; act only when Economic Threshold Level (ETL) is crossed.",
+        "precautions_te": "నష్టపరిమితి స్థాయి దాటితేనే నిపుణుల సలహాతో మందులు వాడండి.",
+        "crop_instructions_en": "Use AgriPilot Disease Risk & Leaf Scanner modules during cloudy/humid weeks.",
+        "crop_instructions_te": "మబ్బు మరియు తేమ ఎక్కువగా ఉన్నప్పుడు ఆగ్రీపైలట్ రోగ నిర్ధారణ టూల్ ఉపయోగించండి."
+      },
+      "9": {
+        "activity_en": "Monitor tiller count (target 350-400 panicles/m2) and leaf color chart (LCC).",
+        "activity_te": "పిలకల సంఖ్య మరియు పత్ర హరిత పట్టిక (LCC) ద్వారా ఆకు రంగును పరిశీలించండి.",
+        "timing_en": "25 DAT, 45 DAT, 70 DAT",
+        "timing_te": "25, 45 మరియు 70 రోజుల వద్ద",
+        "precautions_en": "Excess dark green foliage attracts stem borer and leaf blast.",
+        "precautions_te": "అధిక నత్రజని వల్ల ఆకులు మరీ ముదురు ఆకుపచ్చగా మారితే తెగుళ్లు పెరుగుతాయి.",
+        "crop_instructions_en": "Record crop stage in AgriPilot for accurate fertilizer and risk tracking.",
+        "crop_instructions_te": "సరైన సలహాల కోసం ప్రస్తుత పంట దశను నమోదు చేయండి."
+      },
+      "10": {
+        "activity_en": "Harvest when 80-85% of spikelets turn golden yellow and moisture is ~20-22%.",
+        "activity_te": "80-85% వెన్నులు బంగారు రంగులోకి మారినప్పుడు పంట కోయండి.",
+        "timing_en": "30-35 days after 50% flowering",
+        "timing_te": "50% పూత వచ్చిన 30-35 రోజుల తర్వాత",
+        "precautions_en": "Avoid delayed harvesting to prevent shattering and lodging.",
+        "precautions_te": "కోత ఆలస్యం చేస్తే గింజలు రాలిపోయే ప్రమాదం ఉంది.",
+        "crop_instructions_en": "Use combine harvester or sickle harvesting followed by immediate threshing.",
+        "crop_instructions_te": "కోత యంత్రంతో లేదా కూలీలతో కోసి వెంటనే నూర్పిడి చేయండి."
+      },
+      "11": {
+        "activity_en": "Clean, sun-dry grain gradually to 12-13% moisture, and store in dry airtight/hermetic bags.",
+        "activity_te": "ధాన్యాన్ని శుభ్రం చేసి 12-13% తేమ వరకు ఎండబెట్టి పొడి సంచుల్లో నిల్వ చేయండి.",
+        "timing_en": "Within 24-48 hours of threshing",
+        "timing_te": "నూర్పిడి చేసిన 24-48 గంటల్లోపు",
+        "precautions_en": "Do not dry directly on hot tar roads; store bags on wooden pallets away from walls.",
+        "precautions_te": "ధాన్యాన్ని గోడలకు ఆనించకుండా చెక్క పలకలపై నిల్వ చేయండి.",
+        "crop_instructions_en": "Inspect stored grain monthly for storage weevils and moisture.",
+        "crop_instructions_te": "నిల్వ చేసిన ధాన్యాన్ని నెలకోసారి పురుగుల కోసం తనిఖీ చేయండి."
+      }
+    }
+  }
+}

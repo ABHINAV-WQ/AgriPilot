@@ -1,0 +1,35 @@
+services:
+  agripilot:
+    build: .
+    container_name: agripilot
+    expose:
+      - "8000"
+    environment:
+      APP_ENV: production
+      AGRIPILOT_DB_PATH: /app/persist/agripilot.db
+    env_file:
+      - .env
+    volumes:
+      - ./agripilot-storage:/app/persist
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    container_name: agripilot-caddy
+    depends_on:
+      - agripilot
+    environment:
+      AGRIPILOT_DOMAIN: ${AGRIPILOT_DOMAIN:?Set AGRIPILOT_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

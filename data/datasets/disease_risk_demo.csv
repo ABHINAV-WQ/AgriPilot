@@ -1,0 +1,2401 @@
+crop_key,temperature,humidity,rainfall,growth_stage,previous_occurrence,risk_level,is_synthetic_demo
+groundnut,16.33,80.45,18.59,Maturity,0,Medium,1
+wheat,31.8,81.91,11.23,Maturity,0,Medium,1
+maize,24.84,65.88,71.67,Flowering,0,High,1
+chickpea,20.46,70.73,11.49,Grain/Pod Filling,1,High,1
+cotton,29.01,78.8,26.8,Maturity,0,High,1
+groundnut,19.32,56.63,40.26,Vegetative,0,High,1
+maize,28.32,82.51,8.42,Flowering,0,High,1
+cotton,34.12,61.54,2.68,Flowering,1,Low,1
+rice,31.0,92.42,9.94,Seedling,0,Medium,1
+rice,24.82,55.79,2.53,Seedling,0,Low,1
+maize,28.78,90.29,2.48,Grain/Pod Filling,0,Medium,1
+rice,24.92,68.01,15.52,Grain/Pod Filling,0,Medium,1
+soybean,33.5,66.36,10.89,Flowering,0,Low,1
+wheat,21.04,83.27,15.55,Vegetative,0,High,1
+tomato,12.0,47.66,37.88,Maturity,1,Medium,1
+chickpea,19.54,79.64,55.32,Grain/Pod Filling,0,Medium,1
+tomato,25.21,86.89,47.93,Seedling,0,High,1
+rice,24.81,99.0,11.9,Vegetative,0,High,1
+soybean,24.29,66.5,4.26,Flowering,0,Medium,1
+rice,35.09,61.65,61.05,Flowering,1,Medium,1
+chickpea,26.59,78.68,12.86,Maturity,1,Medium,1
+sugarcane,28.73,56.02,8.06,Vegetative,0,Medium,1
+cotton,24.33,66.76,47.81,Flowering,0,Medium,1
+chickpea,31.65,82.46,18.33,Flowering,0,Medium,1
+rice,21.66,76.56,17.95,Vegetative,1,High,1
+wheat,23.9,69.68,8.14,Grain/Pod Filling,0,Low,1
+rice,15.78,85.87,50.05,Vegetative,0,High,1
+chickpea,29.94,63.82,26.74,Seedling,0,Medium,1
+groundnut,22.81,57.58,9.1,Flowering,0,Medium,1
+soybean,28.87,97.76,72.63,Seedling,1,High,1
+tomato,32.68,65.2,0.59,Seedling,1,Low,1
+chickpea,24.95,86.85,16.47,Seedling,0,High,1
+chickpea,28.88,66.17,9.68,Seedling,0,Low,1
+rice,24.35,70.76,23.81,Seedling,0,Medium,1
+cotton,22.27,66.22,25.0,Vegetative,0,Medium,1
+sugarcane,27.08,83.47,2.94,Seedling,0,Medium,1
+chickpea,29.98,89.83,5.9,Maturity,0,Medium,1
+sugarcane,27.77,55.2,5.09,Grain/Pod Filling,0,Low,1
+wheat,28.68,53.81,0.76,Seedling,0,Low,1
+rice,25.42,73.52,11.66,Flowering,0,Medium,1
+cotton,25.13,87.34,17.01,Vegetative,1,High,1
+tomato,30.66,80.34,16.15,Vegetative,1,High,1
+sugarcane,20.41,60.51,2.96,Grain/Pod Filling,1,Medium,1
+groundnut,26.06,60.61,17.26,Maturity,1,High,1
+wheat,25.28,72.36,58.31,Seedling,0,High,1
+groundnut,26.92,87.14,56.48,Maturity,0,High,1
+groundnut,31.2,69.35,25.13,Seedling,1,Medium,1
+rice,27.26,99.0,38.12,Vegetative,0,High,1
+maize,28.35,70.32,19.18,Vegetative,0,Medium,1
+soybean,23.75,68.03,14.58,Grain/Pod Filling,0,Low,1
+tomato,38.52,49.06,48.6,Grain/Pod Filling,0,Low,1
+chickpea,18.45,73.86,6.72,Seedling,0,Low,1
+chickpea,30.93,97.54,19.77,Flowering,0,High,1
+maize,21.37,86.72,45.77,Vegetative,0,High,1
+groundnut,30.32,54.83,7.42,Seedling,0,Low,1
+cotton,24.74,70.66,11.57,Flowering,0,Medium,1
+soybean,30.4,82.14,38.93,Flowering,1,High,1
+tomato,21.79,91.85,20.66,Maturity,0,High,1
+cotton,32.41,49.13,16.21,Seedling,1,Medium,1
+groundnut,28.95,67.99,5.15,Grain/Pod Filling,0,Low,1
+tomato,27.35,75.14,12.59,Maturity,0,Medium,1
+groundnut,25.93,72.97,55.08,Seedling,0,High,1
+wheat,33.4,35.48,17.42,Vegetative,1,Medium,1
+soybean,22.36,81.37,0.8,Flowering,0,Medium,1
+sugarcane,22.16,81.1,15.73,Grain/Pod Filling,0,Medium,1
+groundnut,33.43,91.64,4.61,Vegetative,1,High,1
+chickpea,30.34,70.76,8.2,Maturity,1,Medium,1
+groundnut,20.95,68.31,17.81,Grain/Pod Filling,1,High,1
+maize,20.42,56.05,0.16,Grain/Pod Filling,1,Medium,1
+maize,31.22,49.78,16.63,Maturity,0,Low,1
+soybean,24.01,89.11,1.05,Maturity,0,Medium,1
+maize,24.58,84.95,3.11,Seedling,0,Medium,1
+wheat,28.07,59.61,42.3,Flowering,0,Medium,1
+maize,29.44,89.15,12.0,Vegetative,0,High,1
+sugarcane,21.94,99.0,28.52,Maturity,0,High,1
+chickpea,29.47,60.72,8.08,Maturity,1,High,1
+chilli,31.84,72.01,103.61,Seedling,0,Medium,1
+maize,27.85,97.68,11.92,Maturity,0,High,1
+wheat,30.14,61.72,120.0,Vegetative,1,High,1
+tomato,29.62,99.0,17.47,Seedling,0,High,1
+tomato,20.27,61.63,7.65,Maturity,0,Low,1
+sugarcane,23.11,92.22,7.79,Flowering,1,High,1
+groundnut,21.5,85.77,19.11,Grain/Pod Filling,0,High,1
+cotton,27.22,57.59,3.66,Seedling,0,Low,1
+tomato,29.21,53.32,24.33,Seedling,1,Medium,1
+sugarcane,24.46,62.09,11.95,Seedling,0,Low,1
+cotton,19.81,69.18,22.94,Seedling,1,Medium,1
+sugarcane,33.66,61.79,21.75,Grain/Pod Filling,1,Low,1
+rice,30.08,84.71,8.41,Grain/Pod Filling,0,Medium,1
+soybean,28.34,76.08,58.52,Flowering,1,High,1
+wheat,26.94,88.37,8.43,Maturity,1,High,1
+sugarcane,32.95,77.03,3.67,Seedling,1,Medium,1
+maize,20.63,47.55,14.06,Vegetative,0,Medium,1
+sugarcane,29.76,87.31,5.95,Seedling,0,Medium,1
+groundnut,23.42,60.98,30.53,Seedling,0,Medium,1
+soybean,27.62,71.87,13.58,Maturity,0,Medium,1
+chickpea,21.25,51.05,13.06,Maturity,0,Low,1
+groundnut,30.31,82.41,71.34,Grain/Pod Filling,0,High,1
+sugarcane,16.6,68.32,22.64,Flowering,0,Medium,1
+chickpea,27.89,75.69,62.86,Flowering,0,High,1
+soybean,40.0,79.82,58.21,Vegetative,0,Medium,1
+chilli,21.22,70.54,1.02,Vegetative,0,Medium,1
+rice,22.09,80.08,34.98,Maturity,1,High,1
+wheat,28.64,57.28,2.48,Vegetative,0,Low,1
+chickpea,25.14,77.82,36.15,Vegetative,0,High,1
+sugarcane,22.73,77.86,7.41,Vegetative,0,Medium,1
+groundnut,37.56,75.44,1.42,Flowering,0,Low,1
+soybean,27.08,78.25,3.85,Seedling,0,Low,1
+chilli,29.11,93.83,9.28,Maturity,1,High,1
+wheat,27.12,49.8,8.3,Seedling,0,Low,1
+soybean,24.52,81.25,40.4,Vegetative,0,Medium,1
+chickpea,23.42,62.53,32.3,Grain/Pod Filling,0,Medium,1
+tomato,19.11,61.73,6.6,Flowering,0,Low,1
+wheat,28.68,60.79,11.81,Maturity,0,Low,1
+wheat,25.99,50.8,20.31,Grain/Pod Filling,0,Medium,1
+sugarcane,21.52,69.11,1.86,Vegetative,0,Low,1
+rice,29.44,64.94,29.68,Flowering,0,High,1
+rice,20.04,49.95,14.75,Flowering,0,Medium,1
+soybean,21.48,69.63,5.29,Seedling,0,Low,1
+maize,26.49,88.23,28.12,Vegetative,0,High,1
+groundnut,21.35,60.32,3.78,Seedling,1,Medium,1
+soybean,19.6,71.1,23.3,Maturity,1,High,1
+rice,21.23,76.55,18.91,Maturity,1,High,1
+maize,24.98,87.96,18.43,Seedling,0,Medium,1
+wheat,31.0,53.29,44.66,Seedling,0,Low,1
+maize,23.11,69.82,8.57,Vegetative,0,Medium,1
+groundnut,40.0,34.48,1.84,Maturity,1,Low,1
+groundnut,24.75,70.52,50.53,Seedling,1,High,1
+sugarcane,26.31,91.07,6.94,Vegetative,1,High,1
+rice,18.77,88.08,0.66,Flowering,1,High,1
+tomato,24.39,76.13,1.8,Vegetative,1,High,1
+wheat,23.55,96.41,3.9,Flowering,0,Medium,1
+tomato,14.76,71.31,32.37,Seedling,0,Medium,1
+maize,26.53,72.47,4.71,Grain/Pod Filling,0,Low,1
+maize,26.86,59.38,14.28,Vegetative,0,Medium,1
+rice,32.59,73.31,82.67,Seedling,0,Medium,1
+maize,27.06,62.07,15.87,Maturity,0,Low,1
+rice,20.65,99.0,21.8,Grain/Pod Filling,0,High,1
+groundnut,29.77,75.95,6.1,Vegetative,0,Medium,1
+rice,25.83,80.49,0.65,Vegetative,0,High,1
+chilli,24.29,77.6,25.5,Vegetative,0,High,1
+soybean,31.83,74.98,2.5,Flowering,0,Low,1
+groundnut,27.28,82.17,3.89,Vegetative,0,High,1
+sugarcane,23.98,65.2,14.65,Vegetative,0,Low,1
+rice,27.07,91.88,39.67,Maturity,0,High,1
+rice,19.73,81.63,0.71,Flowering,0,Medium,1
+rice,28.79,58.0,55.59,Seedling,0,Medium,1
+cotton,37.91,75.41,0.97,Seedling,0,Low,1
+wheat,21.19,91.87,5.48,Maturity,0,Medium,1
+groundnut,17.93,85.7,5.19,Maturity,1,High,1
+cotton,21.12,69.89,40.27,Seedling,0,Medium,1
+sugarcane,32.46,78.27,22.93,Seedling,0,Low,1
+maize,35.95,99.0,8.1,Vegetative,1,High,1
+tomato,26.98,57.35,10.29,Seedling,0,Medium,1
+chickpea,29.35,80.28,22.86,Flowering,0,Medium,1
+chickpea,18.46,73.96,14.89,Seedling,1,High,1
+maize,25.99,64.12,34.53,Flowering,0,Medium,1
+rice,33.32,80.26,17.07,Grain/Pod Filling,1,Medium,1
+wheat,20.82,58.22,13.34,Maturity,0,Medium,1
+sugarcane,30.3,74.46,16.4,Grain/Pod Filling,1,Medium,1
+maize,21.4,57.09,3.77,Maturity,0,Low,1
+wheat,27.07,63.4,41.74,Vegetative,0,Medium,1
+wheat,28.79,81.2,17.65,Seedling,0,Medium,1
+chickpea,22.8,99.0,32.01,Grain/Pod Filling,0,High,1
+chickpea,35.9,50.76,3.09,Vegetative,0,Low,1
+groundnut,14.32,67.22,37.18,Maturity,1,Medium,1
+chickpea,27.94,67.85,9.83,Grain/Pod Filling,1,Medium,1
+sugarcane,29.69,86.17,0.71,Seedling,1,High,1
+groundnut,31.21,60.67,7.3,Grain/Pod Filling,1,Medium,1
+wheat,32.28,62.36,6.07,Maturity,0,Low,1
+soybean,22.02,90.78,9.62,Flowering,0,High,1
+soybean,22.89,63.93,3.96,Vegetative,0,Low,1
+wheat,28.47,67.84,4.06,Flowering,1,Medium,1
+groundnut,18.96,54.98,3.41,Vegetative,1,Medium,1
+chilli,22.77,66.01,38.3,Seedling,0,Medium,1
+soybean,23.89,54.19,14.45,Grain/Pod Filling,1,High,1
+soybean,33.57,47.73,11.15,Maturity,1,Medium,1
+tomato,30.07,90.17,75.3,Vegetative,0,High,1
+groundnut,23.73,70.76,12.53,Seedling,0,Medium,1
+cotton,27.59,56.19,24.52,Vegetative,0,Medium,1
+tomato,22.99,77.6,7.65,Vegetative,0,Medium,1
+tomato,16.66,87.36,0.36,Vegetative,0,Medium,1
+chickpea,19.84,45.39,0.6,Maturity,0,Low,1
+rice,27.61,55.75,10.92,Maturity,0,Medium,1
+tomato,29.83,57.48,13.0,Maturity,0,Medium,1
+wheat,24.34,75.19,29.84,Flowering,0,High,1
+rice,26.81,63.56,43.13,Flowering,1,High,1
+soybean,33.94,89.92,4.94,Flowering,1,High,1
+wheat,19.4,67.8,12.12,Maturity,1,Medium,1
+groundnut,25.44,73.53,64.85,Maturity,0,High,1
+soybean,22.44,69.84,48.1,Vegetative,1,High,1
+cotton,22.57,64.29,21.59,Seedling,0,Medium,1
+maize,28.54,58.6,14.15,Flowering,0,Medium,1
+maize,25.59,73.55,19.28,Maturity,1,High,1
+sugarcane,28.49,82.97,2.44,Seedling,1,High,1
+maize,23.38,43.48,16.44,Vegetative,0,Medium,1
+groundnut,36.11,81.7,11.91,Seedling,0,Low,1
+tomato,25.03,73.15,8.54,Grain/Pod Filling,0,Medium,1
+soybean,23.84,92.39,8.58,Vegetative,1,High,1
+cotton,21.52,90.87,4.2,Flowering,0,Medium,1
+chickpea,28.08,78.2,9.51,Maturity,0,Medium,1
+tomato,21.61,69.22,46.44,Seedling,0,Medium,1
+soybean,35.04,62.94,9.21,Vegetative,0,Low,1
+tomato,18.94,70.07,13.96,Maturity,1,High,1
+wheat,23.91,65.75,8.22,Seedling,0,Low,1
+wheat,24.85,91.37,8.74,Flowering,0,High,1
+rice,26.01,71.34,34.75,Seedling,0,High,1
+chickpea,29.9,69.3,2.09,Flowering,1,Medium,1
+tomato,29.26,59.26,1.78,Vegetative,0,Medium,1
+groundnut,26.61,57.95,12.46,Maturity,0,Medium,1
+soybean,30.85,87.03,1.76,Grain/Pod Filling,0,Low,1
+soybean,34.3,61.5,18.32,Vegetative,1,Medium,1
+wheat,34.91,56.98,16.54,Flowering,0,Low,1
+soybean,24.63,69.11,6.7,Flowering,0,Low,1
+cotton,18.92,86.41,16.41,Vegetative,1,High,1
+chilli,19.43,68.56,5.84,Vegetative,1,Medium,1
+tomato,23.64,38.84,22.42,Vegetative,0,Medium,1
+tomato,21.96,88.84,14.89,Grain/Pod Filling,0,High,1
+groundnut,22.3,91.14,1.5,Maturity,0,Medium,1
+rice,20.26,86.09,14.35,Maturity,1,High,1
+soybean,24.58,71.62,7.52,Seedling,0,Low,1
+wheat,26.91,58.37,2.14,Maturity,0,Low,1
+rice,25.88,74.52,3.13,Flowering,0,Medium,1
+chilli,26.95,86.98,7.66,Seedling,0,Medium,1
+chickpea,24.48,75.24,9.88,Vegetative,1,High,1
+chilli,22.4,54.95,65.03,Flowering,1,High,1
+cotton,33.66,76.41,7.65,Seedling,0,Low,1
+rice,32.87,84.59,34.68,Maturity,0,High,1
+maize,17.6,60.64,75.09,Seedling,0,Low,1
+wheat,27.85,99.0,7.32,Grain/Pod Filling,0,Medium,1
+tomato,31.48,42.32,28.0,Vegetative,0,Medium,1
+sugarcane,27.74,63.34,3.31,Vegetative,0,Medium,1
+sugarcane,32.55,60.43,19.11,Grain/Pod Filling,1,Medium,1
+rice,23.67,79.21,0.93,Maturity,1,High,1
+maize,21.52,48.71,15.12,Maturity,0,Low,1
+maize,13.47,80.69,54.83,Vegetative,1,High,1
+sugarcane,36.12,89.79,7.1,Flowering,0,Low,1
+chickpea,31.38,40.34,18.12,Grain/Pod Filling,0,Low,1
+tomato,24.79,81.0,36.78,Maturity,1,High,1
+cotton,23.57,87.16,3.25,Grain/Pod Filling,0,Medium,1
+chickpea,36.18,70.4,7.67,Vegetative,0,Low,1
+chilli,29.12,96.74,35.46,Vegetative,1,High,1
+rice,27.81,83.54,9.54,Vegetative,0,High,1
+chilli,31.37,99.0,15.5,Vegetative,1,High,1
+sugarcane,22.28,58.66,6.83,Vegetative,0,Low,1
+chilli,34.47,67.74,2.04,Grain/Pod Filling,0,Low,1
+rice,17.93,79.31,26.01,Maturity,0,Medium,1
+chickpea,23.54,90.54,66.03,Maturity,0,High,1
+chickpea,23.09,81.59,29.41,Maturity,0,High,1
+rice,32.71,82.62,50.89,Flowering,1,High,1
+tomato,27.34,64.62,8.77,Flowering,0,Medium,1
+chickpea,21.3,82.9,29.16,Flowering,0,High,1
+soybean,35.67,99.0,2.2,Vegetative,0,Low,1
+chickpea,24.88,74.09,1.62,Vegetative,1,Medium,1
+chilli,21.9,67.58,2.09,Maturity,0,Low,1
+chilli,28.19,58.46,0.44,Maturity,0,Low,1
+cotton,21.46,64.67,18.5,Seedling,1,Medium,1
+soybean,23.36,86.95,19.95,Vegetative,0,High,1
+groundnut,34.56,62.83,5.25,Seedling,0,Low,1
+chilli,24.77,67.56,20.38,Maturity,1,Medium,1
+chilli,28.82,68.71,26.37,Seedling,0,Medium,1
+tomato,23.96,71.16,44.34,Grain/Pod Filling,0,High,1
+wheat,22.38,80.03,9.58,Vegetative,0,Medium,1
+wheat,38.18,54.17,0.93,Grain/Pod Filling,0,Low,1
+groundnut,22.1,80.95,16.15,Grain/Pod Filling,0,Medium,1
+tomato,23.47,99.0,5.83,Seedling,1,High,1
+maize,27.58,78.62,39.4,Grain/Pod Filling,1,High,1
+chilli,22.65,77.95,4.77,Maturity,0,Medium,1
+rice,26.55,65.8,17.39,Seedling,0,Low,1
+maize,33.83,91.74,2.94,Flowering,0,Medium,1
+cotton,30.3,70.02,38.29,Maturity,0,Medium,1
+soybean,28.2,83.89,34.81,Flowering,1,High,1
+cotton,19.42,55.34,23.92,Maturity,0,Low,1
+sugarcane,25.28,73.33,1.07,Flowering,1,High,1
+chickpea,33.84,92.52,3.05,Grain/Pod Filling,0,Medium,1
+chickpea,31.81,82.79,48.19,Maturity,0,Medium,1
+cotton,28.78,58.85,40.01,Grain/Pod Filling,1,High,1
+chickpea,25.32,84.66,3.51,Seedling,1,High,1
+groundnut,34.85,57.73,11.82,Maturity,0,Low,1
+cotton,24.76,94.85,16.86,Vegetative,0,High,1
+sugarcane,33.97,44.94,7.96,Grain/Pod Filling,1,Low,1
+groundnut,30.29,82.96,2.5,Seedling,0,Medium,1
+groundnut,19.7,76.74,67.68,Vegetative,1,High,1
+sugarcane,27.51,50.93,1.45,Maturity,0,Low,1
+wheat,26.23,58.66,9.49,Flowering,0,Medium,1
+maize,25.8,64.73,51.03,Seedling,0,Medium,1
+maize,18.94,76.58,14.11,Seedling,0,Medium,1
+rice,33.09,75.2,56.19,Grain/Pod Filling,1,High,1
+sugarcane,16.13,67.1,1.74,Grain/Pod Filling,1,Low,1
+maize,17.59,58.5,26.63,Maturity,0,Low,1
+wheat,31.22,69.49,9.56,Maturity,1,Medium,1
+chilli,32.4,70.02,13.62,Seedling,0,Low,1
+groundnut,30.7,64.55,19.9,Maturity,1,Medium,1
+soybean,19.72,84.17,55.28,Vegetative,1,High,1
+wheat,23.85,75.06,19.81,Flowering,0,Medium,1
+soybean,25.33,52.37,0.17,Maturity,1,Medium,1
+cotton,36.92,65.78,0.5,Grain/Pod Filling,0,Low,1
+tomato,30.91,77.81,7.61,Vegetative,0,Low,1
+cotton,30.22,62.41,0.99,Grain/Pod Filling,0,Low,1
+rice,27.43,62.99,11.42,Seedling,0,Low,1
+sugarcane,27.7,92.28,33.58,Grain/Pod Filling,0,High,1
+chilli,27.28,96.48,3.59,Grain/Pod Filling,0,Medium,1
+wheat,25.03,80.76,30.35,Vegetative,0,High,1
+cotton,30.48,96.62,6.01,Vegetative,1,High,1
+groundnut,31.0,87.63,0.9,Flowering,0,Medium,1
+cotton,33.07,70.82,7.11,Flowering,0,Medium,1
+sugarcane,29.9,53.23,8.29,Flowering,0,Medium,1
+cotton,28.23,65.97,25.64,Vegetative,0,High,1
+sugarcane,28.83,82.78,0.83,Maturity,0,Medium,1
+tomato,28.64,64.61,10.81,Flowering,0,Medium,1
+chilli,21.02,74.21,23.93,Flowering,0,Medium,1
+chickpea,29.39,99.0,1.98,Grain/Pod Filling,0,Medium,1
+rice,32.91,83.32,54.54,Grain/Pod Filling,0,High,1
+cotton,29.17,67.14,9.76,Flowering,0,Low,1
+sugarcane,28.63,91.78,21.19,Flowering,0,High,1
+chilli,21.37,81.01,42.32,Maturity,0,Medium,1
+cotton,23.25,77.51,4.11,Vegetative,1,High,1
+chilli,23.93,86.46,0.68,Vegetative,1,High,1
+sugarcane,24.24,55.31,4.87,Vegetative,1,Medium,1
+maize,25.45,89.51,36.45,Seedling,1,High,1
+groundnut,29.29,65.44,17.07,Grain/Pod Filling,0,Low,1
+tomato,35.45,81.55,4.18,Vegetative,0,Low,1
+tomato,22.71,55.28,63.23,Seedling,1,High,1
+groundnut,18.33,79.09,52.8,Flowering,0,High,1
+groundnut,23.67,77.76,0.67,Maturity,0,Low,1
+rice,28.4,55.3,3.69,Vegetative,0,Low,1
+tomato,29.04,69.69,15.9,Seedling,1,Medium,1
+chickpea,27.81,88.19,15.13,Flowering,0,High,1
+chickpea,22.95,69.16,23.85,Vegetative,0,Medium,1
+cotton,29.77,73.79,5.31,Vegetative,0,Medium,1
+tomato,22.61,89.71,16.9,Flowering,0,High,1
+sugarcane,30.64,83.34,10.87,Vegetative,0,High,1
+chickpea,28.41,83.37,8.81,Vegetative,0,High,1
+wheat,24.97,75.91,31.44,Grain/Pod Filling,0,Medium,1
+soybean,16.47,76.8,0.1,Vegetative,0,Medium,1
+chickpea,18.7,58.34,9.2,Vegetative,0,Medium,1
+rice,20.76,61.55,23.62,Maturity,0,Low,1
+groundnut,23.19,74.69,41.1,Grain/Pod Filling,1,High,1
+sugarcane,27.94,53.83,57.67,Seedling,1,High,1
+cotton,32.31,69.53,52.23,Vegetative,0,Medium,1
+rice,21.09,60.17,20.65,Vegetative,0,Medium,1
+chilli,34.77,54.98,5.23,Seedling,0,Low,1
+groundnut,28.94,62.62,3.28,Maturity,1,Medium,1
+chilli,25.61,72.72,13.94,Flowering,0,Medium,1
+soybean,18.63,90.27,51.02,Vegetative,0,High,1
+maize,33.4,81.88,27.59,Maturity,0,Medium,1
+tomato,27.83,43.16,25.74,Maturity,1,High,1
+soybean,32.52,84.63,92.89,Maturity,0,Medium,1
+soybean,27.63,69.75,4.05,Grain/Pod Filling,0,Low,1
+groundnut,31.55,58.65,11.52,Maturity,0,Low,1
+groundnut,31.77,63.09,79.29,Grain/Pod Filling,1,Medium,1
+wheat,31.99,41.46,20.79,Flowering,0,Low,1
+maize,27.05,56.72,18.21,Seedling,1,High,1
+chickpea,16.62,72.79,19.2,Maturity,1,Medium,1
+wheat,26.79,86.06,13.15,Flowering,0,High,1
+chilli,23.48,83.18,14.45,Vegetative,0,High,1
+tomato,20.95,71.37,12.25,Flowering,0,Medium,1
+tomato,27.0,78.44,3.23,Flowering,1,High,1
+chickpea,27.22,81.78,8.2,Seedling,0,Medium,1
+sugarcane,24.63,90.96,21.38,Flowering,0,High,1
+chickpea,21.14,75.58,0.19,Grain/Pod Filling,0,Medium,1
+chickpea,23.67,72.48,24.13,Grain/Pod Filling,1,High,1
+cotton,24.58,99.0,24.23,Flowering,1,High,1
+chickpea,23.39,85.92,21.97,Seedling,0,High,1
+maize,21.31,64.06,14.63,Seedling,1,Medium,1
+maize,24.69,73.28,28.59,Flowering,0,High,1
+chickpea,27.07,86.86,2.74,Vegetative,0,High,1
+rice,24.82,70.82,7.03,Maturity,0,Medium,1
+cotton,31.01,72.69,34.92,Maturity,1,High,1
+sugarcane,23.15,60.87,26.5,Seedling,0,Medium,1
+soybean,24.96,78.48,25.95,Grain/Pod Filling,0,Medium,1
+rice,28.28,75.73,44.8,Vegetative,0,High,1
+wheat,20.36,92.26,4.62,Grain/Pod Filling,0,Medium,1
+soybean,24.04,49.61,26.45,Maturity,0,Medium,1
+soybean,30.95,65.54,19.71,Vegetative,0,Low,1
+wheat,24.72,43.51,53.42,Maturity,1,High,1
+wheat,32.38,46.75,38.7,Vegetative,1,Medium,1
+groundnut,24.28,61.75,31.38,Grain/Pod Filling,1,High,1
+chickpea,17.88,69.84,15.69,Maturity,0,Low,1
+chickpea,30.06,73.84,6.76,Vegetative,0,Low,1
+chilli,29.57,71.79,5.73,Maturity,1,Medium,1
+chickpea,28.56,80.75,42.14,Vegetative,1,High,1
+tomato,20.23,69.68,11.45,Flowering,0,Medium,1
+chickpea,33.97,74.52,6.85,Flowering,0,Low,1
+cotton,28.15,79.79,44.37,Maturity,0,Medium,1
+sugarcane,20.2,63.05,61.86,Vegetative,0,Medium,1
+soybean,17.01,72.18,7.77,Vegetative,0,Low,1
+maize,29.14,70.08,29.93,Seedling,0,Medium,1
+tomato,22.78,77.84,3.89,Maturity,0,Medium,1
+rice,22.52,63.8,23.87,Seedling,1,High,1
+sugarcane,25.81,63.56,55.49,Seedling,0,Medium,1
+wheat,20.89,59.55,62.29,Maturity,1,High,1
+groundnut,21.95,72.72,11.97,Seedling,0,Medium,1
+wheat,23.15,82.93,25.35,Vegetative,1,High,1
+groundnut,33.74,95.99,25.77,Grain/Pod Filling,0,Medium,1
+maize,30.75,81.46,20.82,Vegetative,0,Medium,1
+cotton,26.58,82.6,18.94,Grain/Pod Filling,0,High,1
+sugarcane,26.17,78.54,2.19,Seedling,0,Medium,1
+chilli,27.58,70.0,18.64,Maturity,1,Medium,1
+wheat,17.51,97.2,33.16,Flowering,0,High,1
+groundnut,22.16,94.71,34.71,Flowering,1,High,1
+soybean,29.55,76.49,14.19,Seedling,0,Medium,1
+chickpea,19.46,71.54,26.96,Flowering,0,High,1
+cotton,25.54,49.13,7.39,Maturity,1,Medium,1
+rice,27.38,52.12,9.67,Grain/Pod Filling,0,Low,1
+tomato,25.67,66.69,19.87,Vegetative,1,High,1
+groundnut,22.0,77.85,32.62,Grain/Pod Filling,0,High,1
+sugarcane,28.74,99.0,23.36,Maturity,0,High,1
+chickpea,35.4,99.0,43.48,Grain/Pod Filling,0,Medium,1
+chilli,23.37,79.44,20.74,Vegetative,0,Medium,1
+rice,25.49,61.14,3.9,Maturity,1,Medium,1
+soybean,23.82,93.42,7.86,Grain/Pod Filling,0,Medium,1
+rice,35.41,71.65,6.29,Seedling,1,Medium,1
+chickpea,30.43,75.06,27.87,Vegetative,1,High,1
+cotton,20.31,56.92,0.83,Vegetative,0,Low,1
+wheat,23.83,58.54,23.31,Seedling,0,Low,1
+rice,22.29,68.39,37.54,Seedling,0,Medium,1
+cotton,32.85,83.41,3.98,Grain/Pod Filling,0,Low,1
+chilli,32.07,66.49,5.32,Vegetative,0,Low,1
+chickpea,26.84,66.7,0.41,Seedling,1,Low,1
+groundnut,22.93,85.95,10.66,Flowering,0,High,1
+chilli,30.68,61.72,6.36,Vegetative,0,Low,1
+wheat,22.24,99.0,1.16,Seedling,0,Medium,1
+groundnut,29.03,91.43,28.63,Seedling,0,High,1
+maize,28.56,92.53,3.73,Maturity,0,Medium,1
+wheat,26.38,52.58,6.33,Maturity,0,Low,1
+tomato,26.3,74.4,0.47,Maturity,0,Medium,1
+chilli,27.81,99.0,25.41,Maturity,1,High,1
+maize,24.4,49.88,1.75,Maturity,0,Low,1
+rice,19.36,81.4,16.08,Seedling,1,High,1
+maize,31.27,69.59,6.67,Maturity,0,Low,1
+maize,30.5,59.11,51.12,Seedling,0,Low,1
+sugarcane,22.81,70.98,28.97,Vegetative,0,High,1
+chilli,21.79,71.56,4.4,Vegetative,0,Medium,1
+cotton,30.77,81.43,12.78,Seedling,1,Medium,1
+groundnut,22.21,88.47,26.55,Flowering,0,High,1
+groundnut,32.63,68.36,11.05,Grain/Pod Filling,0,Low,1
+chickpea,34.12,80.27,9.0,Flowering,1,Medium,1
+chickpea,26.69,99.0,21.98,Grain/Pod Filling,1,High,1
+tomato,28.85,69.97,2.56,Seedling,1,Medium,1
+chilli,28.01,66.61,2.09,Flowering,0,Low,1
+chickpea,31.14,75.14,41.31,Flowering,1,High,1
+chickpea,31.66,76.11,3.64,Seedling,1,Medium,1
+sugarcane,17.39,59.19,6.53,Grain/Pod Filling,0,Low,1
+maize,16.01,62.69,7.0,Seedling,0,Low,1
+rice,32.07,78.89,7.56,Grain/Pod Filling,0,Low,1
+rice,34.71,57.06,44.99,Maturity,0,Low,1
+tomato,27.37,93.39,9.72,Vegetative,0,High,1
+soybean,21.97,79.82,3.45,Maturity,1,High,1
+soybean,25.29,68.58,4.86,Seedling,0,Low,1
+tomato,25.09,73.96,3.99,Seedling,1,High,1
+cotton,21.65,56.2,84.52,Flowering,0,Medium,1
+soybean,21.96,69.4,28.48,Flowering,0,Medium,1
+groundnut,24.71,78.58,11.09,Vegetative,1,High,1
+rice,22.51,59.42,107.17,Grain/Pod Filling,1,High,1
+chickpea,23.88,69.4,1.9,Vegetative,0,Low,1
+cotton,19.83,54.29,8.77,Maturity,1,Medium,1
+groundnut,22.12,86.54,17.57,Maturity,0,High,1
+cotton,28.75,76.74,17.35,Seedling,0,Medium,1
+soybean,20.59,87.56,77.33,Maturity,0,High,1
+sugarcane,32.11,79.7,0.13,Maturity,1,Medium,1
+wheat,25.11,81.48,25.19,Vegetative,0,High,1
+rice,23.87,62.34,2.42,Maturity,0,Low,1
+rice,29.45,99.0,5.61,Seedling,0,Medium,1
+rice,28.27,97.27,49.86,Flowering,0,High,1
+maize,25.7,83.56,17.15,Seedling,1,High,1
+chilli,35.94,78.28,38.73,Vegetative,0,Medium,1
+sugarcane,29.84,58.8,12.32,Vegetative,1,High,1
+rice,23.75,83.11,8.47,Seedling,0,High,1
+groundnut,23.08,55.81,20.99,Maturity,0,Low,1
+maize,20.53,56.54,25.84,Flowering,1,High,1
+chickpea,17.57,43.04,26.71,Maturity,0,Low,1
+wheat,31.56,80.6,69.45,Grain/Pod Filling,0,Medium,1
+chickpea,28.77,97.32,33.38,Seedling,0,High,1
+chilli,30.96,55.97,11.31,Seedling,0,Low,1
+wheat,27.85,73.44,2.45,Seedling,0,Medium,1
+groundnut,26.26,64.41,29.52,Seedling,0,Medium,1
+soybean,24.07,72.41,16.85,Flowering,0,Medium,1
+rice,31.92,83.17,2.24,Maturity,0,Medium,1
+wheat,21.85,81.27,7.01,Maturity,0,Medium,1
+chilli,16.83,57.76,0.76,Vegetative,0,Low,1
+maize,28.64,62.32,25.9,Vegetative,0,Medium,1
+rice,22.12,95.67,2.35,Maturity,0,Medium,1
+groundnut,29.09,78.56,8.48,Vegetative,1,High,1
+chilli,31.19,56.9,45.57,Vegetative,0,Medium,1
+chilli,25.8,64.62,38.51,Vegetative,0,High,1
+soybean,20.42,80.74,32.94,Vegetative,0,High,1
+chilli,28.82,56.74,19.11,Flowering,0,Medium,1
+chilli,20.16,68.54,7.5,Flowering,0,Medium,1
+cotton,30.22,74.81,67.96,Flowering,0,Medium,1
+sugarcane,31.14,99.0,12.66,Vegetative,1,High,1
+sugarcane,22.19,52.76,47.36,Flowering,0,Medium,1
+wheat,25.86,74.14,15.67,Seedling,0,Medium,1
+maize,28.54,70.58,33.42,Vegetative,1,High,1
+wheat,18.66,87.03,9.11,Flowering,1,High,1
+chilli,24.18,69.9,32.54,Vegetative,0,Medium,1
+soybean,27.14,58.62,7.02,Vegetative,1,Medium,1
+cotton,22.87,57.25,44.04,Grain/Pod Filling,0,Medium,1
+maize,34.72,58.17,10.63,Seedling,0,Low,1
+groundnut,29.1,56.24,8.26,Vegetative,0,Medium,1
+wheat,23.27,69.88,2.15,Flowering,0,Low,1
+sugarcane,31.53,62.57,60.69,Seedling,1,Medium,1
+maize,27.01,72.61,48.31,Flowering,1,High,1
+tomato,26.23,71.39,21.72,Vegetative,0,High,1
+chickpea,18.86,62.33,19.01,Grain/Pod Filling,0,Medium,1
+wheat,27.18,62.53,18.06,Seedling,0,Low,1
+chilli,18.41,78.44,49.17,Seedling,1,High,1
+tomato,25.0,60.06,36.92,Grain/Pod Filling,0,Medium,1
+chilli,25.74,71.26,19.24,Seedling,0,Medium,1
+chilli,35.13,88.14,15.01,Vegetative,0,High,1
+wheat,30.83,46.62,2.54,Grain/Pod Filling,1,Low,1
+wheat,25.21,79.14,10.05,Maturity,0,Medium,1
+wheat,27.25,74.16,21.5,Flowering,0,Medium,1
+chilli,14.94,65.77,24.61,Flowering,1,Medium,1
+groundnut,19.85,65.31,4.72,Vegetative,0,Low,1
+cotton,26.38,89.71,8.09,Grain/Pod Filling,0,High,1
+cotton,26.49,60.82,7.01,Maturity,1,Medium,1
+groundnut,22.35,89.8,1.86,Grain/Pod Filling,1,High,1
+soybean,26.67,66.68,21.38,Vegetative,0,Medium,1
+soybean,28.93,62.25,2.5,Maturity,0,Low,1
+soybean,30.66,45.96,1.73,Grain/Pod Filling,0,Low,1
+chilli,25.14,81.31,15.34,Maturity,0,Medium,1
+tomato,18.48,62.58,2.05,Grain/Pod Filling,0,Low,1
+rice,34.23,58.93,7.87,Grain/Pod Filling,0,Low,1
+chickpea,21.8,45.05,6.29,Flowering,0,Low,1
+chilli,29.88,74.19,1.03,Flowering,1,High,1
+cotton,23.1,88.4,15.62,Maturity,0,High,1
+sugarcane,18.17,52.08,27.14,Flowering,1,High,1
+chilli,28.47,51.48,0.5,Flowering,0,Medium,1
+sugarcane,25.51,45.32,15.46,Grain/Pod Filling,0,Low,1
+chickpea,34.74,86.43,2.25,Vegetative,1,Medium,1
+sugarcane,27.57,97.18,5.72,Maturity,0,Medium,1
+soybean,20.45,84.51,6.46,Flowering,1,High,1
+soybean,27.61,61.97,22.41,Seedling,0,Low,1
+cotton,23.15,68.25,8.05,Grain/Pod Filling,0,Medium,1
+cotton,34.57,72.16,13.52,Seedling,0,Low,1
+cotton,30.74,88.08,20.08,Maturity,0,Medium,1
+maize,26.53,66.23,7.37,Seedling,0,Low,1
+tomato,20.43,51.6,33.11,Seedling,0,Medium,1
+wheat,34.01,68.06,2.3,Vegetative,1,Low,1
+tomato,28.77,66.38,14.61,Maturity,0,Medium,1
+chickpea,19.12,57.49,10.71,Vegetative,0,Low,1
+sugarcane,28.24,62.58,54.88,Flowering,0,Medium,1
+soybean,22.58,97.82,14.09,Seedling,1,High,1
+sugarcane,26.26,74.52,21.82,Maturity,0,Medium,1
+rice,26.8,81.36,18.86,Flowering,1,High,1
+maize,23.79,88.76,9.48,Seedling,0,High,1
+soybean,29.48,88.4,48.81,Vegetative,0,High,1
+chilli,29.11,74.46,13.02,Seedling,0,High,1
+rice,27.02,88.86,42.12,Maturity,0,High,1
+chilli,26.42,85.99,9.53,Vegetative,0,High,1
+tomato,30.69,83.4,7.34,Seedling,0,Medium,1
+wheat,32.46,50.64,1.92,Seedling,0,Low,1
+cotton,26.38,62.46,4.69,Vegetative,1,Medium,1
+chilli,31.39,72.68,6.4,Seedling,1,Medium,1
+chilli,18.98,45.56,48.43,Grain/Pod Filling,0,Medium,1
+chickpea,16.92,71.07,5.57,Seedling,0,Low,1
+tomato,20.9,73.54,0.34,Flowering,0,Medium,1
+groundnut,28.49,71.63,3.95,Seedling,0,Medium,1
+rice,27.52,62.21,22.8,Maturity,0,Medium,1
+chilli,25.84,56.98,5.72,Maturity,0,Low,1
+wheat,29.83,64.42,0.25,Flowering,0,Low,1
+wheat,27.69,82.3,46.1,Seedling,0,High,1
+rice,29.38,66.65,48.15,Maturity,0,Medium,1
+sugarcane,25.39,60.72,9.52,Maturity,0,Low,1
+groundnut,28.23,84.5,39.91,Maturity,0,High,1
+chickpea,20.03,52.62,8.03,Flowering,1,Medium,1
+tomato,18.76,75.91,0.75,Seedling,0,Medium,1
+chilli,38.8,49.28,9.7,Maturity,0,Low,1
+chilli,24.81,87.39,0.42,Vegetative,0,High,1
+maize,26.33,89.08,40.4,Flowering,0,High,1
+groundnut,26.8,76.15,36.48,Seedling,0,High,1
+chilli,15.82,79.97,2.41,Grain/Pod Filling,0,Low,1
+sugarcane,19.89,60.33,51.82,Flowering,0,Medium,1
+maize,27.04,83.2,32.04,Flowering,0,High,1
+cotton,28.11,93.23,15.5,Grain/Pod Filling,0,Medium,1
+rice,19.79,62.43,2.59,Maturity,1,Medium,1
+wheat,23.2,94.48,19.2,Grain/Pod Filling,0,High,1
+maize,27.78,45.36,6.94,Flowering,0,Low,1
+tomato,23.2,62.72,3.85,Maturity,0,Low,1
+rice,29.42,69.13,1.63,Flowering,0,Low,1
+tomato,29.27,71.52,10.39,Vegetative,0,Medium,1
+sugarcane,25.12,63.99,5.89,Flowering,1,Medium,1
+chilli,37.1,78.23,37.51,Maturity,1,High,1
+tomato,34.17,78.86,4.88,Maturity,0,Low,1
+groundnut,21.98,66.35,23.88,Grain/Pod Filling,0,Medium,1
+soybean,28.93,65.01,5.58,Seedling,0,Low,1
+sugarcane,23.92,65.23,14.74,Grain/Pod Filling,1,Medium,1
+maize,20.2,63.4,42.18,Flowering,1,High,1
+soybean,25.77,68.78,24.64,Maturity,1,Medium,1
+sugarcane,24.79,99.0,51.11,Seedling,1,High,1
+sugarcane,27.15,56.78,3.57,Maturity,1,Medium,1
+groundnut,21.17,73.46,4.19,Grain/Pod Filling,0,Medium,1
+wheat,25.02,65.0,43.46,Seedling,0,Medium,1
+rice,26.09,64.71,19.57,Maturity,0,Low,1
+chilli,29.41,56.33,4.52,Seedling,1,Medium,1
+sugarcane,30.38,49.98,30.71,Maturity,0,Low,1
+rice,30.41,62.44,6.09,Grain/Pod Filling,0,Low,1
+tomato,27.67,58.78,35.32,Vegetative,0,High,1
+groundnut,17.74,78.8,48.68,Seedling,1,High,1
+tomato,28.8,58.17,12.65,Flowering,0,Medium,1
+chilli,20.17,78.53,29.74,Seedling,0,High,1
+tomato,14.29,64.41,46.92,Grain/Pod Filling,0,Low,1
+tomato,22.75,81.88,14.03,Maturity,1,High,1
+rice,22.97,67.67,8.61,Flowering,1,High,1
+wheat,20.9,56.92,30.28,Seedling,1,High,1
+cotton,33.82,83.52,6.36,Flowering,0,Medium,1
+maize,16.72,77.51,7.08,Maturity,0,Low,1
+rice,26.53,79.03,53.82,Vegetative,0,High,1
+wheat,27.31,66.38,12.15,Vegetative,0,Medium,1
+groundnut,28.69,81.92,7.69,Seedling,1,Medium,1
+cotton,24.25,67.51,47.88,Seedling,0,Low,1
+sugarcane,28.95,51.42,27.43,Vegetative,0,Medium,1
+wheat,23.88,71.86,82.36,Seedling,0,High,1
+sugarcane,19.46,70.99,12.65,Flowering,0,Medium,1
+maize,32.75,90.58,6.16,Seedling,1,High,1
+chilli,25.14,69.11,5.61,Maturity,1,Medium,1
+chilli,23.09,62.38,10.19,Grain/Pod Filling,1,Medium,1
+groundnut,25.79,63.43,20.53,Vegetative,0,Medium,1
+sugarcane,17.12,70.28,88.45,Maturity,0,Medium,1
+groundnut,17.48,70.5,0.44,Maturity,0,Low,1
+rice,23.56,93.15,4.04,Maturity,0,Medium,1
+chickpea,26.06,86.1,5.9,Grain/Pod Filling,0,Medium,1
+rice,35.5,99.0,1.06,Grain/Pod Filling,1,Medium,1
+rice,21.04,68.24,1.13,Flowering,0,Medium,1
+chilli,28.27,50.71,15.11,Grain/Pod Filling,0,Low,1
+wheat,26.26,52.3,3.74,Flowering,0,Low,1
+chilli,28.4,71.41,21.16,Seedling,0,Medium,1
+groundnut,20.72,64.1,22.08,Flowering,0,Medium,1
+soybean,30.44,63.07,10.19,Grain/Pod Filling,0,Low,1
+chilli,22.37,66.96,3.49,Maturity,1,Medium,1
+rice,27.7,77.91,3.15,Grain/Pod Filling,0,Medium,1
+groundnut,25.7,76.57,9.09,Vegetative,0,Medium,1
+chickpea,19.16,42.26,10.18,Flowering,0,Medium,1
+soybean,33.17,85.94,14.77,Flowering,1,High,1
+chickpea,30.16,44.22,12.14,Grain/Pod Filling,0,Low,1
+tomato,24.22,54.6,10.99,Maturity,1,High,1
+maize,24.56,86.71,0.85,Seedling,0,Medium,1
+rice,24.73,69.72,4.63,Grain/Pod Filling,0,Low,1
+groundnut,25.53,93.52,10.8,Grain/Pod Filling,0,High,1
+wheat,24.42,63.87,21.56,Grain/Pod Filling,1,Medium,1
+tomato,24.87,67.28,5.48,Vegetative,0,Medium,1
+sugarcane,23.88,54.1,4.75,Flowering,1,High,1
+cotton,24.36,68.11,9.62,Maturity,1,Medium,1
+wheat,30.32,75.13,30.69,Flowering,0,Medium,1
+groundnut,29.64,66.76,17.68,Seedling,0,Medium,1
+chickpea,34.14,81.13,7.06,Vegetative,0,Low,1
+soybean,22.54,69.29,0.19,Flowering,1,Medium,1
+groundnut,14.13,73.25,15.9,Grain/Pod Filling,1,Medium,1
+groundnut,26.55,65.77,39.1,Maturity,0,Medium,1
+tomato,23.36,99.0,11.1,Seedling,0,High,1
+cotton,28.33,72.77,22.83,Flowering,0,Medium,1
+soybean,25.77,81.27,39.82,Vegetative,0,High,1
+chickpea,20.32,65.15,28.47,Maturity,0,Medium,1
+groundnut,26.58,77.9,0.6,Maturity,0,Medium,1
+wheat,22.83,66.85,4.28,Seedling,0,Low,1
+tomato,23.59,88.11,19.18,Vegetative,0,High,1
+cotton,30.49,76.2,21.09,Flowering,0,Medium,1
+chilli,32.38,64.38,15.25,Grain/Pod Filling,1,Medium,1
+cotton,27.6,53.62,14.52,Maturity,0,Medium,1
+groundnut,29.33,74.36,28.78,Seedling,1,High,1
+cotton,31.83,67.17,2.29,Grain/Pod Filling,1,Low,1
+wheat,25.44,85.26,11.36,Seedling,0,High,1
+cotton,23.5,59.52,0.31,Maturity,0,Low,1
+tomato,25.38,79.26,18.27,Grain/Pod Filling,0,Medium,1
+soybean,25.19,81.84,13.92,Grain/Pod Filling,0,Medium,1
+chilli,30.67,59.82,0.1,Flowering,0,Low,1
+groundnut,23.33,61.06,4.82,Grain/Pod Filling,0,Low,1
+maize,30.84,79.15,57.47,Flowering,1,High,1
+groundnut,18.43,81.25,2.72,Maturity,1,Medium,1
+groundnut,30.01,57.32,11.88,Seedling,0,Low,1
+groundnut,26.19,69.98,5.33,Flowering,1,High,1
+soybean,23.48,90.24,16.09,Seedling,0,Medium,1
+sugarcane,21.93,73.99,5.23,Grain/Pod Filling,0,Low,1
+chilli,38.37,89.73,24.54,Maturity,0,Medium,1
+soybean,20.22,58.86,9.21,Flowering,0,Medium,1
+groundnut,34.46,74.83,18.11,Maturity,1,Medium,1
+maize,20.7,69.66,24.48,Maturity,0,Low,1
+cotton,19.83,87.61,5.73,Vegetative,0,Medium,1
+wheat,27.3,83.1,38.14,Flowering,0,High,1
+tomato,26.98,86.06,70.49,Grain/Pod Filling,0,High,1
+maize,24.81,73.08,18.49,Flowering,0,High,1
+soybean,27.48,80.24,28.13,Grain/Pod Filling,0,Medium,1
+cotton,24.72,72.64,7.47,Maturity,1,Medium,1
+wheat,19.08,97.34,3.08,Maturity,0,Medium,1
+soybean,27.4,79.54,0.31,Vegetative,0,Medium,1
+sugarcane,28.34,73.74,5.63,Grain/Pod Filling,0,Low,1
+chickpea,23.05,57.61,34.31,Vegetative,0,Medium,1
+soybean,23.98,64.44,0.35,Grain/Pod Filling,0,Low,1
+chickpea,29.24,76.54,5.78,Grain/Pod Filling,0,Low,1
+cotton,29.37,74.62,15.83,Grain/Pod Filling,0,Medium,1
+tomato,19.77,95.58,2.68,Seedling,0,Medium,1
+maize,26.72,79.71,0.75,Vegetative,1,High,1
+groundnut,36.01,52.08,6.44,Vegetative,0,Low,1
+sugarcane,22.13,55.45,13.53,Flowering,0,Medium,1
+tomato,26.13,86.5,4.66,Vegetative,1,High,1
+wheat,33.3,47.2,1.98,Maturity,0,Low,1
+groundnut,20.96,75.82,27.57,Seedling,0,High,1
+rice,25.71,83.89,7.0,Grain/Pod Filling,0,Medium,1
+cotton,22.44,53.45,32.81,Maturity,0,Medium,1
+rice,33.06,66.75,2.87,Vegetative,0,Low,1
+rice,21.35,81.09,13.26,Vegetative,0,Medium,1
+wheat,29.84,68.08,3.77,Flowering,0,Medium,1
+rice,24.95,95.48,4.62,Maturity,0,Medium,1
+tomato,32.89,60.26,27.18,Vegetative,1,High,1
+chickpea,25.02,89.37,0.88,Grain/Pod Filling,0,Medium,1
+wheat,23.71,68.49,0.25,Maturity,0,Low,1
+chilli,35.76,67.65,25.72,Flowering,0,Medium,1
+cotton,19.31,61.16,0.2,Seedling,0,Low,1
+cotton,28.59,52.27,76.72,Maturity,0,Medium,1
+sugarcane,22.68,65.4,75.92,Grain/Pod Filling,0,Medium,1
+chilli,33.96,62.36,7.59,Flowering,0,Low,1
+wheat,23.88,48.46,19.22,Flowering,1,High,1
+cotton,29.12,76.88,20.1,Flowering,1,High,1
+chilli,33.27,73.72,17.16,Vegetative,1,Medium,1
+maize,17.4,95.22,6.47,Maturity,1,Medium,1
+rice,23.7,47.37,4.53,Vegetative,1,Medium,1
+wheat,26.45,68.19,2.97,Grain/Pod Filling,0,Low,1
+chickpea,30.65,67.06,20.19,Seedling,0,Low,1
+chilli,25.14,50.75,1.5,Vegetative,0,Low,1
+cotton,26.77,69.32,42.89,Vegetative,0,Medium,1
+soybean,27.16,62.11,20.23,Grain/Pod Filling,1,Medium,1
+wheat,16.31,59.55,20.59,Grain/Pod Filling,0,Low,1
+rice,25.83,73.13,29.87,Maturity,0,High,1
+chickpea,26.44,45.26,1.0,Maturity,1,Medium,1
+maize,23.7,70.52,17.81,Vegetative,0,Medium,1
+groundnut,25.03,62.63,16.42,Grain/Pod Filling,1,High,1
+sugarcane,33.27,60.7,6.42,Grain/Pod Filling,0,Low,1
+soybean,33.7,65.34,7.0,Flowering,0,Low,1
+chilli,24.34,76.81,0.99,Maturity,1,High,1
+cotton,22.8,84.12,4.37,Grain/Pod Filling,1,High,1
+maize,27.59,50.05,2.11,Vegetative,0,Low,1
+tomato,20.52,86.91,10.28,Maturity,0,High,1
+tomato,29.16,72.15,1.86,Flowering,0,Medium,1
+rice,28.9,44.59,3.36,Seedling,1,Medium,1
+groundnut,33.01,72.91,23.46,Flowering,0,Medium,1
+groundnut,32.69,49.57,5.43,Flowering,1,Medium,1
+soybean,26.88,66.95,19.83,Seedling,0,Low,1
+tomato,30.0,44.17,33.2,Vegetative,0,Medium,1
+chickpea,32.81,75.8,38.66,Seedling,0,Medium,1
+soybean,30.58,54.96,10.12,Vegetative,0,Low,1
+wheat,34.4,85.61,33.23,Vegetative,0,High,1
+rice,28.06,83.07,46.33,Flowering,0,High,1
+cotton,30.67,75.38,13.71,Maturity,1,Medium,1
+soybean,33.89,50.37,29.44,Seedling,0,Low,1
+soybean,24.92,83.06,43.63,Maturity,0,High,1
+soybean,24.23,76.17,5.91,Vegetative,0,Medium,1
+wheat,20.56,83.02,25.87,Vegetative,0,High,1
+cotton,31.76,79.31,11.14,Grain/Pod Filling,0,Low,1
+groundnut,30.62,65.62,60.65,Maturity,0,Medium,1
+sugarcane,27.35,62.81,12.22,Seedling,0,Low,1
+groundnut,32.59,68.45,57.15,Vegetative,1,High,1
+chickpea,21.1,77.81,13.78,Vegetative,0,Medium,1
+chilli,31.86,93.96,76.54,Maturity,0,High,1
+groundnut,36.48,63.47,84.98,Flowering,0,Medium,1
+soybean,22.82,67.3,14.7,Flowering,0,Medium,1
+chickpea,20.21,63.79,18.11,Seedling,0,Medium,1
+chilli,24.81,63.36,3.16,Seedling,1,Medium,1
+rice,34.53,80.78,12.47,Seedling,0,Low,1
+groundnut,28.31,99.0,4.43,Grain/Pod Filling,1,High,1
+sugarcane,24.03,69.98,4.48,Grain/Pod Filling,0,Low,1
+rice,22.32,80.86,9.45,Maturity,0,Medium,1
+maize,23.77,78.45,6.32,Maturity,0,Low,1
+chickpea,27.79,71.07,42.29,Seedling,0,Medium,1
+rice,24.07,67.96,14.73,Seedling,0,Medium,1
+chilli,24.55,62.31,19.81,Seedling,0,Low,1
+chilli,30.19,94.94,0.95,Flowering,0,Medium,1
+maize,33.91,83.54,61.65,Grain/Pod Filling,0,Medium,1
+soybean,22.74,66.37,18.84,Grain/Pod Filling,1,Medium,1
+sugarcane,23.66,73.89,48.23,Grain/Pod Filling,0,Medium,1
+wheat,26.57,32.03,39.67,Maturity,0,Medium,1
+chickpea,19.4,82.51,2.8,Maturity,0,Medium,1
+chickpea,31.34,67.45,14.2,Maturity,1,Medium,1
+wheat,26.36,74.93,41.6,Maturity,0,High,1
+sugarcane,27.43,69.55,27.23,Maturity,0,Medium,1
+chilli,24.42,56.12,39.66,Flowering,0,Medium,1
+cotton,27.4,68.83,3.65,Flowering,0,Low,1
+rice,28.65,99.0,2.21,Vegetative,0,High,1
+tomato,27.05,55.64,4.42,Maturity,0,Low,1
+groundnut,34.85,48.27,29.89,Flowering,0,Medium,1
+rice,34.03,74.63,69.85,Vegetative,1,High,1
+tomato,21.87,75.15,25.48,Vegetative,0,High,1
+sugarcane,26.57,85.0,12.73,Seedling,0,High,1
+maize,33.65,73.17,17.33,Maturity,0,Low,1
+groundnut,29.84,75.17,57.24,Grain/Pod Filling,0,Medium,1
+chilli,21.3,76.55,11.34,Flowering,0,Medium,1
+chilli,24.39,91.61,43.96,Maturity,0,High,1
+cotton,28.06,30.0,5.45,Vegetative,1,Medium,1
+rice,18.48,68.95,16.2,Vegetative,0,Medium,1
+rice,29.08,96.72,20.99,Grain/Pod Filling,0,High,1
+wheat,20.02,79.48,0.43,Grain/Pod Filling,0,Medium,1
+soybean,27.37,86.56,2.07,Flowering,0,Medium,1
+chilli,23.41,57.53,21.23,Flowering,0,Medium,1
+chilli,22.58,71.13,29.04,Flowering,1,High,1
+wheat,28.41,72.39,34.12,Flowering,1,High,1
+soybean,29.21,81.91,25.71,Grain/Pod Filling,0,Medium,1
+maize,35.63,44.03,7.73,Vegetative,0,Low,1
+maize,25.16,55.38,9.77,Grain/Pod Filling,0,Low,1
+soybean,20.1,69.98,7.51,Vegetative,1,Medium,1
+sugarcane,25.5,74.7,13.39,Seedling,0,Medium,1
+soybean,33.56,59.39,10.45,Grain/Pod Filling,0,Low,1
+chilli,21.27,68.87,20.34,Grain/Pod Filling,1,Medium,1
+cotton,30.74,85.8,0.27,Maturity,1,Medium,1
+tomato,32.02,68.63,6.45,Seedling,0,Low,1
+tomato,24.69,55.95,27.06,Seedling,0,Medium,1
+soybean,18.36,44.94,0.61,Maturity,0,Low,1
+wheat,22.49,68.68,9.88,Flowering,1,High,1
+chickpea,28.4,75.87,17.22,Seedling,1,High,1
+sugarcane,26.91,99.0,9.77,Flowering,1,High,1
+chilli,20.11,63.07,56.41,Vegetative,0,Medium,1
+wheat,22.01,61.75,8.12,Flowering,0,Medium,1
+groundnut,28.16,77.62,4.44,Maturity,0,Low,1
+cotton,29.68,39.04,11.34,Flowering,0,Medium,1
+cotton,19.2,50.76,17.84,Seedling,0,Medium,1
+chickpea,28.94,66.16,11.73,Seedling,0,Low,1
+wheat,27.91,85.08,34.1,Grain/Pod Filling,1,High,1
+maize,20.74,42.92,26.99,Flowering,0,Medium,1
+chickpea,24.96,78.29,15.38,Seedling,0,Medium,1
+rice,25.73,73.05,19.83,Vegetative,0,Medium,1
+maize,34.17,86.65,33.66,Seedling,0,High,1
+soybean,26.62,77.89,57.64,Grain/Pod Filling,1,High,1
+tomato,25.63,94.29,84.47,Seedling,0,High,1
+groundnut,20.73,30.0,1.86,Grain/Pod Filling,0,Medium,1
+sugarcane,29.0,68.47,6.71,Vegetative,0,Low,1
+rice,30.34,70.2,2.37,Vegetative,0,Medium,1
+chickpea,28.12,74.87,99.06,Seedling,0,Medium,1
+maize,29.42,69.28,28.13,Vegetative,1,High,1
+chilli,27.01,82.72,2.02,Grain/Pod Filling,0,Medium,1
+maize,29.1,56.74,23.98,Maturity,0,Low,1
+groundnut,31.01,41.38,20.79,Maturity,1,Medium,1
+chilli,23.0,90.4,42.32,Seedling,0,High,1
+wheat,15.88,63.78,6.86,Grain/Pod Filling,1,Low,1
+rice,26.78,57.42,27.35,Vegetative,1,High,1
+wheat,30.71,75.98,11.31,Grain/Pod Filling,0,Medium,1
+soybean,32.0,72.63,7.92,Grain/Pod Filling,0,Low,1
+soybean,27.02,69.55,19.67,Grain/Pod Filling,0,Medium,1
+tomato,35.79,70.45,10.81,Seedling,0,Low,1
+groundnut,37.95,66.42,47.79,Flowering,0,Medium,1
+groundnut,12.6,69.27,0.26,Grain/Pod Filling,0,Low,1
+soybean,24.74,65.49,18.53,Vegetative,0,Medium,1
+groundnut,25.76,56.76,2.63,Seedling,0,Low,1
+cotton,21.78,58.68,32.63,Seedling,0,Low,1
+chilli,23.62,70.74,0.88,Grain/Pod Filling,1,Medium,1
+chilli,27.18,68.49,27.83,Grain/Pod Filling,0,Medium,1
+groundnut,29.99,72.1,20.83,Maturity,1,High,1
+cotton,27.08,86.82,3.77,Vegetative,0,Medium,1
+sugarcane,24.87,62.69,7.52,Flowering,1,Medium,1
+groundnut,32.66,65.74,9.64,Seedling,0,Low,1
+maize,24.53,38.15,18.49,Flowering,0,Medium,1
+groundnut,17.96,80.28,20.42,Flowering,1,High,1
+groundnut,25.3,84.05,11.59,Vegetative,0,High,1
+tomato,30.38,78.57,14.86,Seedling,0,Low,1
+cotton,29.7,80.35,3.99,Flowering,0,Medium,1
+soybean,22.37,65.97,3.11,Flowering,1,Medium,1
+maize,28.26,49.12,30.93,Grain/Pod Filling,0,Medium,1
+cotton,34.09,71.03,10.95,Flowering,1,Medium,1
+rice,19.82,88.22,52.23,Vegetative,0,High,1
+chilli,27.97,69.51,2.09,Maturity,1,Medium,1
+chickpea,31.8,73.85,3.51,Grain/Pod Filling,0,Low,1
+soybean,29.87,78.31,51.35,Vegetative,0,High,1
+cotton,29.89,63.21,2.19,Seedling,0,Low,1
+wheat,26.47,63.56,43.48,Maturity,0,Medium,1
+rice,26.82,65.47,26.52,Flowering,1,High,1
+groundnut,26.38,65.65,7.19,Maturity,0,Low,1
+soybean,20.31,66.8,0.18,Flowering,0,Medium,1
+tomato,35.42,80.11,0.23,Seedling,0,Low,1
+rice,21.76,71.32,0.16,Seedling,0,Medium,1
+wheat,31.39,74.56,38.06,Flowering,0,Medium,1
+tomato,33.01,75.41,15.75,Vegetative,1,High,1
+sugarcane,27.14,72.12,2.39,Vegetative,0,Low,1
+soybean,27.95,50.29,11.43,Seedling,0,Low,1
+chickpea,21.55,86.9,5.19,Vegetative,0,High,1
+maize,35.02,58.59,7.52,Grain/Pod Filling,1,Low,1
+sugarcane,35.68,71.6,49.31,Seedling,1,High,1
+cotton,31.77,75.07,12.72,Maturity,0,Low,1
+cotton,24.33,84.27,18.36,Grain/Pod Filling,0,High,1
+tomato,28.42,64.03,0.68,Vegetative,0,Low,1
+maize,29.12,62.93,24.67,Vegetative,1,High,1
+chickpea,30.85,69.21,9.08,Maturity,0,Low,1
+rice,29.01,87.11,9.48,Grain/Pod Filling,0,High,1
+cotton,37.5,72.13,33.12,Grain/Pod Filling,0,Medium,1
+soybean,30.52,76.18,3.33,Flowering,1,Medium,1
+chickpea,23.14,73.49,17.15,Seedling,0,Medium,1
+soybean,23.68,56.26,25.45,Seedling,0,Medium,1
+maize,28.2,90.45,17.03,Flowering,0,High,1
+tomato,19.83,69.88,10.97,Flowering,0,Medium,1
+chilli,20.92,91.56,11.03,Maturity,0,High,1
+chilli,33.54,87.28,0.18,Maturity,0,Medium,1
+groundnut,32.88,85.24,24.27,Maturity,0,Medium,1
+chickpea,31.47,80.52,19.63,Maturity,0,Medium,1
+chickpea,28.55,70.61,0.64,Vegetative,1,High,1
+sugarcane,21.13,98.01,6.4,Seedling,1,High,1
+rice,25.19,83.25,38.05,Vegetative,1,High,1
+sugarcane,24.39,68.27,22.15,Maturity,1,Medium,1
+tomato,33.66,73.69,8.9,Vegetative,1,High,1
+soybean,26.18,83.9,11.26,Grain/Pod Filling,0,High,1
+wheat,23.94,55.66,3.94,Maturity,0,Low,1
+sugarcane,29.36,76.23,0.17,Seedling,0,Medium,1
+maize,23.76,93.83,25.24,Seedling,1,High,1
+soybean,20.91,85.1,43.73,Grain/Pod Filling,0,High,1
+cotton,14.9,86.65,20.88,Maturity,0,Medium,1
+tomato,31.83,59.76,24.47,Seedling,1,Medium,1
+sugarcane,28.88,67.27,10.51,Flowering,0,Medium,1
+tomato,31.19,85.74,62.42,Grain/Pod Filling,0,High,1
+maize,30.8,52.46,1.67,Flowering,1,Medium,1
+sugarcane,23.68,44.63,4.25,Flowering,0,Low,1
+groundnut,28.63,58.27,4.47,Grain/Pod Filling,1,Medium,1
+tomato,35.54,75.09,91.27,Maturity,0,Medium,1
+wheat,19.25,58.24,3.18,Seedling,0,Low,1
+maize,23.72,62.39,16.82,Vegetative,0,Medium,1
+tomato,22.96,80.57,16.86,Grain/Pod Filling,1,High,1
+chickpea,32.47,51.87,27.11,Grain/Pod Filling,1,Medium,1
+wheat,22.29,75.18,17.07,Grain/Pod Filling,0,Medium,1
+maize,26.51,70.5,49.21,Flowering,1,High,1
+soybean,29.12,73.99,11.21,Vegetative,0,Medium,1
+maize,20.89,72.19,13.98,Seedling,1,High,1
+tomato,26.67,99.0,9.55,Flowering,1,High,1
+wheat,21.02,67.08,76.25,Maturity,0,Medium,1
+chilli,19.5,68.08,14.96,Seedling,1,Medium,1
+rice,28.93,96.18,26.94,Seedling,0,High,1
+maize,20.76,61.93,2.29,Seedling,0,Low,1
+maize,31.16,64.51,28.79,Seedling,1,Medium,1
+sugarcane,31.63,61.42,5.01,Flowering,1,Low,1
+cotton,17.57,81.44,20.32,Vegetative,0,Medium,1
+tomato,23.01,85.93,41.77,Seedling,1,High,1
+groundnut,30.62,79.43,3.0,Grain/Pod Filling,1,Medium,1
+chickpea,36.03,76.59,7.19,Seedling,1,Low,1
+tomato,25.1,61.27,64.79,Vegetative,1,High,1
+groundnut,24.81,51.5,11.96,Grain/Pod Filling,1,High,1
+soybean,27.74,62.54,36.22,Maturity,1,High,1
+wheat,29.49,92.09,12.84,Maturity,0,Medium,1
+groundnut,23.32,75.14,11.36,Flowering,1,High,1
+soybean,27.18,79.5,12.16,Vegetative,0,High,1
+tomato,25.23,57.49,1.07,Maturity,0,Low,1
+maize,34.32,46.57,1.63,Flowering,0,Low,1
+maize,24.87,79.74,13.2,Vegetative,0,Medium,1
+sugarcane,17.0,65.11,8.15,Vegetative,0,Low,1
+tomato,39.1,67.04,32.42,Seedling,1,Medium,1
+chilli,34.41,64.82,42.44,Flowering,1,High,1
+cotton,19.73,84.13,25.84,Seedling,0,High,1
+maize,24.52,80.52,0.05,Seedling,0,Medium,1
+soybean,34.1,86.24,72.44,Grain/Pod Filling,0,Medium,1
+wheat,26.04,65.43,48.02,Grain/Pod Filling,0,Low,1
+wheat,21.58,72.27,15.35,Maturity,0,Medium,1
+soybean,28.72,60.36,3.09,Seedling,0,Low,1
+maize,23.25,97.9,63.09,Maturity,0,High,1
+maize,23.58,85.54,0.54,Vegetative,0,Medium,1
+groundnut,26.42,81.0,19.63,Vegetative,0,Medium,1
+chilli,35.01,68.94,5.69,Flowering,0,Low,1
+groundnut,25.62,58.18,70.03,Vegetative,0,Medium,1
+maize,22.3,67.33,16.3,Maturity,1,Medium,1
+maize,22.74,90.15,37.83,Grain/Pod Filling,0,High,1
+chickpea,32.31,54.15,7.45,Grain/Pod Filling,0,Low,1
+soybean,31.0,85.17,49.78,Seedling,1,High,1
+cotton,29.32,71.27,12.71,Vegetative,0,Medium,1
+chilli,32.11,78.02,55.75,Flowering,0,Medium,1
+soybean,20.92,53.72,5.0,Seedling,1,Medium,1
+chilli,23.42,60.49,28.75,Flowering,1,High,1
+wheat,31.81,77.07,7.91,Seedling,0,Low,1
+maize,25.16,63.76,20.87,Grain/Pod Filling,0,Low,1
+sugarcane,28.19,72.75,10.58,Seedling,0,Medium,1
+maize,26.46,81.65,28.26,Flowering,0,High,1
+chickpea,27.97,45.9,19.35,Seedling,0,Low,1
+chilli,27.44,52.72,5.9,Grain/Pod Filling,0,Low,1
+chickpea,36.56,79.45,2.01,Maturity,0,Low,1
+soybean,27.5,93.72,34.59,Flowering,1,High,1
+rice,26.28,62.27,10.24,Vegetative,0,Medium,1
+chickpea,23.89,63.18,7.41,Vegetative,1,Medium,1
+soybean,23.33,66.86,23.74,Maturity,0,Medium,1
+sugarcane,22.67,60.55,0.16,Flowering,0,Low,1
+rice,26.31,67.4,4.53,Grain/Pod Filling,0,Low,1
+cotton,25.81,69.67,42.26,Maturity,0,Medium,1
+sugarcane,22.48,55.78,17.83,Vegetative,1,Medium,1
+soybean,17.44,76.12,10.62,Flowering,1,Medium,1
+maize,32.53,96.73,1.78,Grain/Pod Filling,1,Medium,1
+wheat,27.42,60.36,40.25,Grain/Pod Filling,0,Medium,1
+soybean,28.65,75.22,16.44,Seedling,1,High,1
+chickpea,26.89,67.21,1.36,Flowering,0,Low,1
+sugarcane,22.5,79.1,17.15,Flowering,0,High,1
+sugarcane,40.0,67.16,12.2,Flowering,1,Medium,1
+wheat,25.78,73.36,4.33,Flowering,0,Medium,1
+groundnut,26.97,52.46,14.46,Flowering,1,High,1
+wheat,30.11,57.21,0.18,Grain/Pod Filling,1,Low,1
+groundnut,25.83,64.15,15.69,Vegetative,0,Medium,1
+sugarcane,26.74,67.91,4.14,Flowering,1,Medium,1
+rice,20.89,97.72,12.23,Vegetative,1,High,1
+chilli,24.33,89.86,4.34,Vegetative,0,High,1
+cotton,25.13,62.93,0.87,Seedling,0,Low,1
+maize,29.16,64.02,18.9,Grain/Pod Filling,0,Low,1
+rice,26.83,56.22,8.84,Flowering,0,Medium,1
+groundnut,33.22,65.35,6.94,Grain/Pod Filling,0,Low,1
+wheat,30.39,50.33,0.03,Grain/Pod Filling,0,Low,1
+soybean,23.54,78.67,10.02,Grain/Pod Filling,1,High,1
+tomato,36.1,57.32,30.34,Flowering,0,Medium,1
+chickpea,31.71,79.61,27.88,Seedling,0,Medium,1
+groundnut,29.08,49.23,1.88,Flowering,0,Low,1
+rice,27.79,71.45,10.63,Grain/Pod Filling,0,Medium,1
+chickpea,31.52,91.02,3.98,Maturity,0,Medium,1
+wheat,35.38,40.33,58.02,Maturity,0,Low,1
+groundnut,32.43,72.73,1.41,Flowering,0,Medium,1
+wheat,31.1,86.62,2.34,Maturity,0,Medium,1
+groundnut,22.5,72.05,28.31,Vegetative,0,High,1
+maize,35.89,61.37,30.41,Seedling,0,Low,1
+tomato,29.88,76.87,62.04,Grain/Pod Filling,1,High,1
+soybean,24.18,81.92,18.89,Maturity,0,Medium,1
+maize,24.45,77.51,26.43,Vegetative,0,High,1
+groundnut,22.54,70.74,22.8,Seedling,1,High,1
+soybean,27.77,50.79,17.21,Seedling,0,Low,1
+chickpea,25.71,54.09,1.12,Grain/Pod Filling,0,Low,1
+groundnut,31.09,59.19,2.77,Vegetative,0,Low,1
+cotton,27.24,89.06,28.93,Grain/Pod Filling,0,High,1
+groundnut,20.92,88.56,10.76,Vegetative,0,High,1
+tomato,23.62,74.43,23.71,Seedling,0,Medium,1
+cotton,28.84,79.44,13.64,Vegetative,0,Medium,1
+groundnut,34.86,97.33,20.74,Vegetative,1,High,1
+cotton,18.08,77.91,27.2,Grain/Pod Filling,0,Medium,1
+tomato,32.35,79.27,7.16,Flowering,0,Low,1
+sugarcane,33.88,99.0,2.19,Grain/Pod Filling,0,Medium,1
+sugarcane,30.28,61.84,5.67,Maturity,0,Low,1
+maize,35.32,73.58,0.5,Seedling,0,Low,1
+soybean,27.6,40.46,12.37,Maturity,0,Low,1
+chickpea,25.32,97.77,32.22,Grain/Pod Filling,0,High,1
+wheat,26.2,68.32,31.2,Seedling,0,Medium,1
+tomato,18.26,69.01,42.74,Maturity,0,Medium,1
+chilli,26.52,61.74,4.57,Maturity,0,Medium,1
+wheat,24.16,76.97,20.03,Vegetative,0,Medium,1
+soybean,30.6,73.81,4.44,Flowering,0,Low,1
+maize,20.54,67.37,4.69,Seedling,1,Medium,1
+groundnut,18.1,66.85,13.4,Grain/Pod Filling,0,Medium,1
+rice,24.84,77.48,34.09,Maturity,0,High,1
+soybean,32.62,85.93,12.6,Vegetative,0,High,1
+chickpea,28.94,43.33,8.1,Maturity,1,Medium,1
+chilli,29.44,55.6,7.33,Maturity,1,Medium,1
+chilli,27.54,78.26,12.76,Flowering,0,High,1
+sugarcane,27.42,60.27,12.86,Flowering,1,High,1
+soybean,36.1,73.5,20.98,Maturity,0,Low,1
+wheat,32.59,72.84,48.13,Vegetative,0,Medium,1
+sugarcane,20.78,72.11,5.31,Maturity,1,Medium,1
+maize,25.88,62.26,10.54,Seedling,0,Low,1
+soybean,29.94,56.96,18.5,Seedling,1,Medium,1
+wheat,23.94,84.23,8.92,Seedling,0,High,1
+cotton,28.27,55.24,7.99,Grain/Pod Filling,0,Low,1
+sugarcane,30.85,57.55,0.35,Grain/Pod Filling,0,Low,1
+chilli,27.61,57.26,2.8,Grain/Pod Filling,1,High,1
+chickpea,24.87,76.7,1.99,Vegetative,0,Medium,1
+soybean,24.74,59.54,1.01,Grain/Pod Filling,1,Medium,1
+wheat,25.37,48.22,9.49,Maturity,1,Medium,1
+chickpea,29.83,99.0,7.08,Maturity,1,High,1
+groundnut,21.46,51.24,21.48,Grain/Pod Filling,0,Low,1
+rice,30.87,73.74,20.17,Flowering,0,Medium,1
+sugarcane,12.98,60.21,4.42,Maturity,0,Low,1
+chilli,25.96,63.82,45.59,Vegetative,0,Medium,1
+tomato,31.24,71.95,15.08,Flowering,0,Medium,1
+rice,30.6,65.25,5.55,Maturity,1,Low,1
+soybean,25.91,86.79,12.67,Flowering,0,High,1
+maize,20.41,55.27,15.81,Maturity,0,Low,1
+chilli,15.01,92.57,2.4,Vegetative,0,Medium,1
+sugarcane,21.03,95.47,0.4,Grain/Pod Filling,0,Medium,1
+sugarcane,29.45,54.66,10.74,Seedling,1,High,1
+groundnut,16.83,96.28,5.46,Seedling,0,Medium,1
+sugarcane,32.78,53.9,39.81,Maturity,0,Low,1
+chilli,19.54,58.97,4.75,Flowering,0,Low,1
+chilli,34.41,52.55,19.58,Seedling,0,Low,1
+sugarcane,28.63,83.94,14.11,Grain/Pod Filling,0,High,1
+sugarcane,28.85,72.75,0.56,Seedling,1,Medium,1
+sugarcane,24.84,63.77,13.49,Flowering,0,Medium,1
+rice,18.94,46.51,35.04,Maturity,0,Low,1
+soybean,22.12,46.2,1.12,Grain/Pod Filling,0,Low,1
+sugarcane,26.76,68.86,5.21,Maturity,0,Low,1
+maize,18.36,67.77,20.79,Flowering,0,Low,1
+sugarcane,25.99,91.13,9.68,Grain/Pod Filling,1,High,1
+chilli,33.4,92.69,12.12,Vegetative,1,High,1
+wheat,29.48,94.95,37.15,Vegetative,1,High,1
+rice,24.48,51.13,6.95,Flowering,0,Low,1
+cotton,30.1,65.65,6.07,Seedling,1,Low,1
+sugarcane,22.29,71.85,9.25,Grain/Pod Filling,0,Medium,1
+chilli,33.42,84.04,2.74,Flowering,1,High,1
+chickpea,30.48,79.12,2.58,Maturity,0,Low,1
+soybean,23.95,99.0,7.79,Flowering,1,High,1
+wheat,19.66,83.5,45.02,Flowering,0,High,1
+cotton,30.22,55.28,24.27,Maturity,0,Low,1
+chilli,31.55,75.81,27.23,Grain/Pod Filling,1,High,1
+groundnut,30.25,72.18,25.37,Vegetative,0,Medium,1
+tomato,28.55,91.45,75.08,Flowering,1,High,1
+tomato,27.68,58.85,12.69,Grain/Pod Filling,0,Low,1
+chickpea,20.17,53.85,7.78,Vegetative,1,Medium,1
+chickpea,24.27,65.23,6.42,Maturity,1,Low,1
+chickpea,26.67,82.17,46.57,Maturity,1,High,1
+sugarcane,35.5,79.96,20.21,Seedling,1,Medium,1
+chickpea,31.18,75.83,4.72,Vegetative,0,Low,1
+maize,24.39,73.38,52.29,Flowering,0,High,1
+wheat,17.93,72.84,20.01,Flowering,1,High,1
+maize,18.89,70.19,13.47,Grain/Pod Filling,1,High,1
+chilli,27.59,88.1,1.03,Seedling,0,Medium,1
+tomato,26.06,81.23,31.41,Grain/Pod Filling,0,High,1
+cotton,29.59,49.75,8.7,Seedling,0,Low,1
+chickpea,23.66,39.71,4.76,Maturity,0,Low,1
+rice,22.41,85.43,19.02,Flowering,0,High,1
+cotton,26.58,72.2,11.53,Seedling,0,Medium,1
+chilli,21.48,85.48,9.45,Maturity,1,High,1
+cotton,24.98,60.3,9.98,Grain/Pod Filling,1,Medium,1
+rice,29.44,30.0,65.81,Flowering,0,Medium,1
+chickpea,22.15,71.28,2.11,Maturity,0,Low,1
+maize,25.8,76.28,19.58,Flowering,0,Medium,1
+chickpea,26.55,96.91,42.73,Grain/Pod Filling,0,High,1
+groundnut,33.84,75.99,7.73,Maturity,0,Low,1
+cotton,18.86,90.56,18.91,Flowering,0,High,1
+chickpea,33.52,81.82,2.58,Vegetative,0,Low,1
+tomato,30.78,55.02,5.95,Flowering,1,Medium,1
+cotton,21.58,45.06,120.0,Grain/Pod Filling,0,Medium,1
+chilli,26.49,88.94,2.94,Maturity,1,High,1
+maize,33.76,65.12,0.78,Flowering,1,Medium,1
+maize,26.37,47.42,0.4,Maturity,0,Low,1
+sugarcane,25.69,63.42,11.04,Vegetative,0,Medium,1
+groundnut,28.76,95.35,17.07,Maturity,0,High,1
+wheat,12.19,44.24,0.47,Maturity,0,Low,1
+chickpea,25.9,88.05,13.61,Seedling,0,High,1
+cotton,28.62,70.04,12.02,Flowering,0,Medium,1
+wheat,34.9,64.16,2.61,Vegetative,1,Low,1
+chickpea,24.59,81.27,44.1,Seedling,0,High,1
+rice,22.01,83.19,4.59,Seedling,1,High,1
+soybean,17.9,78.45,30.14,Vegetative,1,High,1
+rice,31.68,52.07,9.79,Seedling,0,Low,1
+maize,27.98,69.56,5.31,Maturity,0,Low,1
+chickpea,23.49,62.66,49.36,Vegetative,0,Medium,1
+maize,23.35,61.23,3.71,Grain/Pod Filling,0,Low,1
+chilli,25.52,70.88,21.89,Vegetative,0,Medium,1
+soybean,22.05,59.55,7.61,Flowering,0,Low,1
+wheat,33.38,96.02,12.36,Maturity,0,Medium,1
+maize,17.84,91.56,1.22,Maturity,0,Low,1
+groundnut,27.38,69.94,10.96,Maturity,0,Medium,1
+groundnut,30.64,56.52,24.73,Seedling,0,Low,1
+chickpea,30.95,68.52,14.46,Flowering,0,Low,1
+groundnut,28.3,80.01,20.83,Maturity,0,Medium,1
+soybean,27.11,87.15,1.57,Seedling,0,Medium,1
+maize,25.32,72.9,2.69,Vegetative,0,Medium,1
+maize,30.54,64.62,33.16,Flowering,0,Medium,1
+sugarcane,23.27,78.24,9.18,Grain/Pod Filling,0,Low,1
+tomato,19.67,90.67,2.35,Vegetative,1,High,1
+soybean,35.78,70.51,56.32,Grain/Pod Filling,0,Medium,1
+groundnut,15.05,61.73,23.91,Vegetative,0,Medium,1
+chilli,27.0,77.75,6.13,Flowering,0,Medium,1
+groundnut,19.11,73.46,10.28,Flowering,0,Medium,1
+soybean,25.71,61.57,8.77,Vegetative,0,Medium,1
+groundnut,26.1,66.47,0.52,Grain/Pod Filling,1,Medium,1
+chilli,26.29,48.67,0.38,Flowering,0,Medium,1
+soybean,15.02,76.31,35.48,Flowering,0,Medium,1
+chilli,32.47,49.09,5.54,Vegetative,0,Low,1
+wheat,28.87,84.64,21.33,Grain/Pod Filling,1,High,1
+tomato,29.13,67.13,2.73,Seedling,0,Low,1
+soybean,32.2,46.68,5.47,Maturity,0,Low,1
+sugarcane,25.05,50.34,0.96,Seedling,0,Low,1
+cotton,30.58,85.74,5.65,Grain/Pod Filling,0,Medium,1
+soybean,27.04,95.32,18.42,Grain/Pod Filling,1,High,1
+soybean,23.39,58.49,16.92,Seedling,0,Low,1
+tomato,25.07,84.36,12.76,Grain/Pod Filling,0,High,1
+sugarcane,18.22,64.06,1.07,Vegetative,1,Medium,1
+chickpea,29.85,62.62,4.67,Flowering,0,Low,1
+wheat,40.0,67.79,1.8,Grain/Pod Filling,1,Low,1
+wheat,37.08,87.67,21.57,Grain/Pod Filling,0,Medium,1
+soybean,21.81,86.41,6.57,Maturity,0,Medium,1
+chickpea,23.75,75.93,20.51,Grain/Pod Filling,0,Medium,1
+tomato,25.34,69.93,6.34,Flowering,1,Medium,1
+sugarcane,31.56,48.18,2.09,Flowering,0,Low,1
+maize,30.92,50.16,25.94,Grain/Pod Filling,0,Low,1
+chilli,33.34,56.2,32.21,Maturity,1,High,1
+cotton,28.95,84.11,13.1,Seedling,1,High,1
+maize,32.72,81.62,32.24,Seedling,1,High,1
+cotton,15.37,70.24,5.29,Grain/Pod Filling,0,Low,1
+soybean,26.57,72.23,53.45,Grain/Pod Filling,0,Medium,1
+maize,22.31,53.85,2.63,Grain/Pod Filling,0,Low,1
+chilli,17.61,74.63,6.54,Vegetative,0,Low,1
+rice,21.07,61.14,33.21,Seedling,0,Medium,1
+soybean,33.41,78.78,32.91,Flowering,0,Medium,1
+chilli,22.35,99.0,9.42,Flowering,0,High,1
+wheat,23.46,80.17,26.09,Flowering,0,High,1
+sugarcane,18.2,48.78,6.69,Vegetative,0,Low,1
+rice,31.09,69.25,7.79,Maturity,0,Low,1
+chickpea,23.61,71.92,12.9,Seedling,0,Medium,1
+wheat,27.08,66.65,1.69,Flowering,1,Medium,1
+tomato,21.03,63.14,7.74,Vegetative,0,Low,1
+rice,29.48,52.05,6.25,Seedling,0,Low,1
+rice,16.68,64.84,48.44,Maturity,0,Low,1
+soybean,24.82,79.73,50.19,Grain/Pod Filling,1,High,1
+wheat,14.35,81.75,31.51,Seedling,0,Medium,1
+wheat,28.74,51.05,24.51,Flowering,1,High,1
+maize,24.65,75.76,7.4,Seedling,0,Medium,1
+tomato,27.3,77.97,6.22,Maturity,0,Low,1
+wheat,32.78,86.39,33.57,Vegetative,0,High,1
+chilli,19.66,80.27,0.11,Maturity,0,Low,1
+chickpea,25.82,81.72,3.73,Seedling,1,Medium,1
+cotton,29.5,52.77,22.69,Flowering,0,Medium,1
+sugarcane,22.93,65.94,16.46,Seedling,1,Medium,1
+chilli,28.44,58.47,4.7,Seedling,1,Medium,1
+tomato,38.45,66.77,3.74,Vegetative,0,Low,1
+rice,24.42,73.45,26.66,Seedling,1,High,1
+sugarcane,27.18,98.69,18.41,Maturity,0,High,1
+chilli,28.0,66.96,1.29,Seedling,1,Medium,1
+chickpea,32.45,95.44,17.32,Flowering,0,High,1
+maize,32.05,99.0,29.45,Grain/Pod Filling,0,High,1
+maize,27.91,77.87,17.61,Vegetative,0,Medium,1
+soybean,29.88,55.51,0.57,Vegetative,1,Medium,1
+groundnut,28.5,71.71,5.31,Maturity,0,Medium,1
+wheat,27.3,66.28,18.05,Grain/Pod Filling,1,High,1
+wheat,30.14,64.71,38.25,Seedling,1,Medium,1
+maize,28.94,63.39,8.18,Maturity,0,Low,1
+chilli,24.57,69.13,6.88,Grain/Pod Filling,0,Low,1
+wheat,24.39,85.64,14.53,Vegetative,0,High,1
+chilli,30.46,82.66,30.51,Vegetative,0,High,1
+groundnut,25.63,73.02,0.94,Seedling,0,Medium,1
+wheat,19.03,52.66,19.78,Grain/Pod Filling,1,Medium,1
+soybean,26.49,88.25,16.2,Maturity,0,High,1
+tomato,38.51,74.98,2.23,Maturity,1,Medium,1
+chickpea,33.04,69.73,14.02,Vegetative,0,Low,1
+sugarcane,25.77,85.2,5.22,Seedling,0,Medium,1
+cotton,23.0,70.72,5.99,Grain/Pod Filling,1,Medium,1
+tomato,22.69,81.63,11.15,Vegetative,0,Medium,1
+chilli,21.72,71.74,62.71,Flowering,1,High,1
+cotton,23.64,90.92,19.32,Grain/Pod Filling,1,High,1
+sugarcane,24.03,68.62,7.18,Vegetative,1,Medium,1
+soybean,24.45,72.65,26.72,Grain/Pod Filling,0,Medium,1
+chilli,28.13,80.74,9.65,Vegetative,1,High,1
+tomato,26.42,73.54,7.42,Flowering,0,Medium,1
+chilli,21.19,68.22,15.13,Seedling,0,Medium,1
+sugarcane,30.15,52.14,3.54,Flowering,0,Low,1
+maize,28.65,91.67,64.97,Maturity,0,High,1
+groundnut,22.32,71.39,16.81,Grain/Pod Filling,0,Medium,1
+chilli,24.58,80.85,30.18,Vegetative,0,High,1
+sugarcane,27.44,83.16,4.16,Seedling,0,Medium,1
+sugarcane,24.03,77.31,14.33,Maturity,0,Medium,1
+rice,24.77,50.66,31.97,Vegetative,0,Medium,1
+cotton,34.44,84.73,5.35,Flowering,0,Medium,1
+soybean,30.88,49.21,3.57,Maturity,0,Low,1
+chilli,30.73,47.86,0.96,Seedling,0,Low,1
+maize,27.59,67.72,4.14,Maturity,0,Low,1
+chickpea,24.83,75.33,31.9,Maturity,0,High,1
+rice,23.29,88.0,8.51,Grain/Pod Filling,1,High,1
+cotton,21.34,78.5,6.84,Grain/Pod Filling,0,Low,1
+soybean,35.97,63.0,1.43,Maturity,1,Low,1
+wheat,19.39,67.97,16.16,Maturity,1,Medium,1
+groundnut,23.75,61.23,27.59,Grain/Pod Filling,0,High,1
+groundnut,23.3,53.14,10.52,Seedling,0,Low,1
+cotton,23.58,80.76,25.93,Seedling,1,High,1
+tomato,20.98,67.26,3.19,Vegetative,0,Medium,1
+sugarcane,30.52,88.22,29.1,Seedling,0,High,1
+rice,23.84,86.17,13.88,Maturity,0,High,1
+cotton,24.2,63.62,0.19,Seedling,0,Low,1
+soybean,26.77,59.8,33.1,Vegetative,0,Medium,1
+cotton,30.06,99.0,7.95,Vegetative,0,Medium,1
+tomato,22.23,99.0,44.6,Vegetative,1,High,1
+tomato,35.29,89.67,24.02,Grain/Pod Filling,1,High,1
+groundnut,20.8,75.57,9.67,Flowering,0,Medium,1
+wheat,20.21,51.9,11.31,Grain/Pod Filling,0,Low,1
+sugarcane,19.67,70.04,62.74,Seedling,1,High,1
+tomato,24.41,67.14,34.46,Maturity,0,Medium,1
+chickpea,22.33,84.45,3.49,Flowering,0,Medium,1
+maize,25.33,54.03,23.48,Maturity,0,Medium,1
+rice,23.47,46.83,94.79,Flowering,1,High,1
+chickpea,24.08,93.37,94.71,Seedling,0,High,1
+chickpea,24.4,58.47,49.27,Seedling,1,High,1
+groundnut,23.56,60.11,10.67,Flowering,0,Medium,1
+chilli,29.46,49.8,23.68,Grain/Pod Filling,1,Medium,1
+soybean,29.28,30.0,1.98,Flowering,0,Low,1
+chilli,20.8,83.53,1.05,Vegetative,0,Medium,1
+rice,26.47,93.42,12.81,Maturity,0,High,1
+rice,25.89,69.33,16.07,Seedling,0,Medium,1
+maize,20.47,78.63,24.22,Vegetative,0,Medium,1
+chilli,29.9,76.34,0.45,Grain/Pod Filling,0,Medium,1
+cotton,26.22,79.36,66.83,Grain/Pod Filling,0,High,1
+cotton,26.18,76.05,34.19,Vegetative,0,High,1
+rice,24.02,68.29,0.16,Grain/Pod Filling,0,Low,1
+cotton,34.07,56.67,8.83,Vegetative,0,Low,1
+sugarcane,27.99,75.05,48.53,Flowering,0,High,1
+tomato,36.16,80.41,5.41,Seedling,0,Low,1
+rice,30.48,74.83,26.8,Vegetative,0,High,1
+sugarcane,27.3,81.66,66.13,Seedling,0,Medium,1
+wheat,23.51,95.62,4.01,Maturity,0,Medium,1
+cotton,26.26,74.5,20.02,Seedling,1,High,1
+chilli,24.05,49.88,35.69,Vegetative,0,Medium,1
+soybean,35.76,63.54,11.31,Vegetative,0,Low,1
+rice,20.94,73.86,19.53,Flowering,0,Medium,1
+groundnut,27.41,72.79,1.7,Seedling,0,Medium,1
+cotton,24.99,38.64,12.91,Grain/Pod Filling,1,Medium,1
+sugarcane,27.5,80.97,1.11,Seedling,1,Medium,1
+maize,34.61,82.54,20.18,Seedling,1,Medium,1
+groundnut,29.99,81.58,8.02,Vegetative,0,Medium,1
+groundnut,20.07,71.37,12.26,Flowering,0,High,1
+maize,23.56,79.71,20.21,Flowering,1,High,1
+wheat,29.2,85.64,8.05,Flowering,1,High,1
+groundnut,17.78,74.42,14.18,Vegetative,0,Medium,1
+wheat,27.82,80.83,19.61,Vegetative,0,Medium,1
+soybean,29.43,71.31,17.08,Seedling,1,High,1
+wheat,21.46,73.05,8.21,Grain/Pod Filling,0,Medium,1
+cotton,23.15,80.82,9.98,Seedling,0,Medium,1
+sugarcane,21.81,56.62,24.35,Seedling,0,Low,1
+rice,26.7,55.84,34.36,Maturity,1,High,1
+wheat,22.7,88.5,47.51,Seedling,1,High,1
+chickpea,26.38,65.22,72.33,Flowering,0,Medium,1
+tomato,32.65,56.28,43.66,Maturity,0,Medium,1
+chilli,23.19,49.03,16.87,Vegetative,0,Medium,1
+chickpea,26.12,75.65,2.12,Grain/Pod Filling,0,Low,1
+groundnut,24.78,68.44,35.62,Grain/Pod Filling,0,Medium,1
+cotton,22.13,73.16,21.19,Flowering,1,High,1
+groundnut,22.86,63.6,9.81,Flowering,1,High,1
+tomato,26.45,82.82,20.9,Grain/Pod Filling,0,High,1
+soybean,26.4,69.23,28.78,Seedling,0,Medium,1
+chickpea,31.9,62.76,2.13,Seedling,1,Low,1
+chilli,28.85,77.35,4.14,Grain/Pod Filling,0,Low,1
+groundnut,30.35,93.83,12.7,Maturity,0,Medium,1
+maize,29.66,61.82,28.45,Vegetative,0,Medium,1
+wheat,29.71,51.53,8.69,Seedling,0,Low,1
+soybean,23.23,84.57,21.06,Vegetative,0,High,1
+soybean,25.28,73.67,7.28,Flowering,0,Medium,1
+rice,23.23,86.42,5.36,Flowering,0,High,1
+cotton,30.04,84.71,21.42,Maturity,0,Medium,1
+groundnut,23.26,72.25,5.99,Maturity,0,Low,1
+tomato,37.88,64.21,6.5,Maturity,0,Low,1
+soybean,20.84,50.77,23.2,Vegetative,0,Medium,1
+maize,40.0,63.49,4.97,Grain/Pod Filling,0,Low,1
+sugarcane,36.55,88.68,6.7,Grain/Pod Filling,0,Low,1
+chickpea,30.39,83.34,0.89,Maturity,0,Low,1
+rice,29.59,66.6,29.29,Grain/Pod Filling,0,Medium,1
+chickpea,30.14,84.12,1.68,Seedling,0,Low,1
+chilli,28.74,83.75,2.76,Grain/Pod Filling,1,High,1
+chilli,31.59,79.55,6.83,Seedling,0,Low,1
+chickpea,24.21,77.53,12.83,Vegetative,0,Medium,1
+cotton,27.08,69.89,3.25,Flowering,0,Low,1
+soybean,23.53,81.61,52.8,Maturity,0,Medium,1
+soybean,20.68,66.61,13.31,Flowering,0,Medium,1
+chilli,23.83,80.3,0.12,Flowering,0,Medium,1
+chilli,29.88,71.16,3.61,Maturity,0,Medium,1
+soybean,34.78,97.8,34.9,Maturity,1,High,1
+soybean,29.76,79.03,25.87,Seedling,0,High,1
+wheat,21.03,65.65,16.05,Maturity,1,Medium,1
+sugarcane,26.99,83.24,22.38,Seedling,0,High,1
+cotton,35.57,77.73,9.23,Maturity,0,Low,1
+wheat,23.09,68.99,94.23,Grain/Pod Filling,0,Medium,1
+tomato,26.9,65.98,33.3,Maturity,1,High,1
+rice,20.5,76.6,25.38,Seedling,0,High,1
+sugarcane,19.16,68.55,0.66,Grain/Pod Filling,0,Low,1
+rice,26.22,83.56,2.8,Grain/Pod Filling,1,High,1
+cotton,28.63,89.77,29.16,Vegetative,1,High,1
+chilli,31.55,52.18,13.87,Flowering,0,Low,1
+chilli,22.14,79.33,3.38,Seedling,0,Low,1
+cotton,27.63,61.03,5.81,Seedling,0,Low,1
+soybean,21.82,65.21,12.61,Vegetative,0,Medium,1
+tomato,27.8,63.14,4.52,Grain/Pod Filling,0,Low,1
+rice,26.36,76.46,27.86,Grain/Pod Filling,0,Medium,1
+wheat,24.2,89.66,7.4,Seedling,1,High,1
+sugarcane,32.76,63.48,0.71,Grain/Pod Filling,0,Low,1
+cotton,24.36,88.54,32.44,Maturity,0,High,1
+maize,28.94,73.87,31.91,Grain/Pod Filling,0,Medium,1
+cotton,23.74,79.19,32.78,Grain/Pod Filling,0,Medium,1
+groundnut,27.01,76.41,4.86,Vegetative,0,Medium,1
+chickpea,25.77,66.01,5.99,Grain/Pod Filling,0,Low,1
+soybean,24.4,32.21,44.82,Maturity,0,Medium,1
+wheat,22.5,60.31,4.32,Grain/Pod Filling,0,Low,1
+chilli,19.84,78.05,7.28,Grain/Pod Filling,1,High,1
+tomato,27.82,67.07,24.63,Seedling,0,Medium,1
+groundnut,15.69,77.61,29.11,Vegetative,0,Medium,1
+chilli,24.86,87.39,26.75,Maturity,0,High,1
+sugarcane,28.46,48.39,2.88,Grain/Pod Filling,0,Low,1
+maize,32.63,73.94,12.1,Flowering,1,High,1
+rice,25.12,79.21,10.77,Seedling,0,Medium,1
+tomato,30.86,84.01,2.09,Vegetative,1,High,1
+groundnut,31.95,84.95,10.12,Grain/Pod Filling,0,Medium,1
+rice,30.44,61.16,50.63,Maturity,0,Medium,1
+groundnut,40.0,67.48,8.12,Flowering,0,Medium,1
+sugarcane,17.62,35.45,1.94,Maturity,0,Low,1
+groundnut,18.97,79.36,4.63,Seedling,0,Medium,1
+tomato,23.74,45.68,1.66,Vegetative,1,Medium,1
+wheat,19.19,49.06,1.49,Flowering,0,Low,1
+chilli,29.57,85.11,14.72,Maturity,0,High,1
+groundnut,25.29,90.25,4.66,Maturity,0,Medium,1
+groundnut,26.15,49.02,8.7,Seedling,0,Medium,1
+maize,26.33,69.03,2.1,Vegetative,0,Low,1
+wheat,24.9,78.72,3.81,Grain/Pod Filling,0,Low,1
+groundnut,31.87,73.98,1.0,Grain/Pod Filling,1,Medium,1
+maize,30.47,64.93,4.96,Seedling,0,Low,1
+chickpea,28.44,55.12,9.53,Flowering,1,High,1
+groundnut,23.02,58.47,5.78,Vegetative,0,Medium,1
+rice,24.1,70.71,40.65,Seedling,1,High,1
+chilli,24.91,65.58,108.08,Vegetative,0,High,1
+groundnut,17.4,58.69,4.92,Maturity,0,Low,1
+soybean,35.81,75.36,30.38,Grain/Pod Filling,0,Medium,1
+sugarcane,31.28,88.36,9.97,Flowering,1,High,1
+chilli,29.18,79.87,1.31,Seedling,1,High,1
+groundnut,24.51,73.89,11.64,Flowering,0,High,1
+sugarcane,21.73,66.96,10.19,Flowering,0,Medium,1
+wheat,30.28,99.0,12.35,Seedling,0,Medium,1
+chickpea,30.65,83.23,49.23,Maturity,0,High,1
+groundnut,24.58,88.4,40.43,Grain/Pod Filling,0,High,1
+rice,23.85,62.5,81.13,Flowering,1,High,1
+tomato,28.25,74.66,16.15,Flowering,0,Medium,1
+tomato,22.77,83.99,10.97,Maturity,0,High,1
+tomato,27.73,55.93,5.83,Vegetative,0,Low,1
+maize,34.09,62.98,2.33,Vegetative,0,Low,1
+groundnut,24.76,80.65,34.22,Seedling,0,Medium,1
+tomato,24.94,44.27,14.1,Grain/Pod Filling,1,Medium,1
+groundnut,18.76,65.17,30.11,Maturity,0,Medium,1
+tomato,37.09,51.37,4.2,Grain/Pod Filling,0,Low,1
+chilli,28.21,52.43,7.49,Vegetative,0,Medium,1
+soybean,25.89,57.41,21.12,Grain/Pod Filling,0,Low,1
+cotton,20.98,57.04,10.93,Seedling,0,Low,1
+groundnut,25.35,92.71,27.25,Vegetative,0,High,1
+wheat,29.4,70.42,25.62,Grain/Pod Filling,0,High,1
+groundnut,19.14,76.77,25.91,Vegetative,1,High,1
+maize,24.18,76.27,54.5,Flowering,0,Medium,1
+tomato,28.05,74.3,15.94,Vegetative,0,Medium,1
+cotton,33.5,70.62,17.13,Maturity,0,Low,1
+maize,36.34,70.47,0.03,Grain/Pod Filling,1,Low,1
+wheat,21.48,58.66,12.57,Grain/Pod Filling,0,Low,1
+tomato,31.26,62.98,4.4,Flowering,0,Low,1
+sugarcane,32.16,72.53,9.06,Grain/Pod Filling,1,Medium,1
+tomato,20.1,53.38,24.93,Maturity,1,High,1
+chickpea,24.56,74.67,2.53,Maturity,0,Low,1
+chilli,24.73,76.43,40.19,Grain/Pod Filling,0,Medium,1
+groundnut,20.8,57.44,18.06,Grain/Pod Filling,0,Medium,1
+rice,14.17,64.16,37.77,Maturity,0,Medium,1
+maize,26.27,97.71,3.73,Grain/Pod Filling,1,High,1
+soybean,14.8,59.38,32.82,Grain/Pod Filling,1,Medium,1
+soybean,23.52,99.0,25.27,Vegetative,0,High,1
+sugarcane,19.3,69.19,22.02,Maturity,0,Low,1
+chilli,22.38,60.88,38.46,Grain/Pod Filling,0,Medium,1
+groundnut,30.62,73.69,27.58,Maturity,0,Medium,1
+maize,19.91,67.85,2.86,Flowering,0,Low,1
+cotton,24.26,59.52,6.81,Flowering,1,Medium,1
+groundnut,24.68,78.06,96.12,Flowering,1,High,1
+chilli,18.88,75.96,21.71,Flowering,0,Medium,1
+groundnut,26.29,90.76,30.34,Flowering,1,High,1
+wheat,26.5,57.22,8.61,Grain/Pod Filling,1,High,1
+cotton,25.01,95.61,16.95,Vegetative,0,High,1
+groundnut,23.99,58.16,41.24,Vegetative,0,Medium,1
+sugarcane,34.07,68.15,0.87,Seedling,0,Low,1
+wheat,25.68,63.0,7.49,Grain/Pod Filling,0,Low,1
+tomato,31.25,90.46,30.39,Flowering,0,High,1
+soybean,22.22,99.0,15.14,Vegetative,1,High,1
+tomato,33.71,40.93,20.54,Flowering,1,Medium,1
+cotton,25.28,58.97,4.79,Seedling,0,Low,1
+wheat,27.01,73.2,7.77,Maturity,0,Medium,1
+rice,23.57,75.09,43.67,Seedling,0,Medium,1
+rice,29.61,73.44,25.9,Flowering,0,High,1
+chilli,25.28,65.86,12.19,Maturity,0,Low,1
+groundnut,37.99,71.66,8.46,Seedling,0,Low,1
+maize,27.36,64.24,10.13,Vegetative,0,Medium,1
+wheat,24.76,85.17,52.3,Maturity,0,High,1
+wheat,24.75,97.47,11.42,Grain/Pod Filling,0,Medium,1
+tomato,32.32,55.95,11.84,Seedling,1,Medium,1
+chickpea,23.55,49.98,28.01,Vegetative,0,Medium,1
+rice,20.29,59.25,8.13,Seedling,1,High,1
+cotton,23.34,73.17,1.37,Flowering,1,Medium,1
+groundnut,28.02,74.56,36.18,Grain/Pod Filling,1,High,1
+groundnut,32.1,54.77,0.22,Grain/Pod Filling,0,Low,1
+rice,27.88,80.75,10.84,Grain/Pod Filling,0,Medium,1
+tomato,22.3,79.13,39.4,Flowering,1,High,1
+sugarcane,25.43,80.66,42.74,Maturity,1,High,1
+groundnut,21.27,60.56,7.58,Seedling,0,Low,1
+chilli,29.89,79.14,34.44,Vegetative,0,High,1
+wheat,27.11,50.77,9.24,Grain/Pod Filling,0,Low,1
+groundnut,27.72,70.5,6.85,Maturity,0,Medium,1
+chilli,32.15,75.14,3.35,Grain/Pod Filling,0,Low,1
+wheat,28.33,80.38,20.44,Grain/Pod Filling,0,Medium,1
+groundnut,26.91,64.66,19.08,Flowering,0,Medium,1
+soybean,25.3,59.18,2.12,Seedling,1,Medium,1
+maize,29.0,71.32,29.33,Seedling,0,Medium,1
+chilli,29.48,61.24,0.62,Maturity,0,Low,1
+chilli,30.09,92.58,36.9,Maturity,1,High,1
+chilli,28.41,66.34,16.94,Vegetative,0,Medium,1
+chilli,30.45,82.92,0.59,Seedling,0,Medium,1
+soybean,23.31,98.7,25.24,Flowering,0,High,1
+chickpea,21.2,63.75,0.98,Seedling,0,Low,1
+sugarcane,27.82,67.78,36.26,Grain/Pod Filling,0,Medium,1
+chilli,29.31,75.94,4.51,Seedling,1,High,1
+chilli,28.68,75.52,4.76,Seedling,1,Medium,1
+cotton,26.17,78.2,3.22,Grain/Pod Filling,0,Low,1
+wheat,19.58,56.69,10.66,Seedling,0,Low,1
+soybean,28.2,55.45,10.27,Seedling,1,High,1
+tomato,26.76,65.87,2.75,Flowering,0,Low,1
+groundnut,28.7,84.48,17.26,Flowering,1,High,1
+wheat,25.25,76.44,31.21,Seedling,0,High,1
+rice,23.84,79.01,0.55,Grain/Pod Filling,1,Medium,1
+maize,19.69,74.96,32.62,Seedling,0,High,1
+chilli,23.29,76.72,45.92,Grain/Pod Filling,0,High,1
+wheat,32.6,81.46,15.88,Maturity,0,Medium,1
+sugarcane,27.2,84.48,4.95,Flowering,1,High,1
+cotton,28.0,76.72,8.74,Vegetative,0,Medium,1
+soybean,33.37,76.06,6.09,Grain/Pod Filling,0,Low,1
+rice,27.45,71.77,31.09,Grain/Pod Filling,0,High,1
+chickpea,14.69,81.02,10.8,Vegetative,1,High,1
+rice,19.62,85.74,10.98,Seedling,0,High,1
+wheat,32.63,83.49,19.78,Seedling,0,Medium,1
+wheat,28.57,91.59,31.52,Seedling,0,High,1
+groundnut,25.85,86.98,13.07,Vegetative,1,High,1
+rice,31.92,57.71,5.82,Flowering,1,Medium,1
+maize,29.1,64.55,26.28,Vegetative,1,High,1
+chickpea,25.59,73.19,1.51,Flowering,1,High,1
+tomato,26.14,91.24,8.32,Flowering,1,High,1
+maize,20.58,99.0,6.16,Maturity,0,Medium,1
+rice,23.66,43.54,4.1,Maturity,0,Low,1
+rice,23.49,86.87,25.12,Seedling,0,High,1
+groundnut,25.72,73.76,13.81,Maturity,1,High,1
+groundnut,36.67,50.36,9.58,Seedling,0,Low,1
+tomato,25.64,47.55,12.84,Grain/Pod Filling,0,Low,1
+maize,18.21,76.08,6.25,Grain/Pod Filling,0,Low,1
+maize,27.14,89.48,24.76,Grain/Pod Filling,0,High,1
+cotton,24.52,67.19,1.97,Maturity,1,Medium,1
+soybean,25.75,98.86,17.46,Seedling,0,High,1
+chilli,12.26,79.1,34.05,Vegetative,0,High,1
+cotton,24.1,81.34,101.65,Flowering,1,High,1
+chilli,25.21,64.99,17.73,Flowering,0,Medium,1
+groundnut,21.7,68.58,53.55,Maturity,0,Medium,1
+cotton,14.74,94.01,7.99,Seedling,0,Medium,1
+cotton,28.93,76.34,5.35,Vegetative,1,High,1
+rice,29.76,59.6,9.73,Flowering,1,High,1
+soybean,35.34,69.56,0.93,Maturity,0,Low,1
+sugarcane,22.22,71.62,4.05,Grain/Pod Filling,0,Medium,1
+wheat,24.74,78.26,60.26,Flowering,0,Medium,1
+cotton,25.95,76.37,4.59,Flowering,0,Low,1
+chilli,29.59,67.61,8.23,Flowering,1,High,1
+groundnut,24.88,53.11,36.22,Maturity,0,Medium,1
+wheat,26.55,93.51,16.34,Grain/Pod Filling,1,High,1
+tomato,16.28,70.81,18.02,Seedling,0,Medium,1
+wheat,29.04,49.2,61.47,Vegetative,1,High,1
+wheat,29.56,71.28,6.55,Seedling,1,Medium,1
+chickpea,22.87,54.69,0.49,Maturity,0,Low,1
+tomato,31.99,78.2,1.91,Seedling,0,Low,1
+soybean,25.47,66.52,0.47,Seedling,1,Medium,1
+groundnut,25.14,61.04,1.69,Vegetative,1,Medium,1
+soybean,27.84,77.44,14.95,Grain/Pod Filling,0,Medium,1
+chilli,25.63,87.47,21.66,Seedling,0,High,1
+sugarcane,30.17,76.92,18.65,Maturity,1,High,1
+sugarcane,30.28,59.29,24.27,Vegetative,1,Medium,1
+maize,31.87,92.96,40.37,Seedling,1,High,1
+maize,20.77,60.0,40.04,Grain/Pod Filling,0,Medium,1
+maize,24.33,76.3,9.38,Flowering,0,Medium,1
+maize,31.74,64.25,10.36,Grain/Pod Filling,1,Medium,1
+sugarcane,22.49,47.11,21.35,Maturity,0,Medium,1
+tomato,22.08,53.73,2.04,Flowering,1,Medium,1
+chickpea,22.55,87.87,1.96,Maturity,0,Medium,1
+sugarcane,34.45,30.14,0.81,Flowering,1,Low,1
+cotton,27.08,81.98,6.23,Maturity,1,High,1
+groundnut,30.78,72.68,2.44,Flowering,1,Medium,1
+sugarcane,30.5,70.84,31.69,Maturity,0,Medium,1
+chickpea,26.14,64.56,24.09,Grain/Pod Filling,0,Low,1
+rice,22.79,88.75,11.94,Seedling,1,High,1
+chilli,30.58,70.58,1.02,Grain/Pod Filling,0,Low,1
+chilli,24.63,77.93,17.15,Vegetative,1,High,1
+sugarcane,20.85,85.39,102.94,Maturity,0,High,1
+rice,27.77,72.82,10.98,Vegetative,0,High,1
+maize,26.16,46.41,5.66,Vegetative,1,Medium,1
+groundnut,30.6,79.37,31.98,Maturity,0,Medium,1
+chilli,29.63,54.41,8.47,Maturity,0,Medium,1
+groundnut,19.47,76.62,0.61,Maturity,0,Low,1
+sugarcane,24.54,83.8,2.85,Flowering,0,High,1
+wheat,23.22,79.56,20.95,Flowering,1,High,1
+chilli,23.38,65.83,0.37,Seedling,0,Low,1
+cotton,32.45,86.61,10.74,Vegetative,0,High,1
+wheat,28.65,75.68,1.04,Vegetative,0,Medium,1
+cotton,25.43,64.69,10.76,Maturity,0,Low,1
+groundnut,28.94,88.86,14.03,Flowering,0,High,1
+maize,22.63,72.06,0.39,Flowering,0,Medium,1
+cotton,27.4,62.4,67.17,Grain/Pod Filling,1,High,1
+chilli,27.39,62.68,8.97,Flowering,1,High,1
+rice,28.85,87.06,17.48,Seedling,1,High,1
+groundnut,21.4,46.77,47.77,Maturity,1,High,1
+chickpea,35.26,94.31,3.23,Grain/Pod Filling,0,Low,1
+sugarcane,18.49,52.42,7.8,Flowering,0,Low,1
+wheat,26.99,47.8,12.56,Vegetative,0,Medium,1
+sugarcane,26.27,72.87,0.48,Seedling,0,Medium,1
+cotton,34.97,81.43,7.75,Maturity,0,Low,1
+groundnut,27.59,96.09,30.1,Maturity,0,High,1
+soybean,27.04,62.8,4.67,Maturity,0,Low,1
+chilli,12.94,77.45,1.93,Maturity,0,Low,1
+sugarcane,15.87,91.95,45.91,Seedling,0,High,1
+rice,25.65,80.94,10.23,Grain/Pod Filling,0,Medium,1
+wheat,28.68,69.34,40.87,Seedling,0,Medium,1
+groundnut,30.05,65.59,18.79,Seedling,0,Low,1
+cotton,21.06,87.62,5.5,Maturity,0,Medium,1
+chilli,31.16,88.73,13.97,Seedling,0,Medium,1
+chilli,40.0,81.86,8.15,Maturity,1,Medium,1
+maize,26.33,61.39,103.31,Vegetative,0,Medium,1
+rice,28.97,55.83,9.45,Flowering,1,High,1
+chilli,19.9,55.45,12.2,Vegetative,1,High,1
+wheat,23.84,39.63,9.8,Maturity,0,Low,1
+maize,21.78,66.04,2.23,Maturity,0,Low,1
+chickpea,17.53,81.09,0.15,Flowering,0,Low,1
+soybean,24.46,79.49,1.83,Grain/Pod Filling,0,Low,1
+maize,23.5,56.59,26.29,Flowering,0,Medium,1
+rice,31.01,61.65,8.27,Maturity,1,Medium,1
+cotton,18.95,71.21,19.78,Maturity,0,Medium,1
+cotton,20.22,99.0,19.04,Maturity,0,High,1
+maize,26.04,93.96,0.64,Maturity,0,Medium,1
+soybean,21.13,72.45,16.28,Vegetative,0,Medium,1
+maize,31.46,69.53,36.77,Flowering,0,Medium,1
+cotton,21.99,81.35,2.84,Vegetative,0,Medium,1
+rice,25.42,76.56,2.05,Maturity,0,Medium,1
+soybean,21.25,73.76,79.39,Maturity,0,Medium,1
+maize,20.51,72.32,92.7,Seedling,0,High,1
+soybean,22.84,81.18,5.62,Vegetative,0,Low,1
+groundnut,25.51,51.14,5.17,Maturity,0,Low,1
+groundnut,19.65,56.71,24.77,Grain/Pod Filling,0,Medium,1
+chilli,30.32,81.21,18.49,Maturity,1,Medium,1
+wheat,30.07,97.68,22.57,Vegetative,1,High,1
+wheat,28.28,73.86,30.33,Grain/Pod Filling,0,High,1
+cotton,25.98,63.98,3.67,Grain/Pod Filling,0,Low,1
+groundnut,29.74,74.04,21.41,Seedling,0,Medium,1
+maize,30.11,97.56,6.36,Maturity,1,Medium,1
+sugarcane,12.0,65.2,8.55,Seedling,0,Low,1
+chickpea,24.65,63.8,15.27,Grain/Pod Filling,0,Low,1
+sugarcane,32.14,68.94,6.4,Flowering,0,Low,1
+chickpea,26.86,89.05,54.44,Seedling,1,High,1
+chickpea,22.72,63.61,34.56,Vegetative,1,High,1
+soybean,26.4,99.0,9.86,Seedling,0,High,1
+chilli,24.46,86.11,17.28,Grain/Pod Filling,0,High,1
+wheat,21.66,76.98,82.56,Grain/Pod Filling,0,Medium,1
+rice,16.66,64.78,15.5,Maturity,0,Low,1
+tomato,20.28,81.41,17.06,Seedling,0,Medium,1
+maize,22.1,76.93,31.45,Flowering,1,High,1
+soybean,17.58,72.91,48.58,Maturity,0,Medium,1
+chilli,27.34,53.66,17.82,Flowering,0,Medium,1
+soybean,29.72,91.12,25.39,Vegetative,0,High,1
+wheat,30.1,70.81,5.4,Vegetative,0,Low,1
+rice,25.71,73.12,26.07,Grain/Pod Filling,0,High,1
+tomato,23.06,67.98,6.33,Vegetative,1,Medium,1
+groundnut,21.69,40.65,5.05,Vegetative,1,Medium,1
+maize,27.42,70.5,2.19,Maturity,0,Low,1
+sugarcane,23.99,99.0,56.53,Vegetative,0,High,1
+chickpea,17.01,64.61,23.81,Maturity,1,Medium,1
+rice,33.21,90.0,1.93,Grain/Pod Filling,0,Low,1
+chickpea,28.28,55.81,9.33,Seedling,1,High,1
+sugarcane,29.9,77.94,16.19,Flowering,1,High,1
+chickpea,33.57,99.0,1.34,Seedling,0,Low,1
+wheat,25.45,61.12,12.22,Seedling,0,Medium,1
+chickpea,31.98,79.36,0.26,Grain/Pod Filling,1,Low,1
+rice,25.88,66.7,9.31,Grain/Pod Filling,0,Medium,1
+chickpea,30.5,78.66,12.35,Flowering,0,Medium,1
+groundnut,31.66,61.2,5.23,Maturity,0,Low,1
+cotton,19.93,78.78,4.74,Flowering,1,High,1
+groundnut,24.41,78.98,0.21,Grain/Pod Filling,0,Medium,1
+groundnut,20.81,61.98,19.17,Maturity,1,Medium,1
+sugarcane,20.75,45.31,5.54,Grain/Pod Filling,0,Low,1
+cotton,18.7,59.4,55.95,Flowering,0,Medium,1
+cotton,21.95,70.57,6.63,Maturity,1,Medium,1
+rice,31.21,42.99,3.24,Maturity,0,Low,1
+rice,29.61,83.48,2.62,Flowering,0,High,1
+soybean,25.17,79.38,0.11,Vegetative,0,Medium,1
+maize,24.9,86.32,5.83,Maturity,0,Medium,1
+chickpea,33.73,65.27,2.46,Seedling,0,Low,1
+maize,19.15,52.88,6.69,Vegetative,1,Medium,1
+wheat,23.43,82.14,59.68,Flowering,0,High,1
+chickpea,28.45,72.0,12.46,Vegetative,0,Medium,1
+chilli,20.97,89.58,17.26,Maturity,1,High,1
+rice,25.67,74.34,9.75,Maturity,0,Medium,1
+soybean,22.01,42.64,1.08,Maturity,1,Medium,1
+chilli,28.68,60.57,5.64,Maturity,1,Medium,1
+groundnut,36.31,58.05,10.27,Vegetative,0,Low,1
+rice,29.42,73.97,35.39,Grain/Pod Filling,0,Medium,1
+chickpea,30.39,70.99,7.64,Maturity,0,Low,1
+maize,16.16,56.66,5.38,Maturity,0,Low,1
+sugarcane,18.27,86.92,22.68,Flowering,0,High,1
+soybean,29.31,74.74,12.81,Grain/Pod Filling,0,Medium,1
+wheat,33.4,34.8,13.51,Grain/Pod Filling,0,Low,1
+chilli,24.82,47.41,21.16,Flowering,0,Medium,1
+groundnut,18.35,75.43,0.18,Flowering,0,Medium,1
+chilli,25.61,79.72,14.1,Seedling,0,Medium,1
+tomato,26.07,63.16,45.43,Vegetative,1,High,1
+soybean,24.32,59.78,0.1,Maturity,0,Low,1
+chilli,23.83,99.0,41.14,Flowering,1,High,1
+soybean,26.8,38.29,19.03,Flowering,0,Medium,1
+chilli,29.11,58.41,14.85,Maturity,0,Low,1
+tomato,17.19,73.56,13.19,Flowering,1,High,1
+rice,25.27,53.99,1.85,Vegetative,0,Low,1
+tomato,29.89,77.99,8.49,Vegetative,0,Medium,1
+chilli,23.52,91.13,4.37,Grain/Pod Filling,0,Medium,1
+wheat,28.07,50.14,41.29,Grain/Pod Filling,0,Medium,1
+tomato,35.0,52.41,13.64,Seedling,1,Medium,1
+tomato,23.74,60.59,0.81,Seedling,1,Medium,1
+cotton,22.14,64.5,14.83,Vegetative,1,Medium,1
+rice,23.67,61.26,15.36,Vegetative,0,Medium,1
+chilli,20.04,75.53,2.72,Vegetative,1,High,1
+chickpea,26.2,80.86,40.48,Seedling,0,High,1
+sugarcane,27.01,80.08,46.39,Vegetative,0,High,1
+chickpea,29.21,34.39,5.28,Vegetative,0,Low,1
+chickpea,22.58,73.5,10.25,Vegetative,0,Medium,1
+groundnut,25.11,51.32,1.39,Vegetative,0,Low,1
+tomato,28.28,80.64,25.59,Vegetative,0,High,1
+cotton,23.66,58.16,15.82,Maturity,0,Medium,1
+maize,25.4,99.0,17.37,Maturity,0,Medium,1
+rice,23.18,55.68,3.71,Maturity,1,Medium,1
+cotton,26.68,75.42,18.69,Maturity,0,Medium,1
+chilli,18.08,80.93,0.02,Seedling,0,Low,1
+sugarcane,31.6,55.23,110.55,Vegetative,0,Low,1
+groundnut,29.99,56.23,71.49,Maturity,0,Medium,1
+groundnut,28.0,51.18,6.98,Flowering,0,Low,1
+rice,25.01,96.78,16.78,Vegetative,1,High,1
+chilli,29.97,78.08,40.51,Grain/Pod Filling,0,High,1
+maize,15.47,94.77,4.54,Seedling,0,Low,1
+soybean,23.68,46.21,8.64,Maturity,1,Medium,1
+tomato,22.27,81.88,41.56,Maturity,0,High,1
+cotton,22.9,41.93,31.48,Flowering,0,Medium,1
+cotton,27.02,68.59,39.04,Grain/Pod Filling,0,Medium,1
+groundnut,34.65,54.77,4.21,Seedling,0,Low,1
+tomato,23.1,68.42,14.32,Vegetative,0,Medium,1
+tomato,24.07,54.2,49.12,Seedling,0,High,1
+wheat,27.64,48.61,38.35,Maturity,1,High,1
+chickpea,19.35,72.83,1.33,Flowering,0,Medium,1
+maize,23.27,67.74,21.94,Vegetative,0,Medium,1
+soybean,18.03,85.52,24.85,Maturity,0,Medium,1
+wheat,22.76,79.32,5.48,Seedling,1,Medium,1
+tomato,27.72,76.05,29.4,Grain/Pod Filling,1,High,1
+maize,29.03,57.34,33.91,Seedling,0,Medium,1
+chilli,31.73,99.0,4.94,Maturity,0,Medium,1
+maize,29.38,71.78,8.13,Grain/Pod Filling,0,Medium,1
+rice,28.81,66.1,21.69,Flowering,0,Medium,1
+cotton,22.77,94.95,11.54,Seedling,0,High,1
+chilli,23.87,60.1,22.27,Seedling,0,Low,1
+chilli,29.69,82.77,6.86,Vegetative,0,High,1
+groundnut,27.34,61.84,8.32,Grain/Pod Filling,1,High,1
+chilli,26.74,49.03,1.77,Seedling,1,Medium,1
+groundnut,25.25,71.58,26.06,Maturity,0,Medium,1
+soybean,25.05,83.29,14.52,Flowering,0,High,1
+tomato,22.74,74.86,37.62,Maturity,0,High,1
+groundnut,16.16,98.29,10.21,Flowering,1,High,1
+chilli,34.32,69.96,22.9,Grain/Pod Filling,0,Low,1
+soybean,35.87,83.5,27.52,Maturity,0,Medium,1
+soybean,26.65,66.68,5.95,Seedling,0,Low,1
+rice,28.24,93.19,37.34,Vegetative,0,High,1
+maize,24.64,61.35,9.59,Seedling,0,Low,1
+tomato,27.08,61.14,33.46,Vegetative,1,High,1
+groundnut,19.79,94.48,6.51,Maturity,0,Medium,1
+chickpea,32.61,69.1,5.73,Maturity,1,Low,1
+soybean,26.36,67.59,7.84,Grain/Pod Filling,1,Low,1
+wheat,27.04,87.1,20.07,Vegetative,1,High,1
+cotton,28.25,85.2,23.46,Grain/Pod Filling,0,High,1
+chickpea,21.27,84.06,24.42,Flowering,1,High,1
+wheat,24.73,69.11,4.72,Maturity,1,Medium,1
+tomato,29.16,81.81,16.75,Vegetative,1,High,1
+soybean,24.84,63.0,11.37,Grain/Pod Filling,0,Low,1
+groundnut,23.75,88.62,0.6,Grain/Pod Filling,0,Medium,1
+wheat,28.84,90.77,21.77,Seedling,1,High,1
+wheat,21.16,84.11,3.74,Seedling,0,Medium,1
+wheat,26.37,50.82,35.95,Grain/Pod Filling,1,High,1
+maize,25.44,90.09,87.32,Flowering,0,High,1
+chickpea,24.81,54.41,10.93,Seedling,0,Low,1
+chickpea,23.59,94.9,4.6,Seedling,1,High,1
+wheat,18.02,69.14,9.97,Maturity,0,Low,1
+chilli,19.16,69.62,13.65,Maturity,0,Medium,1
+cotton,25.42,70.51,13.49,Seedling,0,Medium,1
+maize,28.0,78.95,13.57,Flowering,0,Medium,1
+maize,27.79,99.0,31.91,Maturity,0,High,1
+soybean,28.54,66.13,40.34,Maturity,1,High,1
+groundnut,30.57,42.9,16.22,Seedling,0,Low,1
+cotton,26.81,74.48,17.85,Flowering,0,Medium,1
+maize,18.67,56.78,24.92,Flowering,0,Medium,1
+sugarcane,22.89,68.24,108.37,Vegetative,0,Medium,1
+tomato,19.02,99.0,18.47,Flowering,0,High,1
+wheat,28.86,71.39,1.61,Maturity,0,Low,1
+tomato,25.34,71.02,34.49,Maturity,0,Medium,1
+soybean,28.49,80.62,13.44,Flowering,0,Medium,1
+sugarcane,23.69,80.48,37.06,Vegetative,0,High,1
+tomato,27.64,99.0,6.56,Vegetative,0,High,1
+sugarcane,19.71,66.41,37.19,Seedling,0,Medium,1
+soybean,20.32,85.56,24.86,Flowering,0,High,1
+rice,33.4,55.96,4.13,Vegetative,0,Low,1
+groundnut,36.85,62.07,14.41,Seedling,0,Low,1
+chickpea,31.67,71.29,24.41,Seedling,0,Low,1
+groundnut,31.43,69.4,3.26,Maturity,0,Low,1
+tomato,21.64,87.63,11.06,Grain/Pod Filling,0,High,1
+wheat,31.32,52.56,13.6,Seedling,0,Low,1
+groundnut,35.35,67.59,23.99,Seedling,1,Medium,1
+cotton,18.18,75.36,5.17,Grain/Pod Filling,0,Low,1
+groundnut,20.96,90.72,47.61,Seedling,1,High,1
+soybean,26.43,65.44,4.66,Grain/Pod Filling,0,Low,1
+sugarcane,21.55,82.19,9.32,Seedling,0,High,1
+maize,33.86,54.75,1.63,Vegetative,0,Low,1
+groundnut,32.26,68.93,66.22,Vegetative,1,High,1
+sugarcane,29.56,70.99,43.62,Seedling,1,High,1
+maize,24.87,64.9,50.76,Grain/Pod Filling,1,Medium,1
+chickpea,33.31,67.89,16.11,Maturity,0,Low,1
+maize,27.2,66.16,13.16,Flowering,1,Medium,1
+wheat,18.2,78.58,5.53,Vegetative,0,Medium,1
+maize,18.87,69.98,32.74,Grain/Pod Filling,1,High,1
+maize,20.56,75.37,4.8,Seedling,0,Medium,1
+soybean,23.45,81.35,6.58,Flowering,0,Medium,1
+cotton,27.7,77.46,0.99,Maturity,0,Low,1
+cotton,21.37,72.62,55.78,Seedling,0,Medium,1
+chilli,28.26,57.48,18.53,Maturity,0,Medium,1
+rice,30.44,71.45,0.6,Flowering,1,Medium,1
+tomato,24.38,75.28,4.36,Grain/Pod Filling,0,Medium,1
+cotton,30.69,74.41,1.35,Maturity,0,Low,1
+cotton,24.17,54.87,16.61,Grain/Pod Filling,1,High,1
+tomato,23.93,74.52,1.37,Vegetative,1,High,1
+soybean,26.65,50.47,5.25,Vegetative,0,Medium,1
+tomato,25.53,70.22,6.64,Flowering,1,High,1
+wheat,32.37,77.16,10.49,Maturity,0,Low,1
+soybean,31.96,59.33,7.5,Flowering,0,Low,1
+chilli,22.49,72.01,2.32,Flowering,0,Medium,1
+rice,16.4,65.63,19.82,Seedling,0,Low,1
+rice,23.93,84.34,4.93,Vegetative,0,High,1
+chickpea,23.48,88.73,37.21,Vegetative,1,High,1
+chickpea,33.87,70.73,8.1,Seedling,0,Low,1
+cotton,22.58,67.69,2.36,Seedling,0,Low,1
+tomato,23.23,62.15,9.07,Vegetative,1,High,1
+sugarcane,24.83,73.09,21.16,Grain/Pod Filling,0,Medium,1
+wheat,31.94,51.12,5.22,Maturity,1,Low,1
+chilli,27.38,44.79,2.37,Seedling,0,Low,1
+chilli,26.53,66.55,15.72,Maturity,0,Medium,1
+chilli,30.54,79.84,20.6,Flowering,0,Medium,1
+rice,25.12,50.95,3.71,Vegetative,0,Medium,1
+maize,21.89,82.94,18.75,Vegetative,0,High,1
+rice,23.89,55.01,1.76,Seedling,0,Low,1
+chickpea,23.19,92.23,23.37,Seedling,0,Medium,1
+chilli,33.66,56.65,38.27,Seedling,0,Low,1
+groundnut,21.4,83.47,20.56,Flowering,1,High,1
+cotton,22.83,86.09,10.38,Maturity,1,High,1
+maize,31.77,82.09,14.62,Flowering,1,High,1
+wheat,31.5,78.57,11.27,Grain/Pod Filling,0,Low,1
+chickpea,31.09,61.07,19.17,Seedling,0,Low,1
+groundnut,31.07,62.45,40.63,Seedling,0,Medium,1
+maize,24.9,72.48,20.79,Vegetative,1,High,1
+groundnut,36.2,80.6,33.78,Grain/Pod Filling,1,High,1
+chickpea,20.19,77.17,13.21,Maturity,0,Medium,1
+maize,25.63,53.99,0.54,Flowering,0,Low,1
+maize,29.6,80.97,0.83,Grain/Pod Filling,0,Medium,1
+tomato,24.07,57.78,0.18,Flowering,0,Low,1
+cotton,24.89,85.55,1.79,Seedling,1,High,1
+groundnut,21.73,70.56,35.67,Maturity,0,Medium,1
+sugarcane,22.89,84.03,0.09,Vegetative,0,Medium,1
+sugarcane,26.4,66.52,5.36,Vegetative,1,Medium,1
+sugarcane,21.53,73.14,54.2,Maturity,0,Medium,1
+maize,30.21,91.2,2.58,Seedling,0,Medium,1
+wheat,28.2,82.94,18.0,Vegetative,0,High,1
+maize,19.75,84.82,12.06,Vegetative,0,High,1
+cotton,16.92,53.98,36.91,Seedling,1,Medium,1
+wheat,25.38,70.26,1.06,Seedling,0,Low,1
+soybean,25.02,96.92,18.59,Grain/Pod Filling,0,High,1
+rice,24.49,60.31,11.58,Flowering,0,Medium,1
+chickpea,27.67,57.82,17.11,Vegetative,0,Medium,1
+sugarcane,29.59,99.0,16.03,Seedling,0,High,1
+wheat,18.63,66.53,13.81,Grain/Pod Filling,1,Medium,1
+groundnut,20.54,65.17,1.47,Seedling,0,Low,1
+groundnut,32.11,86.84,24.04,Seedling,0,Medium,1
+maize,25.42,61.53,36.86,Vegetative,0,Medium,1
+sugarcane,22.9,79.84,7.29,Flowering,0,Medium,1
+cotton,18.36,55.99,29.23,Maturity,0,Medium,1
+chickpea,22.21,84.22,1.74,Grain/Pod Filling,0,Medium,1
+soybean,21.58,41.21,0.2,Seedling,0,Low,1
+chickpea,29.3,61.72,18.53,Seedling,1,Medium,1
+soybean,28.83,52.66,1.64,Vegetative,0,Low,1
+tomato,22.86,89.4,1.32,Grain/Pod Filling,0,Medium,1
+wheat,27.25,91.58,3.94,Vegetative,0,Medium,1
+rice,35.52,85.12,11.41,Maturity,0,Medium,1
+chickpea,25.25,78.47,13.73,Vegetative,0,Medium,1
+soybean,21.99,52.29,2.64,Flowering,0,Low,1
+chilli,23.04,93.08,45.01,Grain/Pod Filling,1,High,1
+chilli,37.51,70.85,2.13,Seedling,1,Medium,1
+chickpea,20.73,65.75,11.18,Vegetative,0,Medium,1
+tomato,25.65,74.89,19.97,Maturity,0,Medium,1
+cotton,21.64,48.91,9.43,Flowering,0,Low,1
+soybean,31.37,66.38,24.89,Seedling,0,Low,1
+cotton,34.14,63.05,35.41,Seedling,0,Low,1
+maize,21.0,60.51,32.84,Grain/Pod Filling,0,Medium,1
+groundnut,27.29,47.84,56.56,Maturity,0,Medium,1
+rice,24.33,62.74,39.09,Flowering,0,High,1
+sugarcane,23.46,67.61,1.17,Seedling,0,Low,1
+chilli,23.41,79.47,18.18,Vegetative,0,High,1
+rice,24.64,93.52,40.78,Seedling,0,High,1
+wheat,25.85,79.93,23.91,Maturity,1,High,1
+sugarcane,25.93,78.04,0.6,Flowering,0,Medium,1
+chickpea,28.94,64.19,1.79,Maturity,0,Low,1
+chickpea,28.13,73.72,2.57,Grain/Pod Filling,0,Medium,1
+soybean,17.19,59.51,6.83,Grain/Pod Filling,0,Low,1
+cotton,21.43,58.41,4.55,Vegetative,0,Low,1
+rice,23.55,77.25,41.8,Maturity,0,High,1
+wheat,25.01,77.41,35.2,Seedling,0,Medium,1
+rice,23.46,73.17,42.01,Maturity,0,High,1
+sugarcane,27.24,55.53,0.8,Maturity,1,Medium,1
+wheat,27.24,88.63,25.06,Maturity,0,High,1
+groundnut,29.7,69.22,0.41,Vegetative,0,Low,1
+wheat,17.02,59.67,14.8,Grain/Pod Filling,0,Low,1
+chilli,33.61,59.09,28.24,Maturity,1,Medium,1
+wheat,27.78,59.86,0.68,Grain/Pod Filling,0,Low,1
+wheat,33.73,71.65,1.72,Vegetative,0,Low,1
+sugarcane,35.85,64.34,2.09,Vegetative,0,Low,1
+chilli,24.85,95.62,23.35,Vegetative,0,High,1
+chickpea,26.73,78.42,2.19,Flowering,0,Medium,1
+wheat,16.46,65.14,17.78,Vegetative,0,Low,1
+rice,25.85,53.74,8.87,Seedling,0,Medium,1
+wheat,15.35,51.94,13.74,Vegetative,0,Low,1
+maize,33.96,57.73,7.05,Flowering,0,Low,1
+chilli,33.92,48.85,9.57,Seedling,0,Low,1
+tomato,23.57,65.83,77.69,Maturity,1,High,1
+sugarcane,27.07,61.69,63.77,Seedling,0,Medium,1
+rice,25.74,61.56,0.92,Grain/Pod Filling,0,Low,1
+rice,34.28,87.51,2.64,Vegetative,1,High,1
+sugarcane,15.65,76.14,2.03,Maturity,0,Low,1
+tomato,19.71,78.58,16.75,Maturity,1,High,1
+tomato,26.44,68.81,15.22,Flowering,1,High,1
+maize,24.18,52.1,11.54,Flowering,0,Medium,1
+wheat,20.08,99.0,23.04,Maturity,0,High,1
+cotton,33.08,99.0,44.3,Maturity,0,Medium,1
+cotton,22.82,77.48,7.34,Seedling,0,Medium,1
+sugarcane,27.74,85.61,6.16,Seedling,0,Medium,1
+groundnut,30.89,75.46,20.3,Vegetative,0,Medium,1
+wheat,32.83,59.8,28.33,Vegetative,1,Medium,1
+maize,29.06,99.0,9.65,Grain/Pod Filling,1,High,1
+tomato,24.39,99.0,3.04,Flowering,1,High,1
+chickpea,29.46,40.92,52.89,Maturity,0,Medium,1
+sugarcane,22.11,99.0,6.63,Maturity,0,Medium,1
+sugarcane,20.96,67.57,27.47,Seedling,0,Medium,1
+chilli,29.8,84.48,6.1,Vegetative,0,High,1
+rice,23.07,52.67,11.69,Vegetative,0,Medium,1
+chilli,26.65,54.51,14.87,Grain/Pod Filling,1,High,1
+wheat,17.14,87.76,5.42,Flowering,0,Medium,1
+rice,27.11,69.53,7.02,Seedling,1,Medium,1
+soybean,30.32,57.49,7.83,Flowering,1,Medium,1
+tomato,27.88,94.16,0.66,Grain/Pod Filling,0,Medium,1
+maize,34.33,94.34,12.42,Maturity,0,Medium,1
+tomato,19.74,60.89,5.82,Seedling,0,Low,1
+groundnut,26.42,88.73,15.66,Seedling,0,Medium,1
+soybean,24.92,94.64,24.94,Vegetative,0,High,1
+cotton,20.87,62.68,3.5,Flowering,0,Low,1
+tomato,38.09,67.08,4.96,Grain/Pod Filling,0,Low,1
+sugarcane,30.39,84.94,0.01,Flowering,0,Medium,1
+sugarcane,27.12,87.45,5.1,Grain/Pod Filling,1,High,1
+cotton,26.99,62.24,13.95,Seedling,0,Medium,1
+groundnut,29.9,85.77,9.31,Vegetative,1,High,1
+maize,32.25,59.36,1.86,Grain/Pod Filling,0,Low,1
+soybean,29.33,54.34,1.32,Flowering,0,Low,1
+cotton,21.85,74.71,0.8,Seedling,0,Low,1
+chilli,33.59,73.02,11.81,Seedling,1,Medium,1
+cotton,27.98,82.78,2.45,Seedling,0,Medium,1
+chickpea,26.22,49.83,12.01,Maturity,0,Low,1
+soybean,37.61,67.56,7.69,Grain/Pod Filling,0,Low,1
+cotton,29.49,94.56,3.65,Grain/Pod Filling,0,Medium,1
+chickpea,18.21,69.64,23.68,Seedling,1,High,1
+soybean,33.57,71.95,36.82,Flowering,0,Medium,1
+wheat,32.34,84.68,3.01,Grain/Pod Filling,1,Medium,1
+cotton,24.65,83.51,12.83,Maturity,0,High,1
+soybean,24.33,82.82,2.06,Flowering,1,High,1
+tomato,27.12,52.86,13.12,Seedling,0,Medium,1
+rice,29.68,80.54,41.45,Flowering,1,High,1
+tomato,30.82,54.43,4.18,Maturity,0,Low,1
+rice,27.49,70.89,28.64,Seedling,0,High,1
+sugarcane,30.12,76.47,9.35,Flowering,0,Medium,1
+chickpea,28.83,69.82,35.28,Flowering,1,High,1
+wheat,23.16,83.9,16.26,Flowering,1,High,1
+wheat,38.75,84.25,19.0,Vegetative,0,Medium,1
+rice,23.65,77.85,2.06,Grain/Pod Filling,0,Medium,1
+wheat,40.0,93.03,57.44,Maturity,1,High,1
+chilli,25.16,64.33,24.76,Maturity,1,Medium,1
+chickpea,28.82,65.41,6.39,Vegetative,1,Medium,1
+chickpea,22.13,84.36,59.94,Grain/Pod Filling,0,High,1
+soybean,25.44,67.95,47.63,Seedling,0,Medium,1
+sugarcane,27.54,70.44,24.85,Seedling,1,High,1
+maize,22.81,69.53,8.36,Vegetative,0,Medium,1
+sugarcane,28.72,67.43,5.54,Flowering,0,Low,1
+sugarcane,32.75,48.24,8.21,Flowering,1,Medium,1
+soybean,21.89,83.52,42.7,Vegetative,0,High,1
+rice,26.93,74.45,4.13,Seedling,0,Medium,1
+rice,14.62,79.16,7.13,Flowering,0,Medium,1
+sugarcane,31.04,87.17,15.65,Flowering,0,High,1
+tomato,29.64,72.29,31.05,Flowering,0,High,1
+wheat,34.39,75.49,18.39,Grain/Pod Filling,0,Low,1
+cotton,27.25,52.77,19.4,Flowering,1,High,1
+wheat,24.3,84.15,0.56,Flowering,0,Medium,1
+maize,28.78,70.71,21.74,Vegetative,0,Medium,1
+tomato,28.62,54.61,2.22,Maturity,0,Low,1
+chilli,31.35,96.65,5.67,Vegetative,0,Medium,1
+soybean,12.0,60.52,6.75,Grain/Pod Filling,1,Low,1
+chilli,33.45,46.87,7.83,Flowering,0,Low,1
+chickpea,26.38,54.89,19.99,Vegetative,0,Medium,1
+sugarcane,25.05,82.13,2.03,Grain/Pod Filling,0,Medium,1
+cotton,25.49,84.93,5.53,Seedling,0,Medium,1
+wheat,32.11,88.2,1.38,Flowering,1,High,1
+cotton,31.79,99.0,8.53,Grain/Pod Filling,0,Medium,1
+rice,35.52,90.56,23.46,Grain/Pod Filling,0,Medium,1
+groundnut,31.25,70.29,6.55,Seedling,0,Low,1
+chilli,22.74,66.64,41.1,Maturity,1,High,1
+wheat,34.72,74.34,24.52,Vegetative,1,High,1
+sugarcane,38.15,58.73,12.28,Seedling,0,Low,1
+rice,23.83,73.88,10.03,Flowering,0,Medium,1
+cotton,29.81,71.97,1.94,Flowering,1,High,1
+wheat,28.21,66.86,1.93,Maturity,0,Low,1
+soybean,23.79,73.96,2.9,Seedling,1,High,1
+wheat,26.83,74.61,6.61,Vegetative,0,Low,1
+soybean,25.31,73.67,10.69,Seedling,0,Medium,1
+sugarcane,25.35,54.89,3.93,Maturity,0,Low,1
+wheat,23.42,86.13,2.47,Maturity,0,Medium,1
+groundnut,29.92,89.64,29.04,Flowering,0,High,1
+cotton,23.68,63.57,3.96,Seedling,0,Low,1
+cotton,25.56,39.33,3.39,Vegetative,0,Medium,1
+soybean,33.44,92.92,8.42,Flowering,0,Medium,1
+chilli,26.23,89.73,12.29,Maturity,0,High,1
+chickpea,24.79,87.11,45.49,Maturity,0,High,1
+chickpea,18.71,84.44,18.64,Maturity,0,High,1
+chickpea,20.71,91.05,9.02,Flowering,0,High,1
+groundnut,29.8,43.99,0.23,Maturity,0,Low,1
+chickpea,24.05,72.72,0.05,Vegetative,1,High,1
+soybean,20.39,58.19,50.12,Seedling,0,Medium,1
+groundnut,15.88,58.21,10.68,Seedling,0,Low,1
+rice,23.82,62.93,21.9,Maturity,1,Medium,1
+chilli,28.55,89.17,30.67,Seedling,1,High,1
+cotton,36.38,72.96,20.27,Seedling,1,Medium,1
+chilli,31.9,55.61,7.55,Flowering,0,Low,1
+rice,29.73,69.53,7.97,Flowering,0,Low,1
+rice,27.41,99.0,3.94,Vegetative,0,High,1
+sugarcane,36.25,62.75,9.36,Maturity,0,Low,1
+chickpea,24.13,40.96,28.8,Flowering,0,Medium,1
+groundnut,27.75,77.96,10.26,Vegetative,1,High,1
+groundnut,20.0,45.25,18.06,Grain/Pod Filling,1,Medium,1
+chickpea,28.74,70.04,33.96,Grain/Pod Filling,0,High,1
+rice,21.56,57.28,20.6,Flowering,1,High,1
+rice,22.97,83.25,15.64,Vegetative,0,High,1
+soybean,26.56,68.06,21.75,Maturity,1,Medium,1
+chickpea,25.02,72.02,43.11,Grain/Pod Filling,0,Medium,1
+wheat,25.43,50.83,10.29,Seedling,1,Medium,1
+soybean,28.22,45.25,23.59,Flowering,0,Medium,1
+cotton,19.46,52.21,4.74,Maturity,0,Low,1
+chickpea,29.62,89.24,5.48,Vegetative,0,Medium,1
+rice,21.99,68.21,20.44,Grain/Pod Filling,0,Medium,1
+chilli,31.9,63.09,9.72,Flowering,0,Low,1
+rice,27.4,63.94,21.04,Seedling,1,Medium,1
+groundnut,23.35,52.05,9.61,Vegetative,1,High,1
+soybean,26.95,79.84,0.39,Maturity,0,Low,1
+chilli,28.62,57.82,8.37,Seedling,0,Medium,1
+chilli,27.5,85.95,9.98,Seedling,0,High,1
+soybean,23.28,71.63,21.07,Seedling,0,Medium,1
+groundnut,21.86,59.04,18.52,Seedling,1,Medium,1
+groundnut,21.75,66.45,39.83,Flowering,0,High,1
+chickpea,30.11,55.8,18.59,Flowering,0,Low,1
+wheat,26.23,69.31,3.13,Maturity,0,Low,1
+chilli,24.92,99.0,4.05,Grain/Pod Filling,0,Medium,1
+cotton,33.2,57.41,53.72,Grain/Pod Filling,0,Medium,1
+chilli,29.95,47.43,1.57,Maturity,0,Low,1
+tomato,33.64,74.25,51.78,Grain/Pod Filling,0,Medium,1
+soybean,24.99,63.89,5.92,Flowering,1,Medium,1
+tomato,32.39,72.63,3.89,Grain/Pod Filling,0,Low,1
+maize,26.88,93.25,9.58,Vegetative,0,High,1
+cotton,25.24,60.2,4.61,Flowering,0,Low,1
+wheat,34.25,75.78,46.68,Vegetative,1,High,1
+maize,31.24,89.59,21.82,Seedling,1,High,1
+sugarcane,22.09,47.8,7.21,Seedling,1,Low,1
+maize,31.43,73.45,0.99,Maturity,0,Low,1
+rice,26.53,71.07,17.86,Seedling,0,Medium,1
+cotton,26.4,46.41,16.05,Flowering,0,Medium,1
+soybean,21.15,52.24,6.03,Seedling,0,Low,1
+cotton,28.99,58.32,6.22,Flowering,1,Medium,1
+sugarcane,21.3,36.92,15.02,Vegetative,0,Medium,1
+soybean,31.26,75.09,1.06,Maturity,1,Medium,1
+maize,26.57,69.65,53.49,Seedling,0,Medium,1
+chilli,24.78,73.31,65.09,Maturity,0,High,1
+wheat,23.89,68.65,26.25,Maturity,0,Medium,1
+sugarcane,22.2,68.24,28.92,Vegetative,1,High,1
+maize,31.47,76.73,13.27,Flowering,0,Low,1
+chilli,25.74,47.75,15.14,Seedling,0,Medium,1
+soybean,30.82,57.7,25.79,Maturity,0,Low,1
+wheat,25.18,49.65,34.27,Maturity,0,Medium,1
+tomato,25.8,58.33,12.5,Grain/Pod Filling,0,Medium,1
+soybean,27.45,86.47,1.35,Grain/Pod Filling,1,High,1
+tomato,20.25,78.84,4.58,Maturity,0,Medium,1
+maize,32.6,85.0,9.59,Seedling,0,Medium,1
+chilli,23.0,70.02,15.74,Vegetative,0,Medium,1
+groundnut,29.11,83.59,37.61,Seedling,0,High,1
+soybean,35.23,79.36,1.05,Vegetative,0,Low,1
+sugarcane,25.94,38.97,35.03,Vegetative,0,Medium,1
+wheat,24.88,91.42,28.95,Seedling,1,High,1
+chilli,27.16,71.79,92.41,Grain/Pod Filling,0,High,1
+sugarcane,21.7,76.45,34.53,Grain/Pod Filling,1,High,1
+groundnut,20.56,67.5,7.75,Flowering,0,Medium,1
+maize,27.97,54.72,4.2,Seedling,1,Medium,1
+tomato,26.32,86.93,20.02,Flowering,0,High,1
+chilli,27.63,61.82,4.57,Maturity,0,Low,1
+soybean,21.03,67.2,31.59,Seedling,0,Medium,1
+chickpea,32.8,88.55,10.38,Maturity,0,Medium,1
+chilli,26.2,70.68,8.67,Grain/Pod Filling,0,Medium,1
+chilli,28.25,93.57,41.02,Vegetative,0,High,1
+rice,29.69,59.79,26.67,Grain/Pod Filling,0,Medium,1
+rice,34.2,60.96,17.63,Maturity,0,Low,1
+sugarcane,21.29,77.46,8.23,Vegetative,0,Medium,1
+cotton,17.87,67.54,14.33,Grain/Pod Filling,0,Low,1
+groundnut,31.09,71.82,3.8,Seedling,0,Low,1
+rice,33.42,92.08,0.42,Grain/Pod Filling,1,High,1
+sugarcane,24.17,77.46,19.56,Maturity,1,High,1
+rice,32.72,78.86,27.2,Maturity,0,Medium,1
+soybean,25.48,70.52,7.08,Grain/Pod Filling,0,Low,1
+groundnut,24.45,70.39,59.02,Seedling,0,High,1
+maize,22.12,70.49,41.42,Vegetative,0,High,1
+maize,30.33,99.0,36.94,Maturity,1,High,1
+rice,27.0,99.0,10.68,Flowering,0,High,1
+chickpea,36.31,66.39,1.8,Vegetative,1,Low,1
+tomato,27.01,68.15,5.57,Seedling,0,Low,1
+chilli,34.05,47.89,5.29,Seedling,0,Low,1
+sugarcane,29.27,74.69,24.47,Seedling,0,Medium,1
+soybean,31.57,35.6,16.56,Seedling,0,Low,1
+rice,29.1,53.0,79.38,Maturity,0,Medium,1
+chilli,30.83,75.14,26.17,Vegetative,0,High,1
+tomato,23.27,60.65,24.39,Flowering,0,Medium,1
+tomato,29.28,71.02,11.67,Vegetative,0,High,1
+rice,30.53,99.0,0.61,Maturity,1,High,1
+chilli,23.7,94.19,27.06,Vegetative,0,High,1
+chilli,32.71,79.68,20.37,Seedling,0,Low,1
+wheat,17.82,73.13,13.95,Seedling,1,Medium,1
+sugarcane,22.52,37.97,0.69,Maturity,0,Low,1
+rice,26.85,80.12,1.36,Grain/Pod Filling,1,High,1
+cotton,25.12,78.89,48.74,Seedling,0,High,1
+wheat,35.67,77.17,10.64,Seedling,1,Medium,1
+maize,16.79,84.7,6.49,Vegetative,1,High,1
+soybean,26.68,56.57,34.26,Maturity,1,High,1
+sugarcane,30.57,89.7,8.36,Grain/Pod Filling,0,Medium,1
+sugarcane,21.48,97.57,20.11,Flowering,0,High,1
+wheat,22.28,80.49,14.14,Maturity,1,Medium,1
+maize,27.96,69.96,0.87,Flowering,1,Medium,1
+tomato,23.63,67.8,9.9,Flowering,0,Medium,1
+soybean,20.52,62.12,11.84,Maturity,0,Low,1
+chickpea,20.69,88.77,15.98,Grain/Pod Filling,1,High,1
+maize,20.58,99.0,18.74,Seedling,1,High,1
+maize,22.39,68.58,38.01,Seedling,0,Medium,1
+sugarcane,37.81,79.72,50.28,Maturity,0,Low,1
+chickpea,26.0,59.58,7.44,Seedling,0,Low,1
+groundnut,30.92,49.92,27.1,Flowering,0,Medium,1
+soybean,23.71,64.6,8.03,Flowering,0,Medium,1
+cotton,33.05,72.14,41.71,Flowering,0,Medium,1
+tomato,28.52,98.97,7.2,Seedling,1,High,1
+cotton,30.5,90.07,2.94,Flowering,0,Medium,1
+rice,29.0,63.48,0.09,Seedling,0,Low,1
+wheat,26.77,91.84,22.87,Maturity,0,High,1
+maize,31.26,61.66,4.0,Flowering,0,Low,1
+chickpea,28.03,95.84,7.53,Grain/Pod Filling,0,Medium,1
+sugarcane,20.42,71.17,24.29,Flowering,0,Medium,1
+tomato,29.09,87.11,26.85,Maturity,1,High,1
+chilli,29.46,37.46,22.82,Maturity,1,High,1
+cotton,39.09,68.56,1.23,Grain/Pod Filling,0,Low,1
+maize,26.2,91.53,22.09,Seedling,0,High,1
+groundnut,27.18,83.62,1.73,Vegetative,0,High,1
+groundnut,28.96,78.2,5.38,Seedling,1,High,1
+chickpea,23.98,53.18,0.67,Flowering,0,Low,1
+soybean,37.39,63.94,4.51,Vegetative,0,Low,1
+cotton,15.48,76.41,10.64,Grain/Pod Filling,0,Low,1
+chilli,32.65,38.87,0.79,Vegetative,0,Low,1
+soybean,33.09,53.29,19.76,Grain/Pod Filling,0,Low,1
+chilli,21.54,71.56,14.79,Grain/Pod Filling,0,Medium,1
+rice,24.39,52.32,5.14,Seedling,0,Low,1
+tomato,30.88,97.65,13.45,Grain/Pod Filling,0,Medium,1
+groundnut,25.0,83.65,4.6,Grain/Pod Filling,1,High,1
+wheat,28.65,50.61,2.93,Flowering,1,Medium,1
+sugarcane,27.03,77.63,20.08,Maturity,0,Medium,1
+cotton,29.7,71.4,3.61,Seedling,0,Low,1
+tomato,26.36,78.76,55.59,Vegetative,1,High,1
+wheat,25.17,68.9,12.18,Seedling,0,Low,1
+maize,25.39,72.21,39.17,Grain/Pod Filling,0,Medium,1
+sugarcane,14.84,75.41,29.44,Flowering,0,Medium,1
+chilli,26.35,63.73,31.86,Vegetative,0,Medium,1
+wheat,26.27,62.12,1.77,Flowering,1,Medium,1
+tomato,31.2,64.17,9.13,Seedling,0,Low,1
+tomato,18.14,60.31,1.98,Flowering,1,Medium,1
+cotton,12.42,80.37,31.65,Grain/Pod Filling,0,Medium,1
+rice,20.06,84.06,9.45,Maturity,1,High,1
+cotton,19.67,60.56,39.99,Flowering,0,Medium,1
+sugarcane,25.14,67.03,5.77,Flowering,1,Medium,1
+tomato,22.34,65.96,56.55,Vegetative,0,Medium,1
+cotton,32.89,68.02,9.78,Seedling,0,Low,1
+tomato,32.94,75.13,11.82,Vegetative,0,Medium,1
+tomato,29.27,93.05,0.34,Flowering,0,High,1
+maize,23.48,78.77,8.25,Grain/Pod Filling,0,Medium,1
+chickpea,30.2,64.76,2.72,Vegetative,0,Low,1
+maize,29.22,84.58,1.24,Grain/Pod Filling,0,Medium,1
+sugarcane,31.29,78.39,18.09,Vegetative,0,Medium,1
+rice,20.58,86.99,4.39,Grain/Pod Filling,0,Medium,1
+rice,22.74,66.55,16.91,Maturity,0,Medium,1
+rice,29.49,81.28,6.56,Maturity,1,Medium,1
+soybean,21.21,74.68,4.75,Vegetative,1,Medium,1
+sugarcane,31.66,94.83,8.62,Maturity,0,Medium,1
+rice,25.59,94.58,11.25,Maturity,1,High,1
+soybean,37.35,80.56,15.24,Seedling,0,Low,1
+maize,26.17,65.67,0.39,Seedling,0,Low,1
+soybean,17.37,92.39,9.38,Flowering,0,High,1
+rice,19.0,72.02,11.93,Grain/Pod Filling,0,Medium,1
+tomato,23.47,76.53,13.36,Seedling,0,Medium,1
+chilli,31.95,78.09,11.5,Seedling,0,Medium,1
+maize,33.17,50.26,11.21,Vegetative,0,Low,1
+groundnut,24.61,79.7,36.82,Seedling,1,High,1
+cotton,19.44,83.82,56.11,Vegetative,0,High,1
+soybean,27.01,88.95,35.02,Flowering,0,High,1
+sugarcane,28.88,92.04,11.71,Seedling,0,High,1
+chilli,20.18,71.77,9.0,Grain/Pod Filling,0,Medium,1
+soybean,29.41,73.56,6.22,Flowering,0,Medium,1
+rice,24.62,60.09,20.43,Grain/Pod Filling,0,Medium,1
+rice,20.27,59.04,1.14,Maturity,0,Low,1
+groundnut,35.03,74.81,12.4,Maturity,0,Low,1
+chickpea,25.31,58.91,25.68,Seedling,1,High,1
+wheat,34.96,87.3,22.17,Seedling,0,Medium,1
+chickpea,17.73,84.73,55.8,Grain/Pod Filling,0,Medium,1
+chickpea,30.87,80.95,35.04,Maturity,0,Medium,1
+chickpea,27.1,76.18,10.96,Maturity,1,High,1
+tomato,27.73,63.89,5.28,Seedling,1,Medium,1
+sugarcane,20.44,59.95,28.23,Vegetative,0,Medium,1
+chilli,25.67,61.68,43.41,Seedling,1,High,1
+chickpea,25.1,99.0,57.3,Maturity,0,High,1
+groundnut,26.82,73.29,2.58,Seedling,0,Medium,1
+cotton,17.67,70.87,4.3,Seedling,0,Low,1
+chickpea,20.55,71.71,23.65,Seedling,0,Medium,1
+chickpea,24.64,71.52,33.5,Seedling,1,High,1
+tomato,26.97,72.16,12.47,Grain/Pod Filling,1,High,1
+soybean,34.02,76.97,9.27,Maturity,0,Low,1
+groundnut,27.42,62.43,7.77,Seedling,0,Low,1
+soybean,33.64,71.68,2.46,Seedling,0,Low,1
+wheat,29.76,75.84,1.95,Maturity,1,Medium,1
+tomato,20.03,93.51,68.62,Vegetative,1,High,1
+rice,24.93,86.27,37.04,Grain/Pod Filling,1,High,1
+sugarcane,27.56,41.32,32.07,Maturity,0,Medium,1
+chickpea,27.83,90.43,9.45,Vegetative,0,High,1
+tomato,26.07,85.59,24.11,Maturity,0,High,1
+maize,32.82,67.75,29.04,Vegetative,0,Low,1
+chickpea,25.56,68.84,43.7,Maturity,0,Medium,1
+cotton,23.45,86.93,45.34,Maturity,0,High,1
+rice,24.83,78.47,8.54,Vegetative,0,High,1
+wheat,35.07,36.35,27.36,Maturity,0,Low,1
+groundnut,31.1,64.84,11.91,Seedling,1,Medium,1
+chilli,31.37,57.79,15.85,Flowering,1,Medium,1
+cotton,23.95,80.3,49.55,Seedling,1,High,1
+tomato,25.27,76.39,16.14,Seedling,0,Medium,1
+maize,29.54,89.29,1.37,Seedling,0,Medium,1
+cotton,33.04,84.13,3.54,Grain/Pod Filling,0,Medium,1
+chilli,21.05,83.74,2.6,Vegetative,1,High,1
+groundnut,30.59,72.04,28.51,Seedling,1,High,1
+maize,26.11,46.16,4.59,Vegetative,0,Low,1
+maize,31.49,70.21,3.08,Grain/Pod Filling,1,Medium,1
+sugarcane,33.55,67.96,13.55,Maturity,1,Medium,1
+groundnut,23.75,79.65,5.06,Vegetative,0,Medium,1
+wheat,18.24,71.17,26.07,Flowering,0,Medium,1
+maize,29.33,86.68,13.53,Grain/Pod Filling,0,High,1
+maize,27.88,61.41,6.7,Seedling,0,Low,1
+chilli,23.2,75.62,1.07,Maturity,1,Medium,1
+groundnut,24.5,82.83,16.68,Seedling,0,High,1
+wheat,25.42,63.35,25.09,Vegetative,0,Medium,1
+wheat,24.05,79.82,0.67,Maturity,0,Low,1
+maize,20.26,62.19,9.71,Vegetative,1,High,1
+chilli,25.38,91.37,8.65,Flowering,1,High,1
+soybean,34.18,82.91,10.58,Seedling,1,High,1
+sugarcane,20.05,77.38,2.77,Grain/Pod Filling,0,Low,1
+chickpea,27.94,45.55,18.11,Flowering,0,Medium,1
+groundnut,37.86,66.02,35.62,Vegetative,0,Medium,1
+wheat,28.21,67.76,14.54,Vegetative,0,Medium,1
+wheat,30.46,50.12,10.43,Grain/Pod Filling,1,Medium,1
+rice,26.81,70.88,4.75,Seedling,0,Medium,1
+wheat,28.23,81.06,44.61,Seedling,1,High,1
+soybean,27.71,72.65,16.86,Flowering,0,Medium,1
+tomato,24.0,60.38,25.35,Grain/Pod Filling,0,Medium,1
+chickpea,28.6,71.06,12.21,Flowering,0,Medium,1
+sugarcane,24.14,73.11,16.72,Flowering,0,Medium,1
+groundnut,25.3,81.71,32.82,Maturity,0,High,1
+soybean,22.84,63.57,44.46,Seedling,0,Medium,1
+wheat,22.14,53.17,13.92,Grain/Pod Filling,0,Low,1
+groundnut,32.46,41.56,3.36,Maturity,0,Low,1
+chickpea,28.69,62.77,44.08,Flowering,0,High,1
+maize,14.9,90.9,4.22,Maturity,0,Low,1
+cotton,21.49,74.42,11.79,Vegetative,0,Medium,1
+sugarcane,29.35,69.82,10.69,Seedling,0,Low,1
+soybean,24.47,79.99,8.94,Seedling,1,High,1
+chickpea,29.11,78.03,1.99,Flowering,1,High,1
+tomato,23.7,66.27,11.15,Vegetative,1,High,1
+groundnut,27.27,76.24,23.72,Vegetative,0,Medium,1
+cotton,31.66,79.27,30.65,Vegetative,0,Medium,1
+soybean,25.66,53.52,7.16,Grain/Pod Filling,0,Low,1
+wheat,26.48,78.81,6.38,Vegetative,0,Medium,1
+groundnut,31.86,59.22,22.18,Grain/Pod Filling,0,Low,1
+sugarcane,28.75,63.9,23.08,Maturity,1,High,1
+chilli,20.14,85.6,46.81,Flowering,1,High,1
+groundnut,24.57,72.95,26.63,Flowering,1,High,1
+sugarcane,30.6,57.44,6.03,Maturity,0,Low,1
+sugarcane,28.48,92.94,30.97,Grain/Pod Filling,0,High,1
+wheat,31.08,79.99,2.38,Seedling,0,Low,1
+groundnut,25.59,63.37,16.9,Grain/Pod Filling,0,Medium,1
+sugarcane,26.56,54.62,87.1,Seedling,0,Medium,1
+tomato,26.14,58.81,0.76,Seedling,1,Medium,1
+sugarcane,30.07,57.37,3.17,Flowering,0,Low,1
+maize,32.6,54.77,6.38,Flowering,0,Low,1
+rice,28.11,75.27,1.73,Grain/Pod Filling,0,Low,1
+tomato,25.28,36.84,1.28,Seedling,1,Medium,1
+chickpea,28.12,71.05,36.6,Seedling,0,Medium,1
+groundnut,33.83,78.1,12.91,Seedling,1,High,1
+chilli,25.65,73.89,14.08,Grain/Pod Filling,0,Medium,1
+sugarcane,31.79,65.34,26.39,Vegetative,1,Medium,1
+sugarcane,27.75,68.31,4.72,Maturity,1,Medium,1
+soybean,26.01,90.58,5.74,Seedling,0,Medium,1
+rice,23.97,91.22,27.82,Grain/Pod Filling,0,High,1
+groundnut,21.5,83.89,5.38,Grain/Pod Filling,0,Medium,1
+sugarcane,30.4,74.36,7.98,Vegetative,0,Low,1
+tomato,29.54,85.91,39.52,Vegetative,0,High,1
+cotton,27.43,90.44,4.05,Flowering,0,Medium,1
+soybean,34.75,75.23,11.7,Grain/Pod Filling,0,Low,1
+wheat,22.6,70.9,3.74,Maturity,0,Low,1
+groundnut,20.15,48.65,10.28,Seedling,0,Medium,1
+chickpea,21.25,74.64,20.33,Vegetative,0,Medium,1
+groundnut,34.38,48.71,1.66,Grain/Pod Filling,0,Low,1
+groundnut,33.83,75.55,1.16,Flowering,1,Medium,1
+tomato,30.99,75.6,16.25,Flowering,0,Medium,1
+wheat,31.59,71.02,22.06,Seedling,0,Low,1
+rice,29.66,78.12,1.94,Maturity,0,Medium,1
+sugarcane,25.46,92.16,28.57,Vegetative,1,High,1
+cotton,22.0,83.62,36.97,Maturity,0,High,1
+groundnut,31.76,99.0,6.28,Flowering,0,Medium,1
+groundnut,25.88,78.49,62.28,Flowering,0,High,1
+cotton,29.15,65.27,42.66,Grain/Pod Filling,0,Medium,1
+chickpea,29.33,67.46,2.36,Grain/Pod Filling,0,Low,1
+groundnut,27.03,71.93,27.85,Grain/Pod Filling,0,High,1
+chickpea,33.0,53.57,16.57,Maturity,0,Low,1
+chickpea,27.06,54.52,29.6,Seedling,0,Medium,1
+cotton,25.88,95.29,15.98,Seedling,0,High,1
+sugarcane,20.98,52.34,8.52,Vegetative,0,Medium,1
+groundnut,28.33,65.2,6.39,Maturity,1,Medium,1
+tomato,27.46,63.27,0.01,Seedling,1,Medium,1
+sugarcane,31.85,85.26,33.68,Flowering,0,High,1
+soybean,26.42,75.04,21.04,Vegetative,1,High,1
+rice,26.14,81.77,0.22,Seedling,0,Medium,1
+sugarcane,34.44,57.93,74.46,Grain/Pod Filling,0,Low,1
+chickpea,24.92,82.91,18.33,Vegetative,1,High,1
+sugarcane,21.89,80.35,17.7,Vegetative,1,High,1
+groundnut,15.72,68.88,10.24,Grain/Pod Filling,1,Medium,1
+wheat,26.55,67.09,61.53,Flowering,0,Medium,1
+soybean,29.88,71.7,2.26,Maturity,0,Medium,1
+wheat,23.77,84.32,6.11,Maturity,0,Medium,1
+maize,28.0,67.77,27.85,Seedling,0,Medium,1
+chilli,16.97,53.31,0.57,Vegetative,1,Medium,1
+wheat,26.62,65.15,13.91,Flowering,0,Low,1
+sugarcane,28.92,49.49,60.29,Seedling,0,Medium,1
+chilli,29.27,71.15,31.53,Seedling,1,High,1
+groundnut,30.98,84.63,14.19,Vegetative,0,High,1
+groundnut,26.06,52.22,1.56,Vegetative,0,Medium,1
+chickpea,32.17,72.88,18.93,Vegetative,0,Medium,1
+maize,28.97,77.88,6.36,Seedling,0,Low,1
+chilli,21.14,51.58,9.38,Maturity,1,High,1
+cotton,28.88,78.71,10.89,Grain/Pod Filling,1,High,1
+soybean,24.25,79.08,5.03,Grain/Pod Filling,0,Low,1
+maize,27.3,86.47,2.02,Vegetative,0,Medium,1
+maize,23.17,75.27,6.67,Seedling,0,Medium,1
+cotton,25.96,64.62,0.36,Flowering,0,Low,1
+tomato,15.91,49.92,7.99,Maturity,0,Low,1
+maize,18.27,82.22,0.15,Vegetative,0,High,1
+tomato,15.16,68.57,3.26,Maturity,0,Low,1
+cotton,26.62,61.33,47.56,Flowering,0,High,1
+maize,25.18,93.78,9.23,Maturity,0,Medium,1
+maize,26.4,59.67,26.06,Flowering,1,High,1
+sugarcane,28.39,66.24,56.7,Maturity,0,Medium,1
+chickpea,18.75,60.27,6.46,Flowering,0,Low,1
+chickpea,22.1,88.19,5.56,Grain/Pod Filling,0,Medium,1
+cotton,26.05,64.16,6.2,Maturity,0,Low,1
+chilli,34.24,84.16,7.34,Grain/Pod Filling,0,Low,1
+rice,32.34,49.56,0.94,Grain/Pod Filling,0,Low,1
+chickpea,19.47,70.97,8.3,Seedling,0,Medium,1
+cotton,24.93,79.17,3.88,Grain/Pod Filling,1,Medium,1
+tomato,23.91,47.92,34.55,Vegetative,1,High,1
+rice,21.76,80.67,28.2,Seedling,1,High,1
+tomato,26.83,81.31,5.42,Flowering,0,Medium,1
+maize,32.25,54.53,20.49,Seedling,0,Low,1
+groundnut,30.74,82.15,38.3,Grain/Pod Filling,1,High,1
+soybean,23.43,71.1,32.18,Maturity,1,High,1
+wheat,34.69,43.36,24.22,Grain/Pod Filling,1,Medium,1
+chickpea,23.0,71.9,22.69,Flowering,0,Medium,1
+cotton,31.96,69.41,36.66,Grain/Pod Filling,1,Medium,1
+wheat,26.75,85.15,19.53,Grain/Pod Filling,0,High,1
+maize,22.94,82.51,21.16,Vegetative,0,High,1
+maize,31.37,51.87,12.64,Seedling,0,Low,1
+chilli,29.91,65.08,13.08,Grain/Pod Filling,0,Low,1
+wheat,30.08,77.84,6.8,Grain/Pod Filling,0,Low,1
+cotton,26.76,71.1,23.74,Vegetative,1,High,1
+sugarcane,25.99,83.14,10.22,Grain/Pod Filling,1,High,1
+groundnut,30.47,74.38,14.12,Flowering,0,Medium,1
+maize,25.81,57.58,34.09,Seedling,0,Medium,1
+rice,31.54,77.73,44.12,Seedling,1,High,1
+wheat,30.01,65.41,7.14,Grain/Pod Filling,0,Low,1
+tomato,22.02,72.18,17.44,Flowering,0,High,1
+tomato,33.25,76.68,26.05,Vegetative,0,High,1
+groundnut,24.31,74.41,90.27,Grain/Pod Filling,0,Medium,1
+chickpea,29.16,68.07,19.09,Grain/Pod Filling,0,Low,1
+cotton,26.66,82.23,72.21,Maturity,1,High,1
+sugarcane,34.4,64.99,1.1,Seedling,0,Low,1
+chickpea,23.31,85.6,0.16,Grain/Pod Filling,0,Medium,1
+tomato,14.39,83.17,13.37,Vegetative,1,High,1
+chilli,29.68,92.7,3.12,Flowering,0,Medium,1
+rice,27.26,84.06,13.33,Flowering,1,High,1
+wheat,30.96,61.97,18.95,Vegetative,0,Low,1
+rice,31.75,67.19,85.0,Seedling,0,Low,1
+soybean,29.82,54.33,19.44,Flowering,0,Medium,1
+tomato,26.29,69.37,8.31,Flowering,0,Medium,1
+rice,27.07,85.14,2.58,Seedling,1,High,1
+tomato,23.86,52.82,11.88,Seedling,0,Medium,1
+tomato,39.67,75.93,29.54,Grain/Pod Filling,1,Medium,1
+wheat,29.8,79.31,5.86,Seedling,0,Low,1
+soybean,22.46,99.0,14.43,Grain/Pod Filling,1,High,1
+cotton,20.15,64.44,27.68,Vegetative,0,Medium,1
+wheat,20.74,84.81,7.44,Maturity,0,Medium,1
+groundnut,22.58,66.85,19.12,Flowering,1,High,1
+chilli,34.67,77.92,21.39,Maturity,0,Low,1
+tomato,22.9,83.99,6.2,Vegetative,0,High,1
+maize,29.22,72.71,22.36,Maturity,0,Medium,1
+maize,35.67,65.3,5.11,Maturity,0,Low,1
+groundnut,32.88,74.75,14.64,Seedling,0,Medium,1
+chilli,20.23,76.4,4.61,Maturity,0,Medium,1

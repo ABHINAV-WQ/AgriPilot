@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Agripilot" />
+  <title>Agripilot</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <section id="auth-screen" class="auth-screen" hidden></section>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <img src="/static/icons/icon-192.png" alt="Agripilot logo" />
+        <div>
+          <h1>Agripilot</h1>
+          <span id="brand-sub">Cross-Platform Farm App</span>
+        </div>
+      </div>
+      <div id="sidebar-nav"></div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <img src="/static/icons/icon-192.png" alt="Agripilot" />
+          <span id="topbar-title">Agripilot</span>
+        </div>
+        <div class="topbar-right">
+          <select id="active-farmer" class="pill-select" title="Active Farmer"></select>
+          <select id="lang-select" class="pill-select" title="Language"></select>
+          <button id="btn-install" class="btn btn-accent" style="display:none;padding:6px 11px;font-size:12.5px;">📲 Install Agripilot</button>
+        </div>
+      </header>
+
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation"></nav>
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

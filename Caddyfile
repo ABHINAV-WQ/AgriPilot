@@ -1,0 +1,4 @@
+{$AGRIPILOT_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy agripilot:8000
+}

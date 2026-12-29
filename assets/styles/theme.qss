@@ -1,0 +1,231 @@
+/* AgriPilot Premium Agricultural Theme (Forest Green, Leaf Green, Cream, Light Blue, Yellow, Orange) */
+
+QMainWindow, QWidget {
+    font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif;
+    color: #1E293B;
+    font-size: 13px;
+}
+
+QWidget#MainContainer, QScrollArea, QScrollArea > QWidget > QWidget {
+    background-color: #F4F9F4;
+    color: #1E293B;
+}
+
+QLabel, QCheckBox, QRadioButton {
+    color: #1E293B;
+    background-color: transparent;
+}
+
+/* Left Navigation Sidebar */
+QFrame#Sidebar {
+    background-color: #1B5E20;
+    border-right: 1px solid #144718;
+}
+
+QLabel#SidebarBrand {
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 4px 0px;
+}
+
+QLabel#SidebarTag {
+    color: #C8E6C9;
+    font-size: 11px;
+}
+
+QPushButton#NavButton {
+    background-color: transparent;
+    color: #E8F5E9;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+QPushButton#NavButton:hover {
+    background-color: #2E7D32;
+    color: #FFFFFF;
+}
+
+QPushButton#NavButton[active="true"] {
+    background-color: #43A047;
+    color: #FFFFFF;
+    font-weight: 700;
+    border-left: 4px solid #FDD835;
+}
+
+/* Top Navigation Bar */
+QFrame#TopBar {
+    background-color: #FFFFFF;
+    border-bottom: 2px solid #DCEDC8;
+}
+
+QLabel#TopTitle {
+    color: #1B5E20;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+QLabel#ContextPill {
+    background-color: #E8F5E9;
+    color: #1B5E20;
+    border: 1px solid #A5D6A7;
+    border-radius: 14px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+QLabel#DemoBanner {
+    background-color: #FFF8E1;
+    color: #8D6E00;
+    border: 1px solid #FFD54F;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-weight: 600;
+}
+
+/* Cards */
+QFrame#AgriCard {
+    background-color: #FFFFFF;
+    border: 1px solid #DCEBDC;
+    border-radius: 14px;
+}
+
+QFrame#CreamCard {
+    background-color: #FFFDF5;
+    border: 1px solid #F0E6C8;
+    border-radius: 14px;
+}
+
+QFrame#InfoBannerBlue {
+    background-color: #E3F2FD;
+    border: 1px solid #90CAF9;
+    border-radius: 10px;
+}
+
+QFrame#WarningBannerOrange {
+    background-color: #FFF3E0;
+    border: 1px solid #FFB74D;
+    border-radius: 10px;
+}
+
+QLabel#SectionTitle {
+    color: #1B5E20;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+QLabel#CardTitle {
+    color: #2E7D32;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Inputs */
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTextEdit {
+    background-color: #FAFDF9;
+    border: 1.5px solid #C8E6C9;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #1E293B;
+    min-height: 20px;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateEdit:focus, QTextEdit:focus {
+    border: 1.5px solid #2E7D32;
+    background-color: #FFFFFF;
+}
+
+/* Buttons */
+QPushButton#PrimaryBtn {
+    background-color: #2E7D32;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+
+QPushButton#PrimaryBtn:hover {
+    background-color: #1B5E20;
+}
+
+QPushButton#SecondaryBtn {
+    background-color: #E3F2FD;
+    color: #0277BD;
+    border: 1px solid #81D4FA;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+
+QPushButton#SecondaryBtn:hover {
+    background-color: #BBDEFB;
+}
+
+QPushButton#AccentBtn {
+    background-color: #EF6C00;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+
+QPushButton#AccentBtn:hover {
+    background-color: #E65100;
+}
+
+QPushButton#DangerBtn {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #EF9A9A;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+
+QPushButton#DangerBtn:hover {
+    background-color: #FFCDD2;
+}
+
+/* Tables */
+QTableWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #DCEBDC;
+    border-radius: 10px;
+    gridline-color: #E8F5E9;
+    selection-background-color: #C8E6C9;
+    selection-color: #1B5E20;
+}
+
+QHeaderView::section {
+    background-color: #2E7D32;
+    color: #FFFFFF;
+    padding: 7px;
+    border: none;
+    font-weight: 600;
+}
+
+QScrollArea {
+    border: none;
+    background-color: transparent;
+}
+
+QProgressBar {
+    border: 1px solid #C8E6C9;
+    border-radius: 7px;
+    background-color: #E8F5E9;
+    text-align: center;
+    height: 16px;
+    font-weight: 600;
+}
+
+QProgressBar::chunk {
+    background-color: #43A047;
+    border-radius: 6px;
+}
