@@ -1,0 +1,11 @@
+PlantVillage dataset mirror attribution
+
+Source: https://huggingface.co/datasets/mohanty/PlantVillage
+Dataset card license: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
+Original dataset authors: Sharada P. Mohanty, David P. Hughes, and Marcel Salathe
+Related paper: https://doi.org/10.3389/fpls.2016.01419
+
+This local mirror contains 54,305 labeled images in 38 class folders. Preserve
+the dataset attribution and comply with the dataset's share-alike license when
+redistributing adapted dataset material. Review the source dataset card and
+license before redistribution or commercial use.
